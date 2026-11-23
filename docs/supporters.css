@@ -22,10 +22,9 @@
 .supporter-credits {
   display: grid;
   grid-template-columns: minmax(0, 2.9fr) minmax(0, 1fr) minmax(0, 1fr);
-  gap: 1px;
   margin-bottom: 12px;
   border: 1px solid #dbe4ef;
-  background: #dbe4ef;
+  background: #fff;
 }
 
 .supporter-credit {
@@ -35,7 +34,6 @@
   gap: 6px;
   min-width: 0;
   padding: 9px 12px;
-  background: #fff;
 }
 
 .supporter-credit img {
