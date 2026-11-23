@@ -1,0 +1,133 @@
+.festival-supporters {
+  padding-block: clamp(27px, 4vw, 46px);
+  border-top: 1px solid #dbe4ef;
+  background: #f3f7fc;
+  scroll-margin-top: 100px;
+}
+
+.festival-supporters .display {
+  max-width: 1160px;
+  margin: 0 auto clamp(16px, 2vw, 24px);
+  font-size: clamp(26px, 3.4vw, 46px);
+}
+
+.supporter-credits,
+.supporter-grid {
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+}
+
+.supporter-credits {
+  display: grid;
+  grid-template-columns: minmax(0, 2.9fr) minmax(0, 1fr) minmax(0, 1fr);
+  gap: 1px;
+  margin-bottom: 12px;
+  border: 1px solid #dbe4ef;
+  background: #dbe4ef;
+}
+
+.supporter-credit {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 6px;
+  min-width: 0;
+  padding: 9px 12px;
+  background: #fff;
+}
+
+.supporter-credit img {
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: 66px;
+}
+
+.supporter-credit--funding img {
+  width: min(100%, 530px);
+  max-height: none;
+}
+
+.supporter-credit--city img {
+  max-height: 54px;
+}
+
+.supporter-credit--city span {
+  font-size: 11px;
+  line-height: 1.2;
+  text-align: center;
+}
+
+.supporter-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 1px;
+  border: 1px solid #dbe4ef;
+  background: #dbe4ef;
+}
+
+.supporter-grid li {
+  display: grid;
+  min-width: 0;
+  min-height: 72px;
+  place-items: center;
+  padding: 10px 13px;
+  background: #fff;
+}
+
+.supporter-grid img {
+  width: min(100%, 154px);
+  height: 51px;
+  object-fit: contain;
+}
+
+.supporter-grid .supporter-logo--myfitness {
+  width: min(100%, 126px);
+  height: auto;
+  padding: 8px;
+  background: #ed1c24;
+}
+
+@media (max-width: 660px) {
+  .supporter-credits {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin-bottom: 8px;
+  }
+
+  .supporter-credit {
+    padding: 8px;
+  }
+
+  .supporter-credit--funding {
+    grid-column: 1 / -1;
+    padding: 0 2px;
+  }
+
+  .supporter-credit img {
+    max-height: 49px;
+  }
+
+  .supporter-credit--funding img {
+    max-height: none;
+  }
+
+  .supporter-credit--city img {
+    max-height: 40px;
+  }
+
+  .supporter-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .supporter-grid li {
+    min-height: 58px;
+    padding: 7px 7px;
+  }
+
+  .supporter-grid img {
+    height: 43px;
+  }
+
+}
