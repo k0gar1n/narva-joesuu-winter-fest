@@ -123,20 +123,35 @@
 }
 
 .noep-show {
-  --noep-show-ink: #171815;
+  --noep-show-fill: #242424;
+  --noep-show-hover: #303030;
+  --noep-show-ink: #f4f4f4;
+  --noep-show-muted: #c3c3c3;
+  --noep-show-rule: #505050;
   display: grid;
   grid-template-columns: minmax(0, 1.13fr) minmax(0, .87fr);
-  gap: 2px;
   position: relative;
   margin-top: -10px;
   padding-bottom: 2px;
 }
 
 .noep-show__date,
+.noep-show__time,
+.noep-show__venue {
+  border: 1px solid var(--noep-show-rule);
+  background: var(--noep-show-fill);
+  color: var(--noep-show-ink);
+}
+
+.noep-page #main .noep-show :focus-visible {
+  outline-color: var(--noep-show-ink);
+  outline-offset: -4px;
+}
+
+.noep-show__date,
 .noep-show__time {
   min-height: 130px;
   padding: clamp(10px, 3vw, 30px);
-  color: var(--noep-show-ink);
 }
 
 .noep-show__date {
@@ -144,12 +159,12 @@
   flex-direction: column;
   justify-content: space-between;
   gap: 13px;
-  background: var(--noep-cream);
   transition: background-color .2s;
 }
 
-.noep-show__date:hover {
-  background: #fffdf6;
+.noep-show__date:hover,
+.noep-show__venue summary:hover {
+  background: var(--noep-show-hover);
 }
 
 .noep-show__date time {
@@ -172,6 +187,7 @@
 .noep-show__date time small {
   display: block;
   margin-top: 5px;
+  color: var(--noep-show-muted);
   font-size: .88em;
   font-weight: 650;
 }
@@ -197,11 +213,11 @@
 }
 
 .noep-show__time {
+  border-inline-start: 0;
   display: grid;
   grid-template-rows: auto 1fr auto;
   align-items: center;
   gap: 8px;
-  background: var(--noep-accent);
   font: 700 clamp(24px, 8vw, 58px) / 1 Oswald, sans-serif;
   font-variant-numeric: tabular-nums;
 }
@@ -215,6 +231,7 @@
   height: 16px;
   width: 100%;
   align-self: center;
+  color: var(--noep-show-muted);
   background:
     linear-gradient(currentColor, currentColor) center / 100% 1px no-repeat,
     repeating-linear-gradient(to right, currentColor 0 1px, transparent 1px 20%) left bottom / 100% 4px no-repeat;
@@ -240,9 +257,7 @@
   grid-column: 1 / -1;
   min-width: 0;
   margin: 0;
-  border: 0;
-  background: var(--blue);
-  color: #fff;
+  border-top: 0;
 }
 
 .noep-show__venue summary {
@@ -257,13 +272,10 @@
   list-style: none;
 }
 
-.noep-show__venue summary:hover {
-  background: #2048ee;
-}
-
 .noep-show__venue summary small {
   display: block;
   margin-top: 4px;
+  color: var(--noep-show-muted);
   font-size: clamp(13px, 2.9vw, 18px);
   font-weight: 650;
 }
@@ -274,7 +286,7 @@
   place-items: center;
   width: 33px;
   height: 33px;
-  border: 1px solid #ffffff80;
+  border: 1px solid var(--noep-show-muted);
   border-radius: 50%;
 }
 
@@ -304,7 +316,7 @@
   align-items: center;
   gap: 10px;
   min-height: 46px;
-  border-top: 1px solid #ffffff59;
+  border-top: 1px solid var(--noep-show-rule);
   font-size: 14px;
   font-weight: 800;
 }
@@ -590,7 +602,7 @@
 
   .noep-show__date,
   .noep-show__time,
-  .noep-show__venue summary {
+  .noep-show__venue {
     min-height: var(--noep-show-tile);
   }
 
@@ -608,9 +620,12 @@
 
   .noep-show__venue {
     grid-column: auto;
+    border-top: 1px solid var(--noep-show-rule);
+    border-inline-start: 0;
   }
 
   .noep-show__venue summary {
+    min-height: calc(var(--noep-show-tile) - 2px);
     align-items: flex-end;
     padding-bottom: clamp(13px, 2.2vw, 30px);
   }
