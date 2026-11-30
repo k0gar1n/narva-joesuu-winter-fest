@@ -21,40 +21,61 @@
         <h1 class="noep-hero__name" id="noep-title"><img src="/narva-joesuu-winter-fest/assets/noep/wordmark.webp" alt="NOËP" width="1400" height="573"></h1>
         <p>Vabaõhukontsert</p>
       </div>
-      <small class="noep-hero__archive">Kaader varasemalt kontserdilt</small>
     </div>
-    <div class="noep-wrap noep-hero__details">
-      <div class="noep-hero__when">
-        <time datetime="2027-01-23"><strong>23. jaanuar</strong> <span>2027</span></time>
-        <span class="noep-hero__times"><time datetime="2027-01-23T16:00:00+02:00">16:00</time>–<time datetime="2027-01-23T17:00:00+02:00">17:00</time></span>
-      </div>
-      <a class="noep-hero__where" href="/narva-joesuu-winter-fest/et/visit/travel/">
-        <span><strong>Narva-Jõesuu</strong><small>Suur-Lootsi 1d</small></span>
-        <span class="noep-hero__route"><span class="noep-sr">Kuidas kohale jõuda</span><span aria-hidden="true">↗</span></span>
+    <div class="noep-wrap noep-show">
+      <a class="noep-show__date" href="/narva-joesuu-winter-fest/festival/music/noep.ics" download>
+        <time datetime="2027-01-23">
+          <strong>23</strong>
+          <span>jaanuar <small>2027</small></span>
+        </time>
+        <span class="noep-show__add">Lisa kalendrisse<span aria-hidden="true">+</span></span>
       </a>
-      <a class="noep-primary" href="#noep-tickets">Tasuta sissepääs<span aria-hidden="true">↓</span></a>
+      <div class="noep-show__time">
+        <time datetime="2027-01-23T16:00:00+02:00">16:00</time>
+        <span class="noep-show__timeline" aria-hidden="true"></span>
+        <span class="noep-sr"> – </span>
+        <time datetime="2027-01-23T17:00:00+02:00">17:00</time>
+      </div>
+      <details class="noep-show__venue">
+        <summary>
+          <span>Narva-Jõesuu <small>Suur-Lootsi 1d</small></span>
+          <span class="noep-show__chevron" aria-hidden="true"></span>
+        </summary>
+        <div class="noep-show__routes">
+          <a href="https://www.google.com/maps/dir/?api=1&amp;destination=Suur-Lootsi+1d%2C+Narva-J%C3%B5esuu%2C+Estonia" target="_blank" rel="noopener noreferrer">Ava kaart<span aria-hidden="true">↗</span></a>
+          <a href="/narva-joesuu-winter-fest/et/visit/travel/">Kuidas kohale jõuda<span aria-hidden="true">↗</span></a>
+        </div>
+      </details>
     </div>
   </section>
-  <section class="noep-tickets" id="noep-tickets" aria-labelledby="noep-tickets-title">
-    <div class="noep-tickets__heading">
-      <h2 id="noep-tickets-title">Piletid</h2>
-      <p>Piletit pole vaja. Tule lihtsalt kohale.</p>
-    </div>
-    <div class="noep-tickets__rail" tabindex="0" role="region" aria-label="Kontserdi külastamise võimalused">
+  <section class="noep-tickets" id="noep-tickets" aria-label="Kontserdi külastamise võimalused">
+    <div class="noep-tickets__rail" tabindex="0" role="group">
       <article class="noep-ticket">
-        <div class="noep-ticket__body"><h3>Tavapilet</h3><p>Tule kella neljaks ja vali kohapeal endale sobiv koht.</p></div>
+        <div class="noep-ticket__body"><h3>Tavapilet</h3><p>Tule kella neljaks ja vali endale sobiv koht.</p></div>
+        <div class="noep-ticket__stub"><span aria-hidden="true" class="noep-ticket__barcode"></span><strong class="noep-ticket__price">Tasuta</strong></div>
+      </article>
+      <article class="noep-ticket noep-ticket--vip">
+        <div class="noep-ticket__body"><h3>VIP</h3><p>Tahad lavale lähemale? Tule veidi varem, et koht valida.</p></div>
         <div class="noep-ticket__stub"><span aria-hidden="true" class="noep-ticket__barcode"></span><strong class="noep-ticket__price">Tasuta</strong></div>
       </article>
       <article class="noep-ticket">
-        <div class="noep-ticket__body"><h3>Lavale lähemal</h3><p>Tahad esiritta? Tule veidi varem.</p></div>
+        <div class="noep-ticket__body"><h3>Koos sõpradega</h3><p>Leppige kokku, kus kohtute, ja tulge kogu seltskonnaga.</p></div>
         <div class="noep-ticket__stub"><span aria-hidden="true" class="noep-ticket__barcode"></span><strong class="noep-ticket__price">Tasuta</strong></div>
       </article>
       <article class="noep-ticket">
-        <div class="noep-ticket__body"><h3>Koos sõpradega</h3><p>Võta sõbrad kaasa. Sissepääs on kõigile tasuta.</p></div>
+        <div class="noep-ticket__body"><h3>Tantsima</h3><p>Leia koht, kus on piisavalt ruumi tantsida.</p></div>
         <div class="noep-ticket__stub"><span aria-hidden="true" class="noep-ticket__barcode"></span><strong class="noep-ticket__price">Tasuta</strong></div>
       </article>
       <article class="noep-ticket">
-        <div class="noep-ticket__body"><h3>Tantsima</h3><p>Neile, kes on terve kontserdi jalul.</p></div>
+        <div class="noep-ticket__body"><h3>Vaatega lavale</h3><p>Lavast veidi eemal näeb kogu lavapilti paremini.</p></div>
+        <div class="noep-ticket__stub"><span aria-hidden="true" class="noep-ticket__barcode"></span><strong class="noep-ticket__price">Tasuta</strong></div>
+      </article>
+      <article class="noep-ticket">
+        <div class="noep-ticket__body"><h3>Perega</h3><p>Kui tuled lastega, vali koht, kus on mugav koos vaadata.</p></div>
+        <div class="noep-ticket__stub"><span aria-hidden="true" class="noep-ticket__barcode"></span><strong class="noep-ticket__price">Tasuta</strong></div>
+      </article>
+      <article class="noep-ticket">
+        <div class="noep-ticket__body"><h3>Mütsi ja kinnastega</h3><p>Kontsert on õues. Pane soojalt riidesse, et saaksid lõpuni tantsida.</p></div>
         <div class="noep-ticket__stub"><span aria-hidden="true" class="noep-ticket__barcode"></span><strong class="noep-ticket__price">Tasuta</strong></div>
       </article>
     </div>
@@ -63,11 +84,9 @@
       <button type="button" data-ticket-next aria-label="Järgmine kaart">→</button>
     </div>
   </section>
-  <section class="noep-listen" id="noep-music" aria-labelledby="noep-music-title">
+  <section class="noep-listen" id="noep-music" aria-label="NOËPi muusika ja video">
     <div class="noep-wrap noep-listen__layout">
-      <h2 id="noep-music-title">Kuula NOËPi</h2>
       <iframe class="noep-listen__embed" src="https://open.spotify.com/embed/artist/0SjnenkLIpqRE9SUzogeOp?theme=0" title="NOËPi populaarsemad lood Spotifys" width="100%" height="352" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-      <a class="noep-inline-link" href="https://open.spotify.com/artist/0SjnenkLIpqRE9SUzogeOp" target="_blank" rel="noopener noreferrer">Ava Spotifys<span aria-hidden="true">↗</span></a>
       <a class="noep-video-poster" href="https://www.youtube.com/watch?v=w25BbEzJfXw&amp;t=1496s" data-noep-video="https://www.youtube-nocookie.com/embed/w25BbEzJfXw?start=1496&amp;autoplay=1&amp;playsinline=1">
         <img src="/narva-joesuu-winter-fest/assets/noep/viru-bog-poster.webp" width="1200" height="511" loading="lazy" decoding="async" alt="">
         <span class="noep-video-poster__label"><span class="noep-play" aria-hidden="true"></span>Vaata esinemist</span>
@@ -84,6 +103,11 @@
       <img src="/narva-joesuu-winter-fest/assets/noep/gallery-crowd.webp" width="1200" height="675" loading="lazy" decoding="async" alt="Publik NOËPi staadionikontserdil">
       <img src="/narva-joesuu-winter-fest/assets/noep/gallery-synth.webp" width="880" height="1100" loading="lazy" decoding="async" alt="NOËP süntesaatoriga">
       <img src="/narva-joesuu-winter-fest/assets/noep/gallery-live.webp" width="1050" height="705" loading="lazy" decoding="async" alt="NOËP DJ-puldis">
+      <img src="/narva-joesuu-winter-fest/assets/noep/gallery-shore.webp" width="800" height="1200" loading="lazy" decoding="async" alt="NOËP mererannas">
+      <img src="/narva-joesuu-winter-fest/assets/noep/gallery-rooftop-piano.webp" width="1200" height="801" loading="lazy" decoding="async" alt="NOËP katusel klaveri kõrval">
+      <img src="/narva-joesuu-winter-fest/assets/noep/gallery-video-still.webp" width="1050" height="671" loading="lazy" decoding="async" alt="Kaader NOËPi muusikavideost">
+      <img src="/narva-joesuu-winter-fest/assets/noep/gallery-sky.webp" width="1200" height="801" loading="lazy" decoding="async" alt="NOËPi portree sinise taeva taustal">
+      <img src="/narva-joesuu-winter-fest/assets/noep/gallery-award.webp" width="1100" height="689" loading="lazy" decoding="async" alt="NOËP Eesti Muusikaauhindade trofeega">
     </div>
   </section>
   <dialog class="noep-video" aria-labelledby="noep-video-title">

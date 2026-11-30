@@ -21,40 +21,61 @@
         <h1 class="noep-hero__name" id="noep-title"><img src="/narva-joesuu-winter-fest/assets/noep/wordmark.webp" alt="NOËP" width="1400" height="573"></h1>
         <p>Концерт под открытым небом</p>
       </div>
-      <small class="noep-hero__archive">Кадр с прошлого концерта</small>
     </div>
-    <div class="noep-wrap noep-hero__details">
-      <div class="noep-hero__when">
-        <time datetime="2027-01-23"><strong>23 января</strong> <span>2027</span></time>
-        <span class="noep-hero__times"><time datetime="2027-01-23T16:00:00+02:00">16:00</time>–<time datetime="2027-01-23T17:00:00+02:00">17:00</time></span>
-      </div>
-      <a class="noep-hero__where" href="/narva-joesuu-winter-fest/visit/travel/">
-        <span><strong>Нарва-Йыэсуу</strong><small>Suur-Lootsi 1d</small></span>
-        <span class="noep-hero__route"><span class="noep-sr">Как добраться</span><span aria-hidden="true">↗</span></span>
+    <div class="noep-wrap noep-show">
+      <a class="noep-show__date" href="/narva-joesuu-winter-fest/festival/music/noep.ics" download>
+        <time datetime="2027-01-23">
+          <strong>23</strong>
+          <span>января <small>2027</small></span>
+        </time>
+        <span class="noep-show__add">В календарь<span aria-hidden="true">+</span></span>
       </a>
-      <a class="noep-primary" href="#noep-tickets">Вход свободный<span aria-hidden="true">↓</span></a>
+      <div class="noep-show__time">
+        <time datetime="2027-01-23T16:00:00+02:00">16:00</time>
+        <span class="noep-show__timeline" aria-hidden="true"></span>
+        <span class="noep-sr"> – </span>
+        <time datetime="2027-01-23T17:00:00+02:00">17:00</time>
+      </div>
+      <details class="noep-show__venue">
+        <summary>
+          <span>Нарва-Йыэсуу <small>Suur-Lootsi 1d</small></span>
+          <span class="noep-show__chevron" aria-hidden="true"></span>
+        </summary>
+        <div class="noep-show__routes">
+          <a href="https://www.google.com/maps/dir/?api=1&amp;destination=Suur-Lootsi+1d%2C+Narva-J%C3%B5esuu%2C+Estonia" target="_blank" rel="noopener noreferrer">Открыть карту<span aria-hidden="true">↗</span></a>
+          <a href="/narva-joesuu-winter-fest/visit/travel/">Как добраться<span aria-hidden="true">↗</span></a>
+        </div>
+      </details>
     </div>
   </section>
-  <section class="noep-tickets" id="noep-tickets" aria-labelledby="noep-tickets-title">
-    <div class="noep-tickets__heading">
-      <h2 id="noep-tickets-title">Билеты</h2>
-      <p>Билет не нужен. Просто приходите на концерт.</p>
-    </div>
-    <div class="noep-tickets__rail" tabindex="0" role="region" aria-label="Варианты посещения концерта">
+  <section class="noep-tickets" id="noep-tickets" aria-label="Варианты посещения концерта">
+    <div class="noep-tickets__rail" tabindex="0" role="group">
       <article class="noep-ticket">
-        <div class="noep-ticket__body"><h3>Обычный билет</h3><p>Приходите к 16:00 и смотрите концерт откуда удобно.</p></div>
+        <div class="noep-ticket__body"><h3>Обычный билет</h3><p>Приходите к 16:00 и выбирайте удобное место.</p></div>
+        <div class="noep-ticket__stub"><span aria-hidden="true" class="noep-ticket__barcode"></span><strong class="noep-ticket__price">Бесплатно</strong></div>
+      </article>
+      <article class="noep-ticket noep-ticket--vip">
+        <div class="noep-ticket__body"><h3>VIP</h3><p>Хочется ближе к сцене? Приходите пораньше, чтобы выбрать место.</p></div>
         <div class="noep-ticket__stub"><span aria-hidden="true" class="noep-ticket__barcode"></span><strong class="noep-ticket__price">Бесплатно</strong></div>
       </article>
       <article class="noep-ticket">
-        <div class="noep-ticket__body"><h3>Ближе к сцене</h3><p>Хочется в первые ряды? Приходите пораньше.</p></div>
+        <div class="noep-ticket__body"><h3>С друзьями</h3><p>Договоритесь, где встретитесь, и приходите всей компанией.</p></div>
         <div class="noep-ticket__stub"><span aria-hidden="true" class="noep-ticket__barcode"></span><strong class="noep-ticket__price">Бесплатно</strong></div>
       </article>
       <article class="noep-ticket">
-        <div class="noep-ticket__body"><h3>С друзьями</h3><p>Зовите компанию. Вход бесплатный для всех.</p></div>
+        <div class="noep-ticket__body"><h3>Потанцевать</h3><p>Найдите место, где хватит пространства для танцев.</p></div>
         <div class="noep-ticket__stub"><span aria-hidden="true" class="noep-ticket__barcode"></span><strong class="noep-ticket__price">Бесплатно</strong></div>
       </article>
       <article class="noep-ticket">
-        <div class="noep-ticket__body"><h3>Потанцевать</h3><p>Для тех, кто весь концерт на ногах.</p></div>
+        <div class="noep-ticket__body"><h3>С видом на сцену</h3><p>Чуть дальше от сцены лучше видна вся постановка.</p></div>
+        <div class="noep-ticket__stub"><span aria-hidden="true" class="noep-ticket__barcode"></span><strong class="noep-ticket__price">Бесплатно</strong></div>
+      </article>
+      <article class="noep-ticket">
+        <div class="noep-ticket__body"><h3>С семьёй</h3><p>Если придёте с детьми, выберите место, откуда удобно смотреть вместе.</p></div>
+        <div class="noep-ticket__stub"><span aria-hidden="true" class="noep-ticket__barcode"></span><strong class="noep-ticket__price">Бесплатно</strong></div>
+      </article>
+      <article class="noep-ticket">
+        <div class="noep-ticket__body"><h3>В шапке и варежках</h3><p>Концерт на улице. Одевайтесь теплее, чтобы танцевать до конца.</p></div>
         <div class="noep-ticket__stub"><span aria-hidden="true" class="noep-ticket__barcode"></span><strong class="noep-ticket__price">Бесплатно</strong></div>
       </article>
     </div>
@@ -63,11 +84,9 @@
       <button type="button" data-ticket-next aria-label="Следующая карточка">→</button>
     </div>
   </section>
-  <section class="noep-listen" id="noep-music" aria-labelledby="noep-music-title">
+  <section class="noep-listen" id="noep-music" aria-label="Музыка и видео NOËP">
     <div class="noep-wrap noep-listen__layout">
-      <h2 id="noep-music-title">Слушать NOËP</h2>
       <iframe class="noep-listen__embed" src="https://open.spotify.com/embed/artist/0SjnenkLIpqRE9SUzogeOp?theme=0" title="Популярные треки NOËP в Spotify" width="100%" height="352" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-      <a class="noep-inline-link" href="https://open.spotify.com/artist/0SjnenkLIpqRE9SUzogeOp" target="_blank" rel="noopener noreferrer">Открыть в Spotify<span aria-hidden="true">↗</span></a>
       <a class="noep-video-poster" href="https://www.youtube.com/watch?v=w25BbEzJfXw&amp;t=1496s" data-noep-video="https://www.youtube-nocookie.com/embed/w25BbEzJfXw?start=1496&amp;autoplay=1&amp;playsinline=1">
         <img src="/narva-joesuu-winter-fest/assets/noep/viru-bog-poster.webp" width="1200" height="511" loading="lazy" decoding="async" alt="">
         <span class="noep-video-poster__label"><span class="noep-play" aria-hidden="true"></span>Смотреть выступление</span>
@@ -84,6 +103,11 @@
       <img src="/narva-joesuu-winter-fest/assets/noep/gallery-crowd.webp" width="1200" height="675" loading="lazy" decoding="async" alt="Зрители на стадионном концерте NOËP">
       <img src="/narva-joesuu-winter-fest/assets/noep/gallery-synth.webp" width="880" height="1100" loading="lazy" decoding="async" alt="NOËP с синтезатором">
       <img src="/narva-joesuu-winter-fest/assets/noep/gallery-live.webp" width="1050" height="705" loading="lazy" decoding="async" alt="NOËP за диджейским пультом">
+      <img src="/narva-joesuu-winter-fest/assets/noep/gallery-shore.webp" width="800" height="1200" loading="lazy" decoding="async" alt="NOËP на берегу моря">
+      <img src="/narva-joesuu-winter-fest/assets/noep/gallery-rooftop-piano.webp" width="1200" height="801" loading="lazy" decoding="async" alt="NOËP рядом с пианино на крыше">
+      <img src="/narva-joesuu-winter-fest/assets/noep/gallery-video-still.webp" width="1050" height="671" loading="lazy" decoding="async" alt="Кадр из клипа NOËP">
+      <img src="/narva-joesuu-winter-fest/assets/noep/gallery-sky.webp" width="1200" height="801" loading="lazy" decoding="async" alt="Портрет NOËP на фоне синего неба">
+      <img src="/narva-joesuu-winter-fest/assets/noep/gallery-award.webp" width="1100" height="689" loading="lazy" decoding="async" alt="NOËP с наградой Eesti Muusikaauhinnad">
     </div>
   </section>
   <dialog class="noep-video" aria-labelledby="noep-video-title">
