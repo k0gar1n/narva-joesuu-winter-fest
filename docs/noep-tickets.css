@@ -81,6 +81,16 @@
   --ticket-paper: #d5e1ee;
 }
 
+.noep-ticket:nth-child(8) {
+  --ticket-paper: #edcbb4;
+}
+
+.noep-ticket:nth-child(9) {
+  --ticket-paper: #47342c;
+  --ticket-ink: var(--ticket-cream);
+  --ticket-rule: #f2efe47a;
+}
+
 .noep-ticket.noep-ticket--vip {
   --ticket-paper: var(--ticket-lime);
   --ticket-ink: #181912;
