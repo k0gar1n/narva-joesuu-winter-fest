@@ -68,8 +68,8 @@ const pages={
   ['Банная деревня на Estonia Winter Fest в Нарва-Йыэсуу','Saunaküla Estonia Winter Festil Narva-Jõesuus','Sauna village at Estonia Winter Fest in Narva-Jõesuu'],
   ['Бани, тёплые зоны и места для отдыха на зимнем фестивале 23 января 2027 в Нарва-Йыэсуу. Условия посещения и расписание будут опубликованы здесь.','Saunad, soojad alad ja puhkekohad talvefestivalil Narva-Jõesuus 23. jaanuaril 2027. Külastustingimused ja ajakava avaldatakse siin.','Saunas, warm areas and places to rest at the winter festival in Narva-Jõesuu on 23 January 2027. Visiting details and times will be published here.'],'sauna-1600.webp'),
  'festival/music/':seoPage(
-  ['Концерт Estonia Winter Fest 2027 в Нарва-Йыэсуу','Estonia Winter Fest 2027 kontsert Narva-Jõesuus','Estonia Winter Fest 2027 concert in Narva-Jõesuu'],
-  ['Концертная и вечерняя программа зимнего фестиваля у моря 23 января 2027 в Нарва-Йыэсуу. Артисты и точное расписание появятся после подтверждения.','Mereäärse talvefestivali kontsert ja õhtuprogramm Narva-Jõesuus 23. jaanuaril 2027. Esinejad ja täpne ajakava lisatakse pärast kinnitamist.','Concert and evening programme at the seaside winter festival in Narva-Jõesuu on 23 January 2027. Artists and exact times will follow.'],'concert-1600.webp'),
+  ['NOËP в Нарва-Йыэсуу | WINTER FEST 2027','NOËP Narva-Jõesuus | WINTER FEST 2027','NOËP in Narva-Jõesuu | WINTER FEST 2027'],
+  ['Бесплатный концерт NOËP на главной сцене WINTER FEST у моря 23 января 2027 года в Нарва-Йыэсуу.','NOËPi tasuta kontsert 23. jaanuaril 2027 WINTER FESTi mereäärsel pealaval Narva-Jõesuus.','See NOËP live for free on the WINTER FEST seaside main stage in Narva-Jõesuu on 23 January 2027.'],'noep/card-960.webp','noep'),
  'winter-cup/':seoPage(
   ['Winter Cup — командные соревнования 22 января 2027','Winter Cup — talvised võistkonnamängud 22.01.2027','Winter Cup — winter team games, 22 January 2027'],
   ['Командные зимние игры в Нарва-Йыэсуу 22 января 2027. Категории для компаний, самоуправлений и всех желающих. Выберите свою категорию.','Talvised võistkonnamängud Narva-Jõesuus 22. jaanuaril 2027. Kategooriad ettevõtetele, omavalitsustele ja kõigile soovijatele.','Winter team games in Narva-Jõesuu on 22 January 2027. Categories for companies, municipalities and everyone else. Choose your team category.'],'cup-1600.webp','cup'),
@@ -138,10 +138,17 @@ for(const [route,data] of Object.entries(pages))for(const [i,lang] of langs.entr
  if(route.startsWith('winter-run/'))html=html.replace(/<script type="application\/ld\+json">.*?<\/script>/s,'');
  html=html.replace(/<link\b[^>]*rel="(?:icon|shortcut icon|apple-touch-icon|manifest)"[^>]*>/gi,'');
  html=html.replace(/\s+<\/head>/,'</head>');
- const canonical=url(lang,route),image=origin+'/assets/'+(data.about==='cup'?`cup-poster-${lang}-1920.webp`:data.image),event=data.about==='cup'?{...events.cup,image:[origin+`/assets/cup-poster-${lang}-1920.webp`]}:events[data.about];
+ const canonical=url(lang,route),image=origin+'/assets/'+(data.about==='cup'?`cup-poster-${lang}-1920.webp`:data.image);
+ let event=data.about==='cup'?{...events.cup,image:[origin+`/assets/cup-poster-${lang}-1920.webp`]}:events[data.about];
+ if(data.about==='noep')event={
+  '@type':'MusicEvent','@id':canonical+'#concert',name:data.titles[i].split(' | ')[0],description:data.descriptions[i],
+  startDate:'2027-01-23',url:canonical,image,isAccessibleForFree:true,eventAttendanceMode:'https://schema.org/OfflineEventAttendanceMode',
+  performer:{'@type':'Person',name:'NOËP',url:'https://www.noepmusic.com/'},organizer:{'@id':organization['@id']},
+  location:{'@type':'Place',name:'Suur-Lootsi kultuurikvartal',address:{'@type':'PostalAddress',streetAddress:'Suur-Lootsi 1d',addressLocality:'Narva-Jõesuu',addressCountry:'EE'}}
+ };
  const webPage={'@type':'WebPage','@id':canonical+'#page',url:canonical,name:data.titles[i],description:data.descriptions[i],inLanguage:lang,isPartOf:{'@id':website['@id']},about:event?{'@id':event['@id']}:{'@id':events.festival['@id']},primaryImageOfPage:{'@type':'ImageObject',url:image}};
  const graph=[organization,website,webPage];
- if((data.about==='festival'&&route==='')||(data.about==='cup'&&route==='winter-cup/')||(data.about==='run'&&route==='winter-run/'))graph.push(event);
+ if((data.about==='festival'&&route==='')||(data.about==='cup'&&route==='winter-cup/')||(data.about==='run'&&route==='winter-run/')||data.about==='noep')graph.push(event);
  let head=`<title>${esc(data.titles[i])}</title>\n<meta name="description" content="${esc(data.descriptions[i])}">\n<link rel="canonical" href="${canonical}">\n<meta name="robots" content="index,follow,max-image-preview:large">\n`;
  head+=langs.map(l=>`<link rel="alternate" hreflang="${l}" href="${url(l,route)}">`).join('\n');
  head+=`\n<link rel="alternate" hreflang="x-default" href="${url('et',route)}">\n<meta property="og:type" content="website"><meta property="og:site_name" content="Estonia Winter Fest"><meta property="og:title" content="${esc(data.titles[i])}"><meta property="og:description" content="${esc(data.descriptions[i])}"><meta property="og:url" content="${canonical}"><meta property="og:image" content="${image}"><meta property="og:locale" content="${{ru:'ru_EE',et:'et_EE',en:'en_GB'}[lang]}"><meta name="twitter:card" content="summary_large_image">\n<script type="application/ld+json" id="wf-search-data">${JSON.stringify({'@context':'https://schema.org','@graph':graph}).replaceAll('<','\\u003c')}</script>\n`;
