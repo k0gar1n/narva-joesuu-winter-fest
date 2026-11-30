@@ -1,5 +1,4 @@
 (() => {
-  const hero = document.querySelector('.noep-hero');
   const trigger = document.querySelector('[data-noep-video]');
   const dialog = document.querySelector('.noep-video');
 
@@ -36,33 +35,4 @@
       trigger.focus({ preventScroll: true });
     });
   }
-
-  if (!hero) return;
-  const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
-  let scrollFrame = 0;
-
-  function updateScroll() {
-    scrollFrame = 0;
-    const { top, height } = hero.getBoundingClientRect();
-    const progress = Math.max(0, Math.min(1, -top / height));
-    hero.style.setProperty('--noep-scroll', `${progress * 38}px`);
-    hero.style.setProperty('--noep-zoom', 1.055 + progress * .11);
-  }
-
-  window.addEventListener('scroll', () => {
-    if (!motion.matches && !scrollFrame) scrollFrame = requestAnimationFrame(updateScroll);
-  }, { passive: true });
-
-  hero.addEventListener('pointermove', (event) => {
-    if (motion.matches || !finePointer.matches) return;
-    const { left, top, width, height } = hero.getBoundingClientRect();
-    hero.style.setProperty('--noep-x', `${((event.clientX - left) / width - .5) * 22}px`);
-    hero.style.setProperty('--noep-y', `${((event.clientY - top) / height - .5) * 16}px`);
-  });
-
-  hero.addEventListener('pointerleave', () => {
-    hero.style.removeProperty('--noep-x');
-    hero.style.removeProperty('--noep-y');
-  });
 })();

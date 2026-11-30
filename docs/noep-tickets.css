@@ -1,0 +1,223 @@
+.noep-tickets {
+  --ticket-section: #111211;
+  --ticket-cream: #f2efe4;
+  --ticket-lime: #dcff55;
+  --ticket-gutter: var(--noep-gutter, clamp(1.25rem, 5.4vw, 5rem));
+  --ticket-width: 90rem;
+  background: var(--ticket-section);
+  color: var(--ticket-cream);
+  padding-block: clamp(3.5rem, 9vw, 8rem);
+}
+
+.noep-tickets__heading,
+.noep-tickets__controls,
+.noep-tickets__rail {
+  max-width: var(--ticket-width);
+  margin-inline: auto;
+  width: calc(100% - 2 * var(--ticket-gutter));
+}
+
+.noep-tickets__heading {
+  margin-block-end: clamp(1.45rem, 4vw, 2.7rem);
+}
+
+.noep-tickets__heading h2 {
+  color: inherit;
+  font-size: clamp(2.25rem, 7vw, 5.1rem);
+  font-weight: 850;
+  letter-spacing: -.065em;
+  line-height: .96;
+  margin: 0;
+}
+
+.noep-tickets__heading p {
+  color: #c1c2b7;
+  font-size: clamp(1rem, 2vw, 1.125rem);
+  line-height: 1.5;
+  margin: .85rem 0 0;
+  max-width: 43ch;
+}
+
+.noep-tickets__rail {
+  position: relative;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: min(86%, 23rem);
+  gap: clamp(.75rem, 2vw, 1.2rem);
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-color: #777a66 var(--ticket-section);
+  scrollbar-width: thin;
+}
+
+.noep-tickets--enhanced .noep-tickets__rail {
+  scrollbar-width: none;
+}
+
+.noep-tickets--enhanced .noep-tickets__rail::-webkit-scrollbar {
+  display: none;
+}
+
+.noep-ticket {
+  --ticket-paper: var(--ticket-cream);
+  --ticket-ink: #181912;
+  --ticket-rule: #18191269;
+  --ticket-cut: .55rem;
+  color: var(--ticket-ink);
+  background: var(--ticket-paper);
+  min-width: 0;
+  border-radius: .55rem;
+  display: flex;
+  flex-direction: column;
+  min-height: clamp(14.5rem, 40vw, 19rem);
+  scroll-snap-align: start;
+}
+
+.noep-ticket:nth-child(2) {
+  --ticket-paper: var(--ticket-lime);
+}
+
+.noep-ticket:nth-child(3) {
+  --ticket-paper: #c6cdff;
+}
+
+.noep-ticket:nth-child(4) {
+  --ticket-paper: #272c68;
+  --ticket-ink: var(--ticket-cream);
+  --ticket-rule: #f2efe47a;
+}
+
+.noep-ticket:last-child {
+  scroll-snap-align: end;
+}
+
+.noep-ticket__body,
+.noep-ticket__stub {
+  padding-inline: clamp(1.1rem, 3vw, 2.35rem);
+}
+
+.noep-ticket__body {
+  flex: 1;
+  padding-block: clamp(1.35rem, 3.3vw, 2.65rem) 1.45rem;
+}
+
+.noep-ticket__body h3 {
+  color: inherit;
+  font-size: clamp(1.45rem, 4vw, 2.9rem);
+  font-weight: 820;
+  letter-spacing: -.045em;
+  line-height: 1.04;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.noep-ticket__body p {
+  color: inherit;
+  font-size: clamp(.95rem, 1.5vw, 1.05rem);
+  line-height: 1.4;
+  margin: .65rem 0 0;
+  max-width: 31ch;
+}
+
+.noep-ticket__stub {
+  position: relative;
+  border-top: 1px dashed var(--ticket-rule);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .4rem .8rem;
+  min-height: 4rem;
+  padding-block: .66rem;
+}
+
+.noep-ticket__stub::before,
+.noep-ticket__stub::after {
+  position: absolute;
+  top: 0;
+  width: var(--ticket-cut);
+  height: calc(2 * var(--ticket-cut));
+  background: var(--ticket-section);
+  transform: translateY(-50%);
+  content: "";
+}
+
+.noep-ticket__stub::before {
+  left: 0;
+  border-radius: 0 100% 100% 0 / 0 50% 50% 0;
+}
+
+.noep-ticket__stub::after {
+  right: 0;
+  border-radius: 100% 0 0 100% / 50% 0 0 50%;
+}
+
+.noep-ticket__barcode {
+  width: clamp(2.5rem, 12vw, 5rem);
+  height: 1.15rem;
+  opacity: .67;
+  background: repeating-linear-gradient(90deg,
+    currentColor 0 1px, transparent 1px 3px,
+    currentColor 3px 6px, transparent 6px 8px,
+    currentColor 8px 10px, transparent 10px 13px);
+}
+
+.noep-ticket__price {
+  font-size: clamp(1.05rem, 3vw, 1.45rem);
+  font-weight: 850;
+  letter-spacing: -.025em;
+}
+
+.noep-tickets__controls[hidden] {
+  display: none;
+}
+
+.noep-tickets__controls {
+  display: flex;
+  justify-content: flex-end;
+  gap: .55rem;
+  margin-block-start: .95rem;
+}
+
+.noep-tickets__controls button {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  background: transparent;
+  border: 1px solid #d3d3c280;
+  border-radius: 50%;
+  color: var(--ticket-cream);
+  cursor: pointer;
+  font: inherit;
+  font-size: 1.25rem;
+  line-height: 1;
+}
+
+.noep-tickets__controls button[aria-disabled="true"] {
+  border-color: #d3d3c22b;
+  color: #d3d3c266;
+  cursor: default;
+}
+
+@media (hover: hover) {
+  .noep-tickets__controls button:not([aria-disabled="true"]):hover {
+    background: var(--ticket-lime);
+    color: #14150f;
+    border-color: var(--ticket-lime);
+  }
+}
+
+.noep-tickets__controls button:focus-visible,
+.noep-tickets__rail:focus-visible {
+  outline: 2px solid var(--ticket-lime);
+  outline-offset: 4px;
+}
+
+@media (min-width: 56rem) {
+  .noep-tickets__rail {
+    grid-auto-columns: 42%;
+  }
+}

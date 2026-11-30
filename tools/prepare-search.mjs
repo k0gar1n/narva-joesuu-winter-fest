@@ -69,7 +69,7 @@ const pages={
   ['Бани, тёплые зоны и места для отдыха на зимнем фестивале 23 января 2027 в Нарва-Йыэсуу. Условия посещения и расписание будут опубликованы здесь.','Saunad, soojad alad ja puhkekohad talvefestivalil Narva-Jõesuus 23. jaanuaril 2027. Külastustingimused ja ajakava avaldatakse siin.','Saunas, warm areas and places to rest at the winter festival in Narva-Jõesuu on 23 January 2027. Visiting details and times will be published here.'],'sauna-1600.webp'),
  'festival/music/':seoPage(
   ['NOËP в Нарва-Йыэсуу | WINTER FEST 2027','NOËP Narva-Jõesuus | WINTER FEST 2027','NOËP in Narva-Jõesuu | WINTER FEST 2027'],
-  ['Бесплатный концерт NOËP на главной сцене WINTER FEST у моря 23 января 2027 года в Нарва-Йыэсуу.','NOËPi tasuta kontsert 23. jaanuaril 2027 WINTER FESTi mereäärsel pealaval Narva-Jõesuus.','See NOËP live for free on the WINTER FEST seaside main stage in Narva-Jõesuu on 23 January 2027.'],'noep/card-960.webp','noep'),
+  ["Бесплатный концерт NOËP под открытым небом в Нарва-Йыэсуу 23 января 2027 года с 16:00 до 17:00.","NOËPi tasuta vabaõhukontsert Narva-Jõesuus 23. jaanuaril 2027 kell 16.00–17.00.","A free outdoor concert by NOËP in Narva-Jõesuu on 23 January 2027, from 16:00 to 17:00."],'noep/card-960.webp','noep'),
  'winter-cup/':seoPage(
   ['Winter Cup — командные соревнования 22 января 2027','Winter Cup — talvised võistkonnamängud 22.01.2027','Winter Cup — winter team games, 22 January 2027'],
   ['Командные зимние игры в Нарва-Йыэсуу 22 января 2027. Категории для компаний, самоуправлений и всех желающих. Выберите свою категорию.','Talvised võistkonnamängud Narva-Jõesuus 22. jaanuaril 2027. Kategooriad ettevõtetele, omavalitsustele ja kõigile soovijatele.','Winter team games in Narva-Jõesuu on 22 January 2027. Categories for companies, municipalities and everyone else. Choose your team category.'],'cup-1600.webp','cup'),
@@ -142,7 +142,7 @@ for(const [route,data] of Object.entries(pages))for(const [i,lang] of langs.entr
  let event=data.about==='cup'?{...events.cup,image:[origin+`/assets/cup-poster-${lang}-1920.webp`]}:events[data.about];
  if(data.about==='noep')event={
   '@type':'MusicEvent','@id':canonical+'#concert',name:data.titles[i].split(' | ')[0],description:data.descriptions[i],
-  startDate:'2027-01-23',url:canonical,image,isAccessibleForFree:true,eventAttendanceMode:'https://schema.org/OfflineEventAttendanceMode',
+  startDate:'2027-01-23T16:00:00+02:00',endDate:'2027-01-23T17:00:00+02:00',url:canonical,image,isAccessibleForFree:true,eventAttendanceMode:'https://schema.org/OfflineEventAttendanceMode',
   performer:{'@type':'Person',name:'NOËP',url:'https://www.noepmusic.com/'},organizer:{'@id':organization['@id']},
   location:{'@type':'Place',name:'Suur-Lootsi kultuurikvartal',address:{'@type':'PostalAddress',streetAddress:'Suur-Lootsi 1d',addressLocality:'Narva-Jõesuu',addressCountry:'EE'}}
  };
