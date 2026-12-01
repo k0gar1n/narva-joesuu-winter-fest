@@ -63,8 +63,20 @@ def render(lang,d,idx):
         content=sectionhead+f'<div class="run-route-simple"><p>{h(d["routeSimple"])}</p><img src="{BASE}/assets/winter-run-route.webp" alt="{h(d["map"])}" width="1054" height="1536"></div>'
     elif idx==3:
         rows=''.join(f'<details class="run-info-item"'+(' open' if j==0 else '')+f'><summary>{h(t)}<span aria-hidden="true">+</span></summary><p>{h(text)}</p></details>' for j,(t,text) in enumerate(d['info']))
-        tiers=''.join(f'<div class="run-fee-tier'+(' is-sold' if tier[3] else '')+'"><h3>'+h(tier[0])+(f'<small>{h(d["soldOut"])}</small>' if tier[3] else '')+'</h3><p><span>'+h(d['adult'])+'</span><strong>'+str(tier[1])+' €</strong></p>'+(f'<p><span>{h(d["kids"])}</span><strong>{tier[2]} €</strong></p>' if tier[2] is not None else '')+'</div>' for tier in d['ticketTiers'])
-        content=sectionhead+f'<p class="run-lead">{d["infoIntro"]}</p><section id="fees" class="run-fees"><h2>{h(d["priceHeading"])}</h2><div class="run-fee-list">{tiers}</div></section><div class="run-accordions">{rows}</div><div class="run-bottom-note"><a class="run-text-link" href="{site(lang,"visit/travel/")}">{d["travel"]} ↗</a><a class="run-text-link" href="{href(lang,"rules/")}">{d["nav"][4]} ↗</a></div>'
+        tiers=[]
+        for title,fee,sold in d['ticketTiers']:
+            tier_class='run-fee-tier is-sold' if sold else 'run-fee-tier'
+            status=f'<small>{h(d["soldOut"])}</small>' if sold else ''
+            tiers.append(
+                f'<div class="{tier_class}"><h3>{h(title)}{status}</h3>'
+                f'<p><span>{h(d["adult"])}</span><strong>{fee} €</strong></p></div>'
+            )
+        fees=(
+            f'<section id="fees" class="run-fees"><h2>{h(d["priceHeading"])}</h2>'
+            f'<div class="run-fee-list">{"".join(tiers)}</div>'
+            f'<p class="run-kids-fee"><span>{h(d["kids"])}</span><strong>{d["kidsFee"]} €</strong></p></section>'
+        )
+        content=sectionhead+f'<p class="run-lead">{d["infoIntro"]}</p>{fees}<div class="run-accordions">{rows}</div><div class="run-bottom-note"><a class="run-text-link" href="{site(lang,"visit/travel/")}">{d["travel"]} ↗</a><a class="run-text-link" href="{href(lang,"rules/")}">{d["nav"][4]} ↗</a></div>'
     else:
         rows=''.join(f'<details class="run-info-item"><summary><span>{j+1}. {h(t)}</span><span aria-hidden="true">+</span></summary><p>{h(text)}</p></details>' for j,(t,text) in enumerate(d['rules']))
         content=sectionhead+f'<div class="run-rules-tools"><p>{d["rulesIntro"]}</p><button class="run-text-link" data-run-print>{d["print"]} ↗</button></div><div class="run-accordions run-rules">{rows}</div>'

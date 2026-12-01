@@ -136,7 +136,7 @@
       ],
       [
         "Регистрация и стоимость",
-        "Регистрация через Fienta или на месте во время выдачи номеров. Цена зависит от общего числа зарегистрированных на все дистанции, включая детскую: первые 20 участников — 8 € за 3,5 или 7 км (распродано); участники 21–100 — 10 € за 3,5 или 7 км и 5 € за детский забег; участники 101–200 — 15 € и 7 € соответственно; с 201-го участника и на месте — 20 € и 10 €. Число участников не ограничено."
+        "Регистрация через Fienta или на месте во время выдачи номеров. Стоимость участия на 3,5 и 7 км зависит от общего числа зарегистрированных на все дистанции, включая детский забег. Первые 100 мест по 8 € распроданы. Для участников 101–200 взнос составляет 10 €, для участников 201–300 — 15 €. С 301-го участника и при регистрации на месте взнос составляет 20 €. Участие в детском забеге стоит 5 €. Число участников не ограничено."
       ],
       [
         "Программа",
@@ -164,30 +164,27 @@
     "soldOut": "Распродано",
     "ticketTiers": [
       [
-        "Первые 20 участников",
+        "Первые 100 участников",
         8,
-        null,
         true
       ],
       [
-        "Участники 21–100",
-        10,
-        5,
-        false
-      ],
-      [
         "Участники 101–200",
-        15,
-        7,
+        10,
         false
       ],
       [
-        "С 201-го участника и на месте",
+        "Участники 201–300",
+        15,
+        false
+      ],
+      [
+        "С 301-го участника и на месте",
         20,
-        10,
         false
       ]
-    ]
+    ],
+    "kidsFee": 5
   },
   "et": {
     "nav": [
@@ -326,7 +323,7 @@
       ],
       [
         "Registreerimine ja osavõtutasu",
-        "Registreerimine toimub Fientas või kohapeal stardinumbrite väljastamise ajal. Hind sõltub kõigi distantside, sealhulgas lastejooksu, registreerunute koguarvust: esimesed 20 osalejat — 3,5 või 7 km 8 € (välja müüdud); osalejad 21–100 — 3,5 või 7 km 10 €, lastejooks 5 €; osalejad 101–200 — vastavalt 15 € ja 7 €; alates 201. osalejast ja kohapeal — 20 € ja 10 €. Osalejate arv ei ole piiratud."
+        "Registreerimine toimub Fientas või kohapeal stardinumbrite väljastamise ajal. 3,5 ja 7 km distantsi osavõtutasu sõltub registreerunute koguarvust, mille hulka kuuluvad ka lastejooksul osalejad. Esimese 100 osaleja 8 € piletid on välja müüdud. 101.–200. osalejale maksab pilet 10 € ja 201.–300. osalejale 15 €. Alates 301. osalejast ja kohapeal on osavõtutasu 20 €. Lastejooksu osavõtutasu on 5 €. Osalejate arv ei ole piiratud."
       ],
       [
         "Ajakava",
@@ -354,30 +351,27 @@
     "soldOut": "Välja müüdud",
     "ticketTiers": [
       [
-        "Esimesed 20 osalejat",
+        "Esimesed 100 osalejat",
         8,
-        null,
         true
       ],
       [
-        "Osalejad 21–100",
-        10,
-        5,
-        false
-      ],
-      [
         "Osalejad 101–200",
-        15,
-        7,
+        10,
         false
       ],
       [
-        "Alates 201. osalejast ja kohapeal",
+        "Osalejad 201–300",
+        15,
+        false
+      ],
+      [
+        "Alates 301. osalejast ja kohapeal",
         20,
-        10,
         false
       ]
-    ]
+    ],
+    "kidsFee": 5
   },
   "en": {
     "nav": [
@@ -516,7 +510,7 @@
       ],
       [
         "Registration and fees",
-        "Register through Fienta or on site during bib collection. Prices depend on the total number registered across all distances, including the children’s run: first 20 participants — €8 for 3.5 or 7 km (sold out); participants 21–100 — €10 for 3.5 or 7 km and €5 for the children’s run; participants 101–200 — €15 and €7 respectively; from participant 201 and on the day — €20 and €10. There is no participant limit."
+        "Register through Fienta or on site during bib collection. The entry fee for the 3.5 km and 7 km races depends on the total number registered across all distances, including the children’s run. The first 100 places at €8 are sold out. Participants 101–200 pay €10 and participants 201–300 pay €15. The fee is €20 from the 301st participant onwards and for on-site registration. The children’s run costs €5. There is no participant limit."
       ],
       [
         "Schedule",
@@ -544,29 +538,26 @@
     "soldOut": "Sold out",
     "ticketTiers": [
       [
-        "First 20 participants",
+        "First 100 participants",
         8,
-        null,
         true
       ],
       [
-        "Participants 21–100",
-        10,
-        5,
-        false
-      ],
-      [
         "Participants 101–200",
-        15,
-        7,
+        10,
         false
       ],
       [
-        "From participant 201 and on the day",
+        "Participants 201–300",
+        15,
+        false
+      ],
+      [
+        "From participant 301 and on the day",
         20,
-        10,
         false
       ]
-    ]
+    ],
+    "kidsFee": 5
   }
 }
