@@ -26,7 +26,6 @@ const days = [
         type: 'start',
         start: '15:00',
         featured: true,
-        shortTitle: { ru: 'Большой костёр', et: 'Suur lõke', en: 'Big bonfire' },
         title: {
           ru: 'Зажжение большого костра',
           et: 'Suure lõkke süütamine',
@@ -46,7 +45,6 @@ const days = [
         start: '16:00',
         end: '17:00',
         featured: true,
-        shortTitle: { ru: 'Концерт NOËP', et: 'NOËPi kontsert', en: 'NOËP live' },
         title: {
           ru: 'NOËP — концерт',
           et: 'NOËP — live-kontsert',
@@ -112,7 +110,6 @@ const days = [
         start: '14:00',
         end: '14:30',
         featured: true,
-        shortTitle: { ru: 'Хоккей U8', et: 'U8 jäähoki', en: 'U8 ice hockey' },
         title: {
           ru: 'Хоккей · Narva PSK — SK Viru Sputnik',
           et: 'Jäähoki · Narva PSK — SK Viru Sputnik',

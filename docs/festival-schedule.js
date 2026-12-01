@@ -6,21 +6,21 @@ const lang = document.documentElement.lang;
 const copy = {
   ru: {
     views: 'Формат программы', timeline: 'Сетка', list: 'Список', timelineRegion: 'Сетка программы',
-    filters: 'Направления', all: 'Все направления', time: 'Время', highlights: 'Главные события',
+    filters: 'Направления', all: 'Все направления', time: 'Время',
     day: 'День фестиваля', start: 'Отметка старта', ongoing: 'Доступно весь интервал',
     previous: 'Предыдущие направления', next: 'Следующие направления', now: 'Что происходит сейчас?',
     open: 'Страница активности', close: 'Закрыть', empty: 'На этот день событий в этом направлении нет.',
   },
   et: {
     views: 'Programmi vaade', timeline: 'Ajajoon', list: 'Nimekiri', timelineRegion: 'Festivali ajajoon',
-    filters: 'Teemad', all: 'Kõik teemad', time: 'Kell', highlights: 'Põhisündmused',
+    filters: 'Teemad', all: 'Kõik teemad', time: 'Kell',
     day: 'Festivalipäev', start: 'Algusaeg', ongoing: 'Avatud kogu märgitud ajal',
     previous: 'Eelmised teemad', next: 'Järgmised teemad', now: 'Mis praegu toimub?',
     open: 'Tegevuse leht', close: 'Sulge', empty: 'Sel päeval selles teemas tegevusi ei ole.',
   },
   en: {
     views: 'Programme view', timeline: 'Timeline', list: 'List', timelineRegion: 'Festival timeline',
-    filters: 'Categories', all: 'All categories', time: 'Time', highlights: 'Highlights',
+    filters: 'Categories', all: 'All categories', time: 'Time',
     day: 'Festival day', start: 'Start time', ongoing: 'Open throughout this time',
     previous: 'Previous categories', next: 'Next categories', now: 'What’s on now?',
     open: 'Activity page', close: 'Close', empty: 'There are no events in this category on this day.',
@@ -84,7 +84,6 @@ function eventTime(event, name) {
   return node;
 }
 
-const featured = group('featured', labels.highlights);
 const toolbar = el('div', 'toolbar');
 const formats = group('formats', labels.views);
 const filters = group('filters', labels.filters);
@@ -119,7 +118,6 @@ if (dayList.length > 1) {
       mastDate.textContent = date(state.day.date);
     }
     if (mastHours) mastHours.replaceChildren(time(null, state.day.start), '–', time(null, state.day.end));
-    renderFeatured();
     render();
   });
   toolbar.append(dayPicker);
@@ -212,7 +210,7 @@ function createEventControl(event, variant) {
   if (event.featured) control.dataset.featured = 'true';
   control.setAttribute('aria-haspopup', 'dialog');
   const content = el('span', 'event-content');
-  const title = el('span', 'event-title', local(variant === 'feature' && event.shortTitle ? event.shortTitle : event.title));
+  const title = el('span', 'event-title', local(event.title));
   if (variant === 'list') {
     const category = categories.find(item => item.id === event.category);
     const tag = el('span', 'event-category', local(category?.label));
@@ -224,12 +222,6 @@ function createEventControl(event, variant) {
   control.append(content);
   control.addEventListener('click', () => showEvent(event, control));
   return control;
-}
-
-function renderFeatured() {
-  const events = state.day.events.filter(event => event.featured).sort((a, b) => a.start.localeCompare(b.start));
-  featured.replaceChildren(...events.map(event => createEventControl(event, 'feature')));
-  featured.hidden = !events.length;
 }
 
 function renderList(events) {
@@ -355,8 +347,7 @@ function render({ keepTime = false } = {}) {
 }
 
 if (root) {
-  root.replaceChildren(featured, toolbar, filters, legend, results, dialog);
-  renderFeatured();
+  root.replaceChildren(toolbar, filters, legend, results, dialog);
   render();
   setInterval(updateNow, 30_000);
 }
