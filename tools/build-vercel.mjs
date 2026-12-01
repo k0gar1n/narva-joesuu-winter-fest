@@ -39,14 +39,23 @@ const assetVersions=new Map();
 for(const file of await readdir(source)){
  if(/\.(css|js)$/.test(file))assetVersions.set('/'+file,createHash('sha256').update(await readFile(path.join(source,file))).digest('hex').slice(0,12));
 }
+// Give the schedule and its imports new paths when their content changes.
+// The CDN can reuse an older response when only its query string changes.
+const scheduleAssets=new Map();
+function addScheduleAsset(file,content){
+ const version=createHash('sha256').update(content).digest('hex').slice(0,12);
+ const extension=path.extname(file);
+ const name=`${file.slice(0,-extension.length)}.${version}${extension}`;
+ scheduleAssets.set('/'+file,{name,content});
+}
+for(const file of ['programme-data.js','programme-timeline.js','festival-schedule.css']){
+ addScheduleAsset(file,await readFile(path.join(source,file),'utf8'));
+}
 const scheduleModule='festival-schedule.js';
 const scheduleSource=await readFile(path.join(source,scheduleModule),'utf8');
-// Version native imports as well as the entry point when the programme data changes.
-const versionedSchedule=scheduleSource.replace(/from '(\.\/programme-(?:data|timeline)\.js)'/g,(_match,specifier)=>{
- const version=assetVersions.get(specifier.slice(1));
- return `from '${specifier}?v=${version}'`;
-});
-assetVersions.set('/'+scheduleModule,createHash('sha256').update(versionedSchedule).digest('hex').slice(0,12));
+addScheduleAsset(scheduleModule,scheduleSource.replace(/from '(\.\/programme-(?:data|timeline)\.js)'/g,(_match,specifier)=>
+ `from './${scheduleAssets.get(specifier.slice(1)).name}'`
+));
 async function build(relative=''){
  for(const entry of await readdir(path.join(source,relative),{withFileTypes:true})){
   if(entry.name.startsWith('.'))continue;
@@ -54,7 +63,7 @@ async function build(relative=''){
   if(entry.isDirectory()){await mkdir(to,{recursive:true});await build(name);continue;}
   if(!entry.isFile())continue;
   if(/\.(html|js|css|xml|ics)$/.test(name)){
-   let content=name===scheduleModule?versionedSchedule:await readFile(from,'utf8');
+   let content=await readFile(from,'utf8');
    content=content.replaceAll(githubOrigin,origin).replaceAll(githubBase+'/','/');
    if(name.endsWith('.html')){
     if(!content.includes('<head>'))throw Error(`Missing <head> in ${name}`);
@@ -64,7 +73,11 @@ async function build(relative=''){
     content=content.replace('</body>','<script src="/analytics.js" defer></script><script src="https://fienta.com/embed.js" defer></script></body>');
     content=content.replaceAll('href="/?lang=et"','href="/et/"').replaceAll('href="/?lang=en"','href="/en/"').replaceAll('href="/?lang=ru"','href="/"');
    }
-   if(name.endsWith('.html'))content=content.replace(/((?:src|href)=")([^"?]+)(?:\?[^" ]*)?(")/g,(match,start,url,end)=>assetVersions.has(url)?`${start}${url}?v=${assetVersions.get(url)}${end}`:match);
+   if(name.endsWith('.html'))content=content.replace(/((?:src|href)=")([^"?]+)(?:\?[^" ]*)?(")/g,(match,start,url,end)=>{
+    const scheduleAsset=scheduleAssets.get(url);
+    if(scheduleAsset)return `${start}/${scheduleAsset.name}${end}`;
+    return assetVersions.has(url)?`${start}${url}?v=${assetVersions.get(url)}${end}`:match;
+   });
    if(name==='config.js')content=content.replace('window.WF_BASE="'+githubBase+'";','window.WF_BASE="";');
    await writeFile(to,content);
   }else await copyFile(from,to);
@@ -72,5 +85,9 @@ async function build(relative=''){
  }
 }
 await build();
+for(const {name,content} of scheduleAssets.values()){
+ await writeFile(path.join(output,name),content);
+ count++;
+}
 console.log(`Built ${count} files for ${origin}`);
 console.log(clarityProjectId?`Clarity enabled: ${clarityProjectId}`:'Clarity disabled: add the Winter Fest project ID to docs/clarity-config.json');
