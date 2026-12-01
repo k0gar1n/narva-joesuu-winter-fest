@@ -65,7 +65,7 @@ const days = [
         type: 'interval',
         start: '17:00',
         end: '18:00',
-        title: { ru: 'DJ-сет', et: 'DJ-sett', en: 'DJ set' },
+        title: { ru: 'dj bassofsky', et: 'dj bassofsky', en: 'dj bassofsky' },
         description: {
           ru: 'После концерта NOËP на главной сцене играет dj bassofsky.',
           et: 'Pärast NOËPi kontserti jätkab pealaval dj bassofsky.',
