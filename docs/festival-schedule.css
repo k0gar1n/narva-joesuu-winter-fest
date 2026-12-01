@@ -114,7 +114,7 @@
   --schedule-pale: #efebcf;
 }
 
-.wf-schedule [data-category="special"] {
+.wf-schedule [data-event="bonfire-lighting"] {
   --schedule-track: #923800;
   --schedule-pale: #ffe8d6;
   --schedule-cover: linear-gradient(90deg, #51230bef 22%, #6d2d0b93), url("./assets/fire-800.webp");
