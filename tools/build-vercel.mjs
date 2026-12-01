@@ -39,6 +39,14 @@ const assetVersions=new Map();
 for(const file of await readdir(source)){
  if(/\.(css|js)$/.test(file))assetVersions.set('/'+file,createHash('sha256').update(await readFile(path.join(source,file))).digest('hex').slice(0,12));
 }
+const scheduleModule='festival-schedule.js';
+const scheduleSource=await readFile(path.join(source,scheduleModule),'utf8');
+// Version native imports as well as the entry point when the programme data changes.
+const versionedSchedule=scheduleSource.replace(/from '(\.\/programme-(?:data|timeline)\.js)'/g,(_match,specifier)=>{
+ const version=assetVersions.get(specifier.slice(1));
+ return `from '${specifier}?v=${version}'`;
+});
+assetVersions.set('/'+scheduleModule,createHash('sha256').update(versionedSchedule).digest('hex').slice(0,12));
 async function build(relative=''){
  for(const entry of await readdir(path.join(source,relative),{withFileTypes:true})){
   if(entry.name.startsWith('.'))continue;
@@ -46,7 +54,7 @@ async function build(relative=''){
   if(entry.isDirectory()){await mkdir(to,{recursive:true});await build(name);continue;}
   if(!entry.isFile())continue;
   if(/\.(html|js|css|xml|ics)$/.test(name)){
-   let content=await readFile(from,'utf8');
+   let content=name===scheduleModule?versionedSchedule:await readFile(from,'utf8');
    content=content.replaceAll(githubOrigin,origin).replaceAll(githubBase+'/','/');
    if(name.endsWith('.html')){
     if(!content.includes('<head>'))throw Error(`Missing <head> in ${name}`);
