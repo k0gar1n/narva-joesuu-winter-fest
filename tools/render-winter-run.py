@@ -1,100 +1,214 @@
 #!/usr/bin/env python3
-# -*- coding: utf-8 -*-
-"""Render the three-language Winter Run section. Existing festival shell is reused."""
+"""Render the three localised WINTER RUN pages and their legacy links."""
+
+import html
+import json
+import re
+import subprocess
 from pathlib import Path
-import re, json, html
-ROOT=Path(__file__).resolve().parents[1]
-DOCS=ROOT/'docs'
-BASE='/narva-joesuu-winter-fest'
-DOMAIN='https://www.winterfest.ee'
-SLUGS=['','programme/','route/','participant-info/','rules/']
-D=json.loads((ROOT/'tools/winter-run-content.json').read_text())
 
-def h(s): return html.escape(str(s),quote=True)
-def path(lang,slug=''): return ('/' if lang=='ru' else f'/{lang}/')+'winter-run/'+slug
-def href(lang,slug=''): return BASE+path(lang,slug)
-def site(lang,slug): return BASE+('/' if lang=='ru' else f'/{lang}/')+slug
+ROOT = Path(__file__).resolve().parents[1]
+DOCS = ROOT / 'docs'
+BASE = '/narva-joesuu-winter-fest'
+DOMAIN = 'https://www.winterfest.ee'
+TABS = ['route', 'programme', 'prices', 'participant-info', 'rules']
+DATA = json.loads((ROOT / 'tools/winter-run-content.json').read_text())
+LABELS = {
+    'ru': {
+        'prices': 'Цены', 'people': 'Участники', 'unit': 'м',
+        'photo': 'Бегуны на заснеженном побережье Нарва-Йыэсуу',
+        'question': 'Есть вопрос о забеге?',
+    },
+    'et': {
+        'prices': 'Hinnad', 'people': 'Osalejad', 'unit': 'm',
+        'photo': 'Jooksjad Narva-Jõesuu lumisel rannikul',
+        'question': 'Küsimus talvejooksu kohta?',
+    },
+    'en': {
+        'prices': 'Fees', 'people': 'Participants', 'unit': 'm',
+        'photo': 'Runners on the snowy coast of Narva-Jõesuu',
+        'question': 'A question about the race?',
+    },
+}
 
-def render(lang,d,idx):
-    template=(DOCS/('' if lang=='ru' else lang)/'festival/ski-lessons/index.html').read_text()
-    shell=template[template.index('<body'):template.index('<main')]
-    shell=shell.replace('class="subpage "','class="subpage run-page'+(' run-home' if idx==0 else '')+'"').replace('/festival/ski-lessons/', '/winter-run/'+SLUGS[idx])
-    shell=shell.replace(' aria-current="page" data-i18n="navFestival"',' data-i18n="navFestival"')
-    url=DOMAIN+path(lang,SLUGS[idx]); title='Winter Run · '+(d['title'] if idx==0 else d['nav'][idx])
-    ogimage=DOMAIN+'/assets/'+(f'winter-run-poster-{lang}.png' if idx==0 and lang in ('ru','et') else 'winter-run-wide.webp')
-    core=template[template.index('<meta charset'):template.index('<title>')]
-    alternates=''.join(f'<link rel="alternate" hreflang="{l}" href="{DOMAIN+path(l,SLUGS[idx])}">' for l in D)
-    head=f'<!DOCTYPE html><html lang="{lang}"><head>{core}<title>{h(title)} | Winter Fest</title><meta name="description" content="{h(d["desc"])}"><link rel="canonical" href="{url}">{alternates}<link rel="alternate" hreflang="x-default" href="{DOMAIN+path("et",SLUGS[idx])}"><meta name="robots" content="index,follow,max-image-preview:large"><meta property="og:type" content="website"><meta property="og:title" content="{h(title)}"><meta property="og:description" content="{h(d["desc"])}"><meta property="og:url" content="{url}"><meta property="og:image" content="{ogimage}"><meta name="twitter:card" content="summary_large_image"><link rel="stylesheet" href="{BASE}/winter-run.css"><script defer src="{BASE}/winter-run.js"></script><script>window.fientaSettings={{link_selector:"a.fienta-embed",background:"rgba(7,27,57,.78)",border_radius:"0"}};</script><script defer src="https://fienta.com/embed.js"></script>'
-    # prepare-search.mjs adds one canonical JSON-LD graph after rendering.
-    head+='</head>'
-    fienta='https://fienta.com/'+('ru' if lang=='ru' else 'et')+'/winter-run-2027-talvine-jooks'
-    cta=f'<a class="run-cta fienta-embed" href="{fienta}">{d["register"]}<span aria-hidden="true">↗</span></a>'
-    links=''.join(f'<a href="{href(lang,s)}"'+(' aria-current="page"' if j==idx else '')+f'><span>{d["nav"][j]}</span><span aria-hidden="true">↗</span></a>' for j,s in enumerate(SLUGS))
-    sidebar=f'<aside class="run-sidebar"><a class="run-mark" href="{href(lang)}"><span>ESTONIA</span>WINTER<br> RUN</a><button type="button" class="run-menu-toggle" aria-expanded="false" aria-controls="run-sections">{d["menu"]}<span aria-hidden="true">+</span></button><nav id="run-sections" aria-label="Winter Run">{links}</nav><div class="run-side-bottom"><span>23.01.2027</span><a href="{site(lang,"festival/")}">Winter Fest ↗</a></div></aside>'
-    sectionhead=f'<header class="run-page-heading"><h1>{d["nav"][idx]}</h1>{cta}</header>'
-    if idx==0:
-        home_times=''.join(f'<div><time>{h(d["times"][j][0])}</time><span>{h(d["times"][j][1])}</span></div>' for j in (1,2,4))
-        if lang in ('ru','et'):
-            poster=f'winter-run-poster-{lang}.png'
-            artwork=(f'<div class="run-poster-image">'
-                     f'<img src="{BASE}/assets/{poster}" width="1672" height="941" alt="{h(d["posterAlt"])}" fetchpriority="high">'
-                     f'</div>')
-        else:
-            artwork=(f'<div class="run-poster-en">'
-                     f'<img class="run-poster-en-photo" src="{BASE}/assets/winter-run-wide.webp" width="1672" height="941" alt="" fetchpriority="high">'
-                     f'<div class="run-poster-en-title"><span>ESTONIA</span><strong>WINTER<br>RUN</strong></div>'
-                     f'<div class="run-poster-en-date"><strong>23</strong><span>JANUARY 2027</span><small>NARVA-JÕESUU</small></div>'
-                     f'<div class="run-poster-en-bottom"><div><strong>MEDAL FOR EVERY FINISHER</strong><img src="{BASE}/assets/winter-run-medal.png" width="1536" height="1024" alt="{h(d["medalAlt"])}"></div>'
-                     f'<div><strong>3.5 KM · 7 KM</strong><span>+ 300 M CHILDREN’S RUN</span></div>'
-                     f'<div><strong>FREE SAUNA + CONCERT</strong><span>FOR RUNNERS AFTER THE FINISH</span></div></div></div>')
-        content=(
-            f'<h1 class="run-visually-hidden">Estonia Winter Run 2027</h1>'
-            f'<section class="run-poster" aria-label="{h(d["title"])}">{artwork}</section>'
-            f'<div class="run-poster-actions"><a class="run-poster-price" href="{href(lang,"participant-info/")}#fees">{h(d["allPrices"])} ↗</a>'
-            f'{cta}<a class="run-text-link" href="{href(lang,"participant-info/")}">{h(d["more"])} ↗</a></div>'
-            f'<section class="run-home-next"><div><h2>{h(d["homeNextTitle"])}</h2><p>{h(d["homeNextText"])}</p></div>'
-            f'<div class="run-home-next-links"><a href="{href(lang,"route/")}">{h(d["nav"][2])} ↗</a><a href="{href(lang,"programme/")}">{h(d["nav"][1])} ↗</a></div></section>'
-            f'<div class="run-home-times">{home_times}</div>'
-        )
-    elif idx==1:
-        rows=''.join(f'<li><time>{time}</time><div><h2>{h(name)}</h2><p>{h(text)}</p></div></li>' for time,name,text in d['times'])
-        content=sectionhead+f'<ol class="run-timeline">{rows}</ol>'
-    elif idx==2:
-        content=sectionhead+f'<div class="run-route-simple"><p>{h(d["routeSimple"])}</p><img src="{BASE}/assets/winter-run-route.webp" alt="{h(d["map"])}" width="1054" height="1536"></div>'
-    elif idx==3:
-        rows=''.join(f'<details class="run-info-item"'+(' open' if j==0 else '')+f'><summary>{h(t)}<span aria-hidden="true">+</span></summary><p>{h(text)}</p></details>' for j,(t,text) in enumerate(d['info']))
-        tiers=[]
-        for title,fee,sold in d['ticketTiers']:
-            tier_class='run-fee-tier is-sold' if sold else 'run-fee-tier'
-            status=f'<small>{h(d["soldOut"])}</small>' if sold else ''
-            tiers.append(
-                f'<div class="{tier_class}"><h3>{h(title)}{status}</h3>'
-                f'<p><span>{h(d["adult"])}</span><strong>{fee} €</strong></p></div>'
+
+def escape(value):
+    return html.escape(str(value), quote=True)
+
+
+def language_path(lang):
+    return '/' if lang == 'ru' else f'/{lang}/'
+
+
+def render(lang, copy):
+    prefix = language_path(lang)
+    folder = DOCS / prefix.strip('/') / 'winter-run'
+    path = folder / 'index.html'
+    old_page = path.read_text()
+    shell = old_page.split('<main', 1)[0].strip()
+    # Keep the shared site shell and refresh the WINTER RUN head after rendering.
+    shell = re.sub(r'<body class="[^"]+"', '<body class="subpage ski-page run-page"', shell, count=1)
+    shell = shell.replace('initial-scale=1"', 'initial-scale=1,viewport-fit=cover"')
+    ski_css = f'<link rel="stylesheet" href="{BASE}/skiing.css">'
+    run_css = f'<link rel="stylesheet" href="{BASE}/winter-run.css">'
+    ski_js = f'<script defer src="{BASE}/skiing.js"></script>'
+    run_js = f'<script defer src="{BASE}/winter-run.js"></script>'
+    if ski_css not in shell:
+        shell = shell.replace(run_css, ski_css + '\n' + run_css)
+    if ski_js not in shell:
+        shell = shell.replace(run_js, ski_js + '\n' + run_js)
+
+    contact = (DOCS / prefix.strip('/') / 'contact/index.html').read_text()
+    footer_start = contact.index('<footer')
+    footer = contact[footer_start:contact.index('</footer>', footer_start) + len('</footer>')]
+    labels = LABELS[lang]
+    booking = f'https://fienta.com/{"ru" if lang == "ru" else "et"}/winter-run-2027-talvine-jooks'
+    travel = f'{BASE}{prefix}visit/travel/'
+    panel_titles = dict(zip(TABS, [copy['nav'][2], copy['nav'][1], labels['prices'], copy['nav'][3], copy['nav'][4]]))
+    kids = f'{escape(copy["kids"])} · 300 {labels["unit"]}'
+
+    def register(extra=''):
+        classes = 'ski-register fienta-embed' + (f' {extra}' if extra else '')
+        return (f'<a class="{classes}" href="{booking}">{escape(copy["register"])}'
+                '<span aria-hidden="true">↗</span></a>')
+
+    def disclosures(entries, numbered=False):
+        rows = []
+        for i, (title, body) in enumerate(entries, start=1):
+            title = f'{i}. {title}' if numbered else title
+            initial = ' open' if not numbered and i == 1 else ''
+            rows.append(
+                f'      <details{initial}><summary>{escape(title)}<span aria-hidden="true">+</span></summary>\n'
+                f'        <p>{escape(body)}</p>\n'
+                '      </details>'
             )
-        fees=(
-            f'<section id="fees" class="run-fees"><h2>{h(d["priceHeading"])}</h2>'
-            f'<div class="run-fee-list">{"".join(tiers)}</div>'
-            f'<p class="run-kids-fee"><span>{h(d["kids"])}</span><strong>{d["kidsFee"]} €</strong></p></section>'
-        )
-        content=sectionhead+f'<p class="run-lead">{d["infoIntro"]}</p>{fees}<div class="run-accordions">{rows}</div><div class="run-bottom-note"><a class="run-text-link" href="{site(lang,"visit/travel/")}">{d["travel"]} ↗</a><a class="run-text-link" href="{href(lang,"rules/")}">{d["nav"][4]} ↗</a></div>'
-    else:
-        rows=''.join(f'<details class="run-info-item"><summary><span>{j+1}. {h(t)}</span><span aria-hidden="true">+</span></summary><p>{h(text)}</p></details>' for j,(t,text) in enumerate(d['rules']))
-        content=sectionhead+f'<div class="run-rules-tools"><p>{d["rulesIntro"]}</p><button class="run-text-link" data-run-print>{d["print"]} ↗</button></div><div class="run-accordions run-rules">{rows}</div>'
-    footer=f'<footer class="run-footer"><a href="{site(lang,"")}"><img src="{BASE}/assets/wordmark-horizontal-blue.svg" width="132" height="40" alt="Estonia Winter Fest"></a><a href="mailto:info@winterfest.ee">info@winterfest.ee</a><a href="{site(lang,"privacy/")}">{dict(ru="Данные и приватность",et="Privaatsus",en="Privacy")[lang]}</a></footer>'
-    out=head+shell+'<main id="main" class="run-layout">'+sidebar+'<div class="run-content">'+content+footer+'</div></main></body></html>'
-    dest=DOCS/path(lang,SLUGS[idx]).strip('/')/'index.html'; dest.parent.mkdir(parents=True,exist_ok=True);dest.write_text(out)
+        return '\n'.join(rows)
 
-for lang,d in D.items():
-    for idx in range(5): render(lang,d,idx)
-    catalog=DOCS/('' if lang=='ru' else lang)/'festival/index.html'
-    s=catalog.read_text()
-    tile=f'<article class="experience-tile tile-winter-run" data-category="sport"><a href="{href(lang)}"><div class="tile-photo"><img src="{BASE}/assets/winter-run-wide.webp" width="1672" height="941" alt="{h(d["title"])}" loading="lazy"></div><div class="tile-caption"><h2>Winter Run · 3,5 / 7 km</h2><span class="tile-arrow" aria-hidden="true">↗</span></div></a></article>'
-    if 'tile-winter-run' not in s: s=s.replace('<div class="experiences">','<div class="experiences">'+tile)
-    catalog.write_text(s)
-sitemap=DOCS/'sitemap.xml'; s=sitemap.read_text()
-for lang in D:
-    for slug in SLUGS:
-        url=DOMAIN+path(lang,slug)
-        if '<loc>'+url+'</loc>' not in s: s=s.replace('</urlset>',f'  <url><loc>{url}</loc></url>\n</urlset>')
-sitemap.write_text(s)
-print('Rendered 15 pages, activity links and sitemap.')
+    tabs = []
+    for panel, title in panel_titles.items():
+        active = ' class="is-active"' if panel == 'route' else ''
+        tabs.append(f'  <a id="ski-tab-{panel}" data-ski-tab="{panel}" href="#{panel}"{active}>{escape(title)}</a>')
+    times = '\n'.join(
+        f'      <li><span class="ski-schedule-time">{escape(time)}</span>'
+        f'<div><h2>{escape(title)}</h2><p>{escape(note)}</p></div></li>'
+        for time, title, note in sorted(copy['times'], key=lambda row: re.search(r'\d\d:\d\d', row[0]).group())
+    )
+    fees = []
+    for title, fee, sold in copy['ticketTiers']:
+        tier_class = ' class="is-sold"' if sold else ''
+        status = f'<small>{escape(copy["soldOut"])}</small>' if sold else ''
+        fees.append(f'        <tr{tier_class}><th scope="row">{escape(title)}{status}</th><td>{fee} €</td></tr>')
+    tab_links = '\n'.join(tabs)
+    fee_rows = '\n'.join(fees)
+    route_photo = f'{BASE}/assets/winter-run-route.webp'
+    main = f'''
+<main id="main" class="ski-main run-main">
+  <section class="ski-hero run-hero" aria-labelledby="run-title">
+    <div class="ski-hero-frame run-hero-frame">
+      <picture class="run-hero-photo">
+        <source media="(max-width:760px)" srcset="{BASE}/assets/winter-run-tall.webp">
+        <img src="{BASE}/assets/winter-run-wide.webp" width="1672" height="941" alt="{escape(labels["photo"])}" fetchpriority="high">
+      </picture>
+      <div class="run-hero-copy">
+        <p class="run-hero-date"><time datetime="2027-01-23">{escape(copy["date"])}</time><span>{escape(copy["place"])}</span></p>
+        <h1 id="run-title">WINTER<br>RUN</h1>
+        <p class="run-hero-distances"><strong>{escape(copy["adult"])}</strong><span>{kids}</span></p>
+      </div>
+      <div class="ski-hero-bottom run-hero-bottom"><div class="ski-hero-action">{register()}</div></div>
+    </div>
+  </section>
+  <nav class="ski-jump run-jump" aria-label="{escape(copy["menu"])}">
+{tab_links}
+  </nav>
+  <div class="ski-panels ski-container" id="ski-content">
+    <section class="ski-panel ski-route-panel run-route-panel" id="route" aria-label="{escape(panel_titles["route"])}">
+      <div class="run-route-description">
+        <h2>{escape(copy["homeNextTitle"])}</h2>
+        <p>{escape(copy["routeIntro"])}</p>
+        <p>{escape(copy["routeSimple"])}</p>
+        <a class="ski-outline-button" href="{travel}">{escape(copy["travel"])}<span aria-hidden="true">↗</span></a>
+      </div>
+      <figure class="run-map">
+        <a href="{route_photo}" target="_blank" rel="noopener" aria-label="{escape(copy["zoom"])}">
+          <img src="{route_photo}" alt="{escape(copy["map"])}" width="1054" height="1528" loading="lazy" decoding="async">
+          <span>{escape(copy["zoom"])} <span aria-hidden="true">↗</span></span>
+        </a>
+      </figure>
+    </section>
+    <section class="ski-panel ski-programme-panel" id="programme" aria-label="{escape(panel_titles["programme"])}">
+      <ol class="ski-schedule">
+{times}
+      </ol>
+    </section>
+    <section class="ski-panel ski-prices-panel" id="prices" aria-labelledby="run-prices-title">
+      <h2 id="run-prices-title">{escape(copy["priceHeading"])}</h2>
+      <table class="ski-fees-table run-fees-table">
+        <thead><tr><th scope="col">{escape(labels["people"])}</th><th scope="col">{escape(copy["adult"])}</th></tr></thead>
+        <tbody>
+{fee_rows}
+        </tbody>
+      </table>
+      <p class="run-kids-fee"><span>{kids}</span><strong>{copy["kidsFee"]} €</strong></p>
+    </section>
+    <section class="ski-panel ski-rules-panel run-info-panel" id="participant-info" aria-labelledby="run-info-title">
+      <h2 id="run-info-title">{escape(copy["nav"][3])}</h2>
+      <p class="run-panel-intro">{escape(copy["infoIntro"])}</p>
+      <div class="run-accordion">
+{disclosures(copy["info"])}
+      </div>
+      <a class="ski-outline-button" href="{travel}">{escape(copy["travel"])}<span aria-hidden="true">↗</span></a>
+    </section>
+    <section class="ski-panel ski-rules-panel run-rules-panel" id="rules" aria-labelledby="run-rules-title">
+      <div class="run-rules-head">
+        <div>
+          <h2 id="run-rules-title">{escape(copy["nav"][4])}</h2>
+          <p class="run-panel-intro">{escape(copy["rulesIntro"])}</p>
+        </div>
+        <button class="ski-outline-button" type="button" data-run-print>{escape(copy["print"])}<span aria-hidden="true">↗</span></button>
+      </div>
+      <div class="run-accordion">
+{disclosures(copy["rules"], numbered=True)}
+      </div>
+    </section>
+  </div>
+  <div class="ski-contact ski-container">
+    <div><p>{escape(labels["question"])}</p><a href="mailto:info@winterfest.ee">info@winterfest.ee<span aria-hidden="true">↗</span></a></div>
+    {register("ski-bottom-register")}
+  </div>
+  <div class="ski-mobile-register">{register()}</div>
+</main>
+'''
+    path.write_text(shell + main + footer + '\n</body></html>\n')
+
+    for panel in TABS:
+        if panel == 'prices':
+            continue
+        legacy = folder / panel
+        legacy.mkdir(parents=True, exist_ok=True)
+        target = f'{BASE}{prefix}winter-run/#{panel}'
+        canonical = f'{DOMAIN}{prefix}winter-run/'
+        title = f'WINTER RUN · {escape(panel_titles[panel])}'
+        price_link = (f'<p><a href="{BASE}{prefix}winter-run/#prices">{escape(labels["prices"])}</a></p>'
+                      if panel == 'participant-info' else '')
+        (legacy / 'index.html').write_text(f'''<!DOCTYPE html>
+<html lang="{lang}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{title}</title>
+  <link rel="canonical" href="{canonical}">
+  <meta name="robots" content="noindex,follow">
+  {run_js}
+  <noscript><meta http-equiv="refresh" content="0;url={target}"></noscript>
+</head>
+<body>
+  <main><p><a class="run-redirect" href="{target}">{title}</a></p>{price_link}</main>
+</body>
+</html>
+''')
+
+
+for language, content in DATA.items():
+    render(language, content)
+subprocess.run(['node', str(ROOT / 'tools/prepare-search.mjs'), '--winter-run'], check=True)
+print('Rendered WINTER RUN in RU / ET / EN and connected legacy links.')

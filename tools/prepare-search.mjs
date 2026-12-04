@@ -1,48 +1,54 @@
-// Local authoring tool: NODE_PATH must point to a runtime with Playwright.
+// Full-site generation requires NODE_PATH to point to a runtime with Playwright.
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import http from 'node:http';
 import {createRequire} from 'node:module';
-const {chromium}=createRequire(import.meta.url)('playwright');
+const winterRunOnly=process.argv.includes('--winter-run');
 const root=path.resolve(import.meta.dirname,'..'),docs=path.join(root,'docs');
 const base='/narva-joesuu-winter-fest',origin='https://www.winterfest.ee';
 const langs=['ru','et','en'];
 const home=l=>l==='ru'?'/':`/${l}/`;
 const url=(l,route='')=>origin+home(l)+route;
-const source=await fs.readFile(path.join(docs,'index.html'),'utf8');
-// Capture the existing translations, without inventing or rewriting visible copy.
-const server=http.createServer(async(req,res)=>{
- try{let p=new URL(req.url,'http://localhost').pathname;if(p.startsWith(base))p=p.slice(base.length)||'/';if(p.endsWith('/'))p+='index.html';const f=path.join(docs,p);res.setHeader('Content-Type',p.endsWith('.js')?'application/javascript':p.endsWith('.css')?'text/css':p.endsWith('.html')?'text/html':'application/octet-stream');res.end(await fs.readFile(f));}catch{res.writeHead(404);res.end();}
-}).listen(0,'127.0.0.1');
-await new Promise(r=>server.once('listening',r));
-const browser=await chromium.launch({headless:true,channel:"chrome"});
-const view=await browser.newPage();
-const translations={};
-for(const lang of langs){
- await view.goto(`http://127.0.0.1:${server.address().port}/?lang=${lang}`);
- await view.waitForFunction(l=>document.documentElement.lang===l,lang);
- translations[lang]=await view.evaluate(()=>({
-  text:Object.fromEntries([...document.querySelectorAll('[data-i18n],[data-i18n-html]')].map(e=>[e.dataset.i18n||e.dataset.i18nHtml,e.innerHTML])),
-  alt:Object.fromEntries([...document.querySelectorAll('[data-alt]')].map(e=>[e.dataset.alt,e.alt])),
-  label:Object.fromEntries([...document.querySelectorAll('[data-label]')].map(e=>[e.dataset.label,e.getAttribute('aria-label')]))
- }));
+
+if(!winterRunOnly)await renderHomeTranslations();
+
+async function renderHomeTranslations(){
+ const {chromium}=createRequire(import.meta.url)('playwright');
+ const source=await fs.readFile(path.join(docs,'index.html'),'utf8');
+ // Capture the existing translations, without inventing or rewriting visible copy.
+ const server=http.createServer(async(req,res)=>{
+  try{let p=new URL(req.url,'http://localhost').pathname;if(p.startsWith(base))p=p.slice(base.length)||'/';if(p.endsWith('/'))p+='index.html';const f=path.join(docs,p);res.setHeader('Content-Type',p.endsWith('.js')?'application/javascript':p.endsWith('.css')?'text/css':p.endsWith('.html')?'text/html':'application/octet-stream');res.end(await fs.readFile(f));}catch{res.writeHead(404);res.end();}
+ }).listen(0,'127.0.0.1');
+ await new Promise(r=>server.once('listening',r));
+ const browser=await chromium.launch({headless:true,channel:"chrome"});
+ const view=await browser.newPage();
+ const translations={};
+ for(const lang of langs){
+  await view.goto(`http://127.0.0.1:${server.address().port}/?lang=${lang}`);
+  await view.waitForFunction(l=>document.documentElement.lang===l,lang);
+  translations[lang]=await view.evaluate(()=>({
+   text:Object.fromEntries([...document.querySelectorAll('[data-i18n],[data-i18n-html]')].map(e=>[e.dataset.i18n||e.dataset.i18nHtml,e.innerHTML])),
+   alt:Object.fromEntries([...document.querySelectorAll('[data-alt]')].map(e=>[e.dataset.alt,e.alt])),
+   label:Object.fromEntries([...document.querySelectorAll('[data-label]')].map(e=>[e.dataset.label,e.getAttribute('aria-label')]))
+  }));
+ }
+ const context=await browser.newContext({javaScriptEnabled:false});
+ const page=await context.newPage();
+ await page.route('**/*',r=>r.abort());
+ for(const lang of langs){
+  await page.setContent(source,{waitUntil:'domcontentloaded'});
+  await page.evaluate(({lang,copy,base})=>{
+   document.documentElement.lang=lang;
+   document.querySelectorAll('[data-i18n],[data-i18n-html]').forEach(e=>e.innerHTML=copy.text[e.dataset.i18n||e.dataset.i18nHtml]);
+   document.querySelectorAll('[data-alt]').forEach(e=>e.alt=copy.alt[e.dataset.alt]);
+   document.querySelectorAll('[data-label]').forEach(e=>e.setAttribute('aria-label',copy.label[e.dataset.label]));
+   document.querySelectorAll('[data-lang]').forEach(e=>e.setAttribute('aria-pressed',String(e.dataset.lang===lang)));
+   document.querySelectorAll('[data-site-route]').forEach(e=>e.setAttribute('href',base+(lang==='ru'?'':'/'+lang)+e.dataset.siteRoute));
+  },{lang,copy:translations[lang],base});
+  const dest=path.join(docs,lang==='ru'?'':lang,'index.html');await fs.mkdir(path.dirname(dest),{recursive:true});await fs.writeFile(dest,await page.content());
+ }
+ await browser.close();server.close();
 }
-const context=await browser.newContext({javaScriptEnabled:false});
-const page=await context.newPage();
-await page.route('**/*',r=>r.abort());
-for(const lang of langs){
- await page.setContent(source,{waitUntil:'domcontentloaded'});
- await page.evaluate(({lang,copy,base})=>{
-  document.documentElement.lang=lang;
-  document.querySelectorAll('[data-i18n],[data-i18n-html]').forEach(e=>e.innerHTML=copy.text[e.dataset.i18n||e.dataset.i18nHtml]);
-  document.querySelectorAll('[data-alt]').forEach(e=>e.alt=copy.alt[e.dataset.alt]);
-  document.querySelectorAll('[data-label]').forEach(e=>e.setAttribute('aria-label',copy.label[e.dataset.label]));
-  document.querySelectorAll('[data-lang]').forEach(e=>e.setAttribute('aria-pressed',String(e.dataset.lang===lang)));
-  document.querySelectorAll('[data-site-route]').forEach(e=>e.setAttribute('href',base+(lang==='ru'?'':'/'+lang)+e.dataset.siteRoute));
- },{lang,copy:translations[lang],base});
- const dest=path.join(docs,lang==='ru'?'':lang,'index.html');await fs.mkdir(path.dirname(dest),{recursive:true});await fs.writeFile(dest,await page.content());
-}
-await browser.close();server.close();
 
 const seoPage=(titles,descriptions,image='hero-1600.webp',about='festival')=>({titles,descriptions,image,about});
 const pages={
@@ -106,18 +112,6 @@ const pages={
  'winter-run/':seoPage(
   ['Winter Run 2027 — зимний забег в Эстонии, Нарва-Йыэсуу','Winter Run 2027 — talvejooks Eestis, Narva-Jõesuus','Winter Run 2027 — winter race in Estonia, Narva-Jõesuu'],
   ['23 января в Нарва-Йыэсуу: зимний забег на 3,5 и 7 км и детский старт 300 м. Маршрут у моря, медаль каждому участнику, бани и концерт фестиваля.','23. jaanuaril Narva-Jõesuus: mereäärne talvejooks 3,5 ja 7 km rajal ning 300 m lastejooks. Finišimedal, saunad ja festivali kontsert.','23 January in Narva-Jõesuu, Estonia: a seaside winter run with 3.5 km and 7 km races and a 300 m children’s run. Finisher medals, saunas and a festival concert.'],'winter-run-wide.webp','run'),
- 'winter-run/participant-info/':seoPage(
-  ['Winter Run — информация участнику зимнего забега','Winter Run — osaleja info','Winter Run — participant information'],
-  ['Получение номера, старт, гардероб, душ, бани, награждение и другие важные детали Winter Run 23 января 2027 в Нарва-Йыэсуу.','Numbri väljastamine, start, riietusruum, dušš, saunad, autasustamine ja muu oluline info Winter Runil 23. jaanuaril 2027.','Bib collection, start, changing area, showers, saunas, awards and practical details for Winter Run in Narva-Jõesuu on 23 January 2027.'],'winter-run-wide.webp','run'),
- 'winter-run/programme/':seoPage(
-  ['Winter Run — программа забега 23 января 2027','Winter Run — jooksupäeva programm 23.01.2027','Winter Run — race-day programme, 23 January 2027'],
-  ['Выдача номеров, детский старт, забеги на 7 и 3,5 км и награждение Winter Run в Нарва-Йыэсуу.','Numbrite väljastamine, lastejooks, 7 ja 3,5 km stardid ning Winter Runi autasustamine Narva-Jõesuus.','Bib collection, children’s run, 7 km and 3.5 km starts, and Winter Run awards in Narva-Jõesuu.'],'winter-run-wide.webp','run'),
- 'winter-run/route/':seoPage(
-  ['Маршрут Winter Run — 3,5 и 7 км в Нарва-Йыэсуу','Winter Runi rada — 3,5 ja 7 km Narva-Jõesuus','Winter Run route — 3.5 km and 7 km in Narva-Jõesuu'],
-  ['Карта зимнего забега по улицам Aia и Vabaduse вдоль побережья Нарва-Йыэсуу. Один круг — 3,5 км, два круга — 7 км.','Talvejooksu kaart Aia tänaval ja Vabaduse tänava kergliiklusteel mööda Narva-Jõesuu rannikut. Üks ring 3,5 km, kaks ringi 7 km.','Winter race map along Aia Street and the Vabaduse path on the Narva-Jõesuu coast. One lap is 3.5 km and two laps are 7 km.'],'winter-run-route.webp','run'),
- 'winter-run/rules/':seoPage(
-  ['Winter Run 2027 — правила зимнего забега','Winter Run 2027 — talvejooksu juhend','Winter Run 2027 — winter race rules'],
-  ['Правила участия, дистанции, безопасность, результаты, награждение и условия отмены Winter Run 23 января 2027 в Нарва-Йыэсуу.','Winter Runi osalemistingimused, distantsid, ohutus, tulemused, autasustamine ja ärajäämise tingimused 23. jaanuaril 2027.','Participation rules, distances, safety, results, awards and cancellation terms for Winter Run in Narva-Jõesuu on 23 January 2027.'],'winter-run-wide.webp','run')
 };
 const esc=s=>s.replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;');
 const organization={'@type':'Organization','@id':origin+'/#organizer',name:'MTÜ Noorteaeg',url:'https://noorteaeg.ee',email:'info@winterfest.ee',logo:{'@type':'ImageObject',url:origin+'/favicon-192.png',width:192,height:192}};
@@ -131,12 +125,13 @@ const events={
  cup:{'@type':'SportsEvent','@id':origin+'/winter-cup/#event',name:'Winter Cup 2027',startDate:'2027-01-22',endDate:'2027-01-22',eventStatus:'https://schema.org/EventScheduled',eventAttendanceMode:'https://schema.org/OfflineEventAttendanceMode',url:origin+'/winter-cup/',image:[origin+'/assets/cup-1600.webp'],location:venue,organizer:{'@id':organization['@id']}},
  run:{'@type':'SportsEvent','@id':origin+'/winter-run/#event',name:'Estonia Winter Run 2027',alternateName:['Winter Run','Talvejooks Narva-Jõesuus','Зимний забег в Нарва-Йыэсуу'],startDate:'2027-01-23T12:00:00+02:00',endDate:'2027-01-23T13:30:00+02:00',eventStatus:'https://schema.org/EventScheduled',eventAttendanceMode:'https://schema.org/OfflineEventAttendanceMode',url:origin+'/winter-run/',image:[origin+'/assets/winter-run-wide.webp'],location:{'@type':'Place',name:'Narva-Jõesuu sadam',address:{'@type':'PostalAddress',streetAddress:'Suur-Lootsi 4',addressLocality:'Narva-Jõesuu',addressRegion:'Ida-Virumaa',addressCountry:'EE'}},organizer:{'@id':organization['@id']}}
 };
-for(const [route,data] of Object.entries(pages))for(const [i,lang] of langs.entries()){
+const selectedPages=winterRunOnly?[['winter-run/',pages['winter-run/']]]:Object.entries(pages);
+for(const [route,data] of selectedPages)for(const [i,lang] of langs.entries()){
  const f=path.join(docs,lang==='ru'?'':lang,route,'index.html');let html=await fs.readFile(f,'utf8');
  html=html.replace(/<title>.*?<\/title>/s,'').replace(/<meta\b[^>]*(?:name="(?:description|robots|twitter:[^"]+)"|property="og:[^"]+")[^>]*>/g,'').replace(/<link\b[^>]*rel="(?:canonical|alternate)"[^>]*>/g,'').replace(/<script[^>]*id="wf-search-data"[^>]*>.*?<\/script>/sg,'');
  // The Winter Run renderer previously emitted a second, conflicting Event block.
  if(route.startsWith('winter-run/'))html=html.replace(/<script type="application\/ld\+json">.*?<\/script>/s,'');
- html=html.replace(/<link\b[^>]*rel="(?:icon|shortcut icon|apple-touch-icon|manifest)"[^>]*>/gi,'');
+ if(!winterRunOnly)html=html.replace(/<link\b[^>]*rel="(?:icon|shortcut icon|apple-touch-icon|manifest)"[^>]*>/gi,'');
  html=html.replace(/\s+<\/head>/,'</head>');
  const canonical=url(lang,route),image=origin+'/assets/'+(data.about==='cup'?`cup-poster-${lang}-1920.webp`:data.image);
  let event=data.about==='cup'?{...events.cup,image:[origin+`/assets/cup-poster-${lang}-1920.webp`]}:events[data.about];
@@ -155,23 +150,28 @@ for(const [route,data] of Object.entries(pages))for(const [i,lang] of langs.entr
  await fs.writeFile(f,html.replace('</head>',head+'</head>'));
 }
 
-// Google Search needs a crawlable, stable favicon URL. Data URLs are not used here.
-const iconHead=`<link rel="icon" type="image/png" sizes="192x192" href="${base}/favicon-192.png"><link rel="icon" type="image/png" sizes="48x48" href="${base}/favicon-48.png"><link rel="shortcut icon" href="${base}/favicon.ico"><link rel="apple-touch-icon" sizes="180x180" href="${base}/apple-touch-icon.png"><link rel="manifest" href="${base}/site.webmanifest">`;
-for(const f of await walkHtml(docs)){
- let html=await fs.readFile(f,'utf8');
- html=html.replace(/<link\b[^>]*rel="(?:icon|shortcut icon|apple-touch-icon|manifest)"[^>]*>/gi,'');
- html=html.replace('</head>',iconHead+'</head>');
- if(/Правила будут опубликованы позже|Reeglid avaldatakse hiljem|Rules will be published later/.test(html)){
-  html=html.replace(/<meta\b[^>]*name="robots"[^>]*>/gi,'').replace('</head>','<meta name="robots" content="noindex,follow">'+'</head>');
- }
- await fs.writeFile(f,html);
-}
+if(winterRunOnly)console.log(`Prepared ${langs.length} Winter Run pages.`);
+else await refreshSiteIndex();
 
-const indexableRoutes=[...new Set([...Object.keys(pages),'festival/family/','festival/retro-winter/','skiing/','festival/sports/','visit/explore/','partners/','contact/','winter-cup/municipalities/rules/'])];
-const sitemap=indexableRoutes.flatMap(route=>langs.map(lang=>`  <url><loc>${url(lang,route)}</loc>${langs.map(l=>`<xhtml:link rel="alternate" hreflang="${l}" href="${url(l,route)}"/>`).join('')}<xhtml:link rel="alternate" hreflang="x-default" href="${url('et',route)}"/></url>`)).join('\n');
-await fs.writeFile(path.join(docs,'sitemap.xml'),`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${sitemap}\n</urlset>\n`);
-await fs.writeFile(path.join(docs,'robots.txt'),`User-agent: *\nAllow: /\n\nSitemap: ${origin}/sitemap.xml\n`);
-console.log(`Prepared ${Object.keys(pages).length*langs.length} priority pages, favicon links and sitemap.`);
+async function refreshSiteIndex(){
+ // Google Search needs a crawlable, stable favicon URL. Data URLs are not used here.
+ const iconHead=`<link rel="icon" type="image/png" sizes="192x192" href="${base}/favicon-192.png"><link rel="icon" type="image/png" sizes="48x48" href="${base}/favicon-48.png"><link rel="shortcut icon" href="${base}/favicon.ico"><link rel="apple-touch-icon" sizes="180x180" href="${base}/apple-touch-icon.png"><link rel="manifest" href="${base}/site.webmanifest">`;
+ for(const f of await walkHtml(docs)){
+  let html=await fs.readFile(f,'utf8');
+  html=html.replace(/<link\b[^>]*rel="(?:icon|shortcut icon|apple-touch-icon|manifest)"[^>]*>/gi,'');
+  html=html.replace('</head>',iconHead+'</head>');
+  if(/Правила будут опубликованы позже|Reeglid avaldatakse hiljem|Rules will be published later/.test(html)){
+   html=html.replace(/<meta\b[^>]*name="robots"[^>]*>/gi,'').replace('</head>','<meta name="robots" content="noindex,follow">'+'</head>');
+  }
+  await fs.writeFile(f,html);
+ }
+
+ const indexableRoutes=[...new Set([...Object.keys(pages),'festival/family/','festival/retro-winter/','skiing/','festival/sports/','visit/explore/','partners/','contact/','winter-cup/municipalities/rules/'])];
+ const sitemap=indexableRoutes.flatMap(route=>langs.map(lang=>`  <url><loc>${url(lang,route)}</loc>${langs.map(l=>`<xhtml:link rel="alternate" hreflang="${l}" href="${url(l,route)}"/>`).join('')}<xhtml:link rel="alternate" hreflang="x-default" href="${url('et',route)}"/></url>`)).join('\n');
+ await fs.writeFile(path.join(docs,'sitemap.xml'),`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${sitemap}\n</urlset>\n`);
+ await fs.writeFile(path.join(docs,'robots.txt'),`User-agent: *\nAllow: /\n\nSitemap: ${origin}/sitemap.xml\n`);
+ console.log(`Prepared ${Object.keys(pages).length*langs.length} priority pages, favicon links and sitemap.`);
+}
 
 async function walkHtml(dir){
  const files=[];

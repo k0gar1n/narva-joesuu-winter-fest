@@ -39,22 +39,22 @@ const assetVersions=new Map();
 for(const file of await readdir(source)){
  if(/\.(css|js)$/.test(file))assetVersions.set('/'+file,createHash('sha256').update(await readFile(path.join(source,file))).digest('hex').slice(0,12));
 }
-// Give the schedule and its imports new paths when their content changes.
+// Give activity assets new paths when their content changes.
 // The CDN can reuse an older response when only its query string changes.
-const scheduleAssets=new Map();
-function addScheduleAsset(file,content){
+const versionedAssets=new Map();
+function addVersionedAsset(file,content){
  const version=createHash('sha256').update(content).digest('hex').slice(0,12);
  const extension=path.extname(file);
  const name=`${file.slice(0,-extension.length)}.${version}${extension}`;
- scheduleAssets.set('/'+file,{name,content});
+ versionedAssets.set('/'+file,{name,content});
 }
-for(const file of ['programme-data.js','programme-timeline.js','festival-schedule.css']){
- addScheduleAsset(file,await readFile(path.join(source,file),'utf8'));
+for(const file of ['programme-data.js','programme-timeline.js','festival-schedule.css','winter-run.css','winter-run.js','skiing.js']){
+ addVersionedAsset(file,await readFile(path.join(source,file),'utf8'));
 }
 const scheduleModule='festival-schedule.js';
 const scheduleSource=await readFile(path.join(source,scheduleModule),'utf8');
-addScheduleAsset(scheduleModule,scheduleSource.replace(/from '(\.\/programme-(?:data|timeline)\.js)'/g,(_match,specifier)=>
- `from './${scheduleAssets.get(specifier.slice(1)).name}'`
+addVersionedAsset(scheduleModule,scheduleSource.replace(/from '(\.\/programme-(?:data|timeline)\.js)'/g,(_match,specifier)=>
+ `from './${versionedAssets.get(specifier.slice(1)).name}'`
 ));
 async function build(relative=''){
  for(const entry of await readdir(path.join(source,relative),{withFileTypes:true})){
@@ -74,8 +74,8 @@ async function build(relative=''){
     content=content.replaceAll('href="/?lang=et"','href="/et/"').replaceAll('href="/?lang=en"','href="/en/"').replaceAll('href="/?lang=ru"','href="/"');
    }
    if(name.endsWith('.html'))content=content.replace(/((?:src|href)=")([^"?]+)(?:\?[^" ]*)?(")/g,(match,start,url,end)=>{
-    const scheduleAsset=scheduleAssets.get(url);
-    if(scheduleAsset)return `${start}/${scheduleAsset.name}${end}`;
+    const asset=versionedAssets.get(url);
+    if(asset)return `${start}/${asset.name}${end}`;
     return assetVersions.has(url)?`${start}${url}?v=${assetVersions.get(url)}${end}`:match;
    });
    if(name==='config.js')content=content.replace('window.WF_BASE="'+githubBase+'";','window.WF_BASE="";');
@@ -85,7 +85,7 @@ async function build(relative=''){
  }
 }
 await build();
-for(const {name,content} of scheduleAssets.values()){
+for(const {name,content} of versionedAssets.values()){
  await writeFile(path.join(output,name),content);
  count++;
 }

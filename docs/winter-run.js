@@ -1,18 +1,28 @@
 (() => {
-  const sidebar = document.querySelector('.run-sidebar');
-  const toggle = document.querySelector('.run-menu-toggle');
-  const closeMenu = () => { sidebar?.classList.remove('is-open'); toggle?.setAttribute('aria-expanded', 'false'); };
-  toggle?.addEventListener('click', () => {
-    const open = sidebar.classList.toggle('is-open');
-    toggle.setAttribute('aria-expanded', String(open));
-  });
-  document.addEventListener('click', e => { if (sidebar && !sidebar.contains(e.target)) closeMenu(); });
-  document.addEventListener('keydown', e => { if (e.key === 'Escape' && sidebar?.classList.contains('is-open')) { closeMenu(); toggle.focus(); } });
-  let printState = [];
+  const redirect = document.querySelector('a.run-redirect[href]');
+  if (redirect) {
+    const target = new URL(redirect.href);
+    if (location.search) target.search = location.search;
+    if (location.hash === '#fees' || location.hash === '#prices') target.hash = 'prices';
+    if (target.href !== location.href) location.replace(target.href);
+    return;
+  }
+
+  let printState;
   window.addEventListener('beforeprint', () => {
-    printState = [...document.querySelectorAll('.run-rules details')].map(el => [el, el.open]);
-    printState.forEach(([el]) => { el.open = true; });
+    if (printState) return;
+    printState = [...document.querySelectorAll('.run-rules-panel details')].map(detail => [detail, detail.open]);
+    printState.forEach(([detail]) => { detail.open = true; });
   });
-  window.addEventListener('afterprint', () => printState.forEach(([el, open]) => { el.open = open; }));
-  document.querySelector('[data-run-print]')?.addEventListener('click', () => window.print());
+  window.addEventListener('afterprint', () => {
+    if (!printState) return;
+    printState.forEach(([detail, open]) => { detail.open = open; });
+    printState = undefined;
+  });
+  document.querySelectorAll('[data-run-print]').forEach(control => {
+    control.addEventListener('click', event => {
+      event.preventDefault();
+      window.print();
+    });
+  });
 })();
