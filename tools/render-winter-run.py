@@ -16,17 +16,14 @@ DATA = json.loads((ROOT / 'tools/winter-run-content.json').read_text())
 LABELS = {
     'ru': {
         'prices': 'Цены', 'people': 'Участники', 'unit': 'м',
-        'photo': 'Бегуны на заснеженном побережье Нарва-Йыэсуу',
         'question': 'Есть вопрос о забеге?',
     },
     'et': {
         'prices': 'Hinnad', 'people': 'Osalejad', 'unit': 'm',
-        'photo': 'Jooksjad Narva-Jõesuu lumisel rannikul',
         'question': 'Küsimus talvejooksu kohta?',
     },
     'en': {
         'prices': 'Fees', 'people': 'Participants', 'unit': 'm',
-        'photo': 'Runners on the snowy coast of Narva-Jõesuu',
         'question': 'A question about the race?',
     },
 }
@@ -101,20 +98,22 @@ def render(lang, copy):
     tab_links = '\n'.join(tabs)
     fee_rows = '\n'.join(fees)
     route_photo = f'{BASE}/assets/winter-run-route.webp'
+    poster = f'{BASE}/assets/winter-run-medal-poster.webp'
     main = f'''
 <main id="main" class="ski-main run-main">
   <section class="ski-hero run-hero" aria-labelledby="run-title">
-    <div class="ski-hero-frame run-hero-frame">
-      <picture class="run-hero-photo">
-        <source media="(max-width:760px)" srcset="{BASE}/assets/winter-run-tall.webp">
-        <img src="{BASE}/assets/winter-run-wide.webp" width="1672" height="941" alt="{escape(labels["photo"])}" fetchpriority="high">
-      </picture>
-      <div class="run-hero-copy">
-        <p class="run-hero-date"><time datetime="2027-01-23">{escape(copy["date"])}</time><span>{escape(copy["place"])}</span></p>
-        <h1 id="run-title">WINTER<br>RUN</h1>
-        <p class="run-hero-distances"><strong>{escape(copy["adult"])}</strong><span>{kids}</span></p>
+    <h1 id="run-title" class="ski-sr">WINTER RUN</h1>
+    <div class="run-hero-artwork">
+      <a class="run-hero-photo" href="{poster}" target="_blank" rel="noopener" title="{escape(copy["posterOpen"])}">
+        <img src="{poster}" width="1672" height="941" alt="{escape(copy["posterAlt"])}" fetchpriority="high">
+      </a>
+    </div>
+    <div class="ski-hero-bottom run-hero-bottom">
+      <div class="run-hero-details">
+        <p><time datetime="2027-01-23">{escape(copy["date"])}</time><span>{escape(copy["place"])}</span></p>
+        <p><strong>{escape(copy["adult"])}</strong><span>{kids}</span></p>
       </div>
-      <div class="ski-hero-bottom run-hero-bottom"><div class="ski-hero-action">{register()}</div></div>
+      <div class="ski-hero-action">{register()}</div>
     </div>
   </section>
   <nav class="ski-jump run-jump" aria-label="{escape(copy["menu"])}">

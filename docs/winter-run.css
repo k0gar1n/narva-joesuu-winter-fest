@@ -1,89 +1,52 @@
-/* WINTER RUN uses the shared activity layout with a photographic opening. */
-.run-page .run-hero-frame {
-  position: relative;
-  isolation: isolate;
-}
-
-.run-page .run-hero-photo {
-  position: relative;
+/* Keep the medal, date and activity details inside the poster visible. */
+.run-page .run-hero {
   display: block;
-  height: clamp(300px, 81vw, 345px);
-  overflow: hidden;
-  background: #24465b;
+  background: var(--ski-ice);
 }
 
-.run-hero-photo::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(90deg, #061725b8, #06172552 60%, #06172500),
-              linear-gradient(0deg, #06172563, #06172500 54%);
-  pointer-events: none;
+.run-hero-artwork {
+  background: #213449;
+}
+
+.run-hero-photo {
+  display: block;
+  width: 100%;
+  margin-inline: auto;
+  cursor: zoom-in;
+}
+
+.run-hero-photo:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: -4px;
 }
 
 .run-hero-photo img {
   display: block;
   width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center 45%;
+  height: auto;
+  aspect-ratio: 1672 / 941;
 }
 
-.run-hero-copy {
-  position: absolute;
-  inset: 0 0 auto;
-  z-index: 1;
-  padding: clamp(23px, 7vw, 40px) var(--ski-pad) 0;
-  color: #fff;
-  text-shadow: 0 2px 12px #05142380;
+.run-hero .run-hero-bottom {
+  gap: 14px;
+  flex-direction: column;
 }
 
-.run-hero-date {
+.run-hero-details {
+  color: var(--ski-ink);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.run-hero-details p {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
-  gap: 5px 10px;
-  margin: 0 0 15px;
-  font-size: clamp(11px, 3.2vw, 15px);
-  font-weight: 800;
-  line-height: 1.4;
-}
-
-.run-hero-date time {
-  padding: 5px 8px;
-  background: var(--blue);
-  text-shadow: none;
-}
-
-.run-page .run-hero h1 {
-  max-width: none;
+  gap: 0 10px;
   margin: 0;
-  color: #f3faff;
-  font: 400 clamp(56px, 16vw, 86px)/.98 Anton, Oswald, sans-serif;
-  letter-spacing: -.025em;
 }
 
-.run-hero-distances {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 3px 14px;
-  max-width: 34ch;
-  margin: 15px 0 0;
-  color: #f3faff;
-  font-size: clamp(12px, 3.4vw, 17px);
+.run-hero-details time {
   font-weight: 800;
-  line-height: 1.45;
-}
-
-.run-hero-distances span {
-  font-weight: 650;
-}
-
-.run-hero-bottom {
-  position: relative;
-  z-index: 2;
-  padding-inline: var(--ski-pad);
 }
 
 .run-page .ski-register .brand-arrow,
@@ -284,56 +247,31 @@
 }
 
 @media (min-width: 761px) {
-  .run-page .run-hero-frame {
+  .run-hero-photo {
+    --run-photo-height: max(300px, 100svh - var(--ski-header-height) - var(--ski-tabs-height) - 82px);
+    width: min(100%, 1672px, calc(var(--run-photo-height) * 1672 / 941));
+  }
+
+  .run-hero .run-hero-bottom {
+    position: static;
     width: 100%;
-    height: clamp(295px, calc(100svh - var(--ski-header-height) - var(--ski-tabs-height)), 900px);
-    aspect-ratio: auto;
+    max-width: 1440px;
+    margin-inline: auto;
+    padding: 16px var(--ski-pad);
+    flex-direction: row;
+    align-items: center;
   }
 
-  .run-page .run-hero-photo {
-    height: 100%;
+  .run-hero .ski-hero-action {
+    width: 300px;
   }
 
-  .run-hero-photo::after {
-    background: linear-gradient(90deg, #061725b8, #06172544 47%, #06172500 70%),
-                linear-gradient(0deg, #06172560, #06172500 36%);
+  .run-hero-details {
+    margin-right: auto;
   }
 
-  .run-hero-photo img {
-    object-position: center 46%;
-  }
-
-  .run-hero-copy {
-    inset: 0 0 0 0;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: flex-start;
-    padding: 0 max(var(--ski-pad), calc((100% - 1300px) / 2));
-    pointer-events: none;
-  }
-
-  .run-hero-date {
-    margin-bottom: clamp(12px, 2.6vh, 30px);
-    font-size: clamp(13px, 1.5vw, 19px);
-  }
-
-  .run-hero-date time {
-    padding: 7px 12px;
-  }
-
-  .run-page .run-hero h1 {
-    font-size: clamp(65px, min(12vw, 16vh), 155px);
-  }
-
-  .run-hero-distances {
-    margin-top: clamp(12px, 2.5vh, 26px);
-    font-size: clamp(14px, 1.65vw, 22px);
-  }
-
-  .run-hero-bottom {
-    position: absolute;
-    padding-inline: 0;
+  html:not([lang="en"]) .run-hero-details {
+    display: none;
   }
 
   .run-page .run-jump a {
