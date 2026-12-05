@@ -2,12 +2,10 @@ import {readFile, writeFile, readdir, mkdir, copyFile, rm} from 'node:fs/promise
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {createHash} from 'node:crypto';
-import {renderHomeProgramme} from './home-programme.mjs';
 
 const source=fileURLToPath(new URL('../docs/',import.meta.url));
 const output=fileURLToPath(new URL('../dist/',import.meta.url));
 const githubBase='/narva-joesuu-winter-fest';
-const homeLanguages={'index.html':'ru','et/index.html':'et','en/index.html':'en'};
 const githubOrigin='https://k0gar1n.github.io'+githubBase;
 const siteUrl=process.env.SITE_URL||'https://www.winterfest.ee';
 const parsed=new URL(siteUrl);
@@ -50,7 +48,7 @@ function addVersionedAsset(file,content){
  const name=`${file.slice(0,-extension.length)}.${version}${extension}`;
  versionedAssets.set('/'+file,{name,content});
 }
-for(const file of ['app.js','translations.js','programme-data.js','programme-timeline.js','festival-schedule.css','winter-run.css','winter-run.js','skiing.js']){
+for(const file of ['app.js','translations.js','home-programme.css','programme-data.js','programme-timeline.js','festival-schedule.css','winter-run.css','winter-run.js','skiing.js']){
  addVersionedAsset(file,await readFile(path.join(source,file),'utf8'));
 }
 const scheduleModule='festival-schedule.js';
@@ -69,7 +67,6 @@ async function build(relative=''){
    content=content.replaceAll(githubOrigin,origin).replaceAll(githubBase+'/','/');
    if(name.endsWith('.html')){
     if(!content.includes('<head>'))throw Error(`Missing <head> in ${name}`);
-    if(homeLanguages[name])content=renderHomeProgramme(content,homeLanguages[name],'');
     content=content.replace('<head>',`<head>${googleTag}${clarityTag}`);
     // One shared embed per page; the source pages keep their editable settings.
     content=content.replace(/<script\b[^>]*\bsrc=["']https:\/\/fienta\.com\/embed\.js["'][^>]*>\s*<\/script>/gi,'');

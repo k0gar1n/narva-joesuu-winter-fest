@@ -18,8 +18,8 @@
  creditsTitle:'ОБ ИЗОБРАЖЕНИЯХ',creditsText:'Изображения фестиваля передают атмосферу будущего события; это не фоторепортаж с прошлых Winter Fest. Концертный кадр используется как образ вечерней программы.',creditsSkates:'Фото коньков: Matthew Fournier / Unsplash.',
  });
  const copy={ru,...window.WF_TRANSLATIONS};
- Object.assign(copy.et,{allActivities:'Kõik tegevused',fullProgramme:'Kogu programm',privacyLink:'Privaatsus',visitSource:'Reisiplaan ja kasulikud aadressid'});
- Object.assign(copy.en,{allActivities:'All activities',fullProgramme:'Full programme',privacyLink:'Privacy',visitSource:'Your trip and useful addresses'});
+ Object.assign(copy.et,{allActivities:'Kõik tegevused',privacyLink:'Privaatsus',visitSource:'Reisiplaan ja kasulikud aadressid'});
+ Object.assign(copy.en,{allActivities:'All activities',privacyLink:'Privacy',visitSource:'Your trip and useful addresses'});
  const menu=$('#mobile-menu'),detail=$('#detail-dialog'),menuButton=$('.menu-toggle');
  let activeDetail=null,lastFocus=null,lang='ru';
 
