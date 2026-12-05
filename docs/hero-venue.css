@@ -1,0 +1,48 @@
+.hero-venue {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  max-width: 100%;
+  min-height: 44px;
+  color: var(--blue);
+  font-size: 14px;
+  font-weight: 650;
+  line-height: 1.4;
+  pointer-events: auto;
+}
+
+.hero-venue-name {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1px 9px;
+}
+
+.hero-venue-name strong {
+  font-weight: 850;
+  white-space: nowrap;
+}
+
+.hero-venue .brand-arrow {
+  background: currentColor;
+  transform: rotate(-35deg) scale(.8);
+}
+
+.hero-venue:hover .hero-venue-name > * {
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+
+.hero-venue:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+@media (min-width: 761px) {
+  .hero-venue {
+    margin-top: 8px;
+    padding: 8px 14px;
+    background: var(--navy);
+    color: var(--paper);
+    font-size: clamp(14px, 1.2vw, 19px);
+  }
+}
