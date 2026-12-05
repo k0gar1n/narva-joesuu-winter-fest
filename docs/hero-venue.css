@@ -22,11 +22,6 @@
   white-space: nowrap;
 }
 
-.hero-venue .brand-arrow {
-  background: currentColor;
-  transform: rotate(-35deg) scale(.8);
-}
-
 .hero-venue:hover .hero-venue-name > * {
   text-decoration: underline;
   text-underline-offset: .2em;
