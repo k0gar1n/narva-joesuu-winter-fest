@@ -3,6 +3,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import http from 'node:http';
 import {createRequire} from 'node:module';
+import {renderHomeProgramme} from './home-programme.mjs';
 const winterRunOnly=process.argv.includes('--winter-run');
 const root=path.resolve(import.meta.dirname,'..'),docs=path.join(root,'docs');
 const base='/narva-joesuu-winter-fest',origin='https://www.winterfest.ee';
@@ -45,7 +46,7 @@ async function renderHomeTranslations(){
    document.querySelectorAll('[data-lang]').forEach(e=>e.setAttribute('aria-pressed',String(e.dataset.lang===lang)));
    document.querySelectorAll('[data-site-route]').forEach(e=>e.setAttribute('href',base+(lang==='ru'?'':'/'+lang)+e.dataset.siteRoute));
   },{lang,copy:translations[lang],base});
-  const dest=path.join(docs,lang==='ru'?'':lang,'index.html');await fs.mkdir(path.dirname(dest),{recursive:true});await fs.writeFile(dest,await page.content());
+  const dest=path.join(docs,lang==='ru'?'':lang,'index.html');await fs.mkdir(path.dirname(dest),{recursive:true});await fs.writeFile(dest,renderHomeProgramme(await page.content(),lang,base));
  }
  await browser.close();server.close();
 }
