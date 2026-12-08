@@ -620,8 +620,6 @@ button.wf-schedule__event[data-variant="list"]::after {
 .wf-schedule__detail-link {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 20px;
   width: fit-content;
   min-height: 46px;
   margin-top: 20px;

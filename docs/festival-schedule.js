@@ -173,9 +173,6 @@ function showEvent(event, trigger) {
   const route = activityHref(event.route);
   if (route) {
     const link = el('a', 'detail-link', labels.open);
-    const arrow = el('span', null, '↗');
-    arrow.setAttribute('aria-hidden', 'true');
-    link.append(arrow);
     link.href = route;
     detailBody.append(link);
   }
@@ -196,9 +193,6 @@ function createEventControl(event, variant) {
   const title = el('span', 'event-title', local(event.title));
   if (href) {
     control.href = href;
-    const arrow = el('span', null, ' ↗');
-    arrow.setAttribute('aria-hidden', 'true');
-    title.append(arrow);
   } else {
     control.setAttribute('aria-haspopup', 'dialog');
     control.addEventListener('click', () => showEvent(event, control));
