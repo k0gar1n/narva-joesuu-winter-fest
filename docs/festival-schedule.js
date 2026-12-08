@@ -7,21 +7,21 @@ const copy = {
   ru: {
     views: 'Формат программы', timeline: 'Сетка', list: 'Список', timelineRegion: 'Сетка программы',
     directions: 'Направления', time: 'Время',
-    day: 'День фестиваля', start: 'Отметка старта',
+    day: 'День фестиваля',
     previous: 'Предыдущие направления', next: 'Следующие направления', now: 'Что происходит сейчас?',
     open: 'Страница активности', close: 'Закрыть', empty: 'На этот день событий нет.',
   },
   et: {
     views: 'Programmi vaade', timeline: 'Ajajoon', list: 'Nimekiri', timelineRegion: 'Festivali ajajoon',
     directions: 'Teemad', time: 'Kell',
-    day: 'Festivalipäev', start: 'Algusaeg',
+    day: 'Festivalipäev',
     previous: 'Eelmised teemad', next: 'Järgmised teemad', now: 'Mis praegu toimub?',
     open: 'Tegevuse leht', close: 'Sulge', empty: 'Sel päeval tegevusi ei ole.',
   },
   en: {
     views: 'Programme view', timeline: 'Timeline', list: 'List', timelineRegion: 'Festival timeline',
     directions: 'Categories', time: 'Time',
-    day: 'Festival day', start: 'Start time',
+    day: 'Festival day',
     previous: 'Previous categories', next: 'Next categories', now: 'What’s on now?',
     open: 'Activity page', close: 'Close', empty: 'There are no events on this day.',
   },
@@ -42,7 +42,7 @@ const clock = new Intl.DateTimeFormat('en-CA', {
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const categories = programme.categories;
 const dayList = programme.days;
-const state = { day: dayList[0], view: 'timeline' };
+const state = { day: dayList[0], view: 'list' };
 let timeline;
 let anchor;
 let focusBeforeDialog;
@@ -90,7 +90,6 @@ const viewportTools = group('viewport-tools', labels.directions);
 const earlier = button('scroll-button', '←');
 const later = button('scroll-button', '→');
 const nowButton = button('now-button', labels.now);
-const legend = el('div', 'legend');
 const results = el('div', 'results');
 
 for (const [control, label] of [[earlier, labels.previous], [later, labels.next]]) {
@@ -122,7 +121,7 @@ if (dayList.length > 1) {
   toolbar.append(dayPicker);
 }
 
-for (const view of ['timeline', 'list']) {
+for (const view of ['list', 'timeline']) {
   const control = button('format', labels[view]);
   control.dataset.view = view;
   control.addEventListener('click', () => {
@@ -133,8 +132,6 @@ for (const view of ['timeline', 'list']) {
   formats.append(control);
 }
 toolbar.append(formats, nowButton, viewportTools);
-
-legend.append(el('span', 'key', labels.start));
 
 const dialog = el('dialog', 'detail');
 dialog.setAttribute('aria-labelledby', 'wf-schedule-detail-title');
@@ -167,9 +164,6 @@ function showEvent(event, trigger) {
   const stamp = eventTime(event, 'detail-time');
   const body = el('p', 'detail-description', local(event.description));
   detailBody.replaceChildren(theme, title, stamp, body);
-  if (event.type === 'start') {
-    detailBody.append(el('p', 'detail-note', labels.start));
-  }
   const route = activityHref(event.route);
   if (route) {
     const link = el('a', 'detail-link', labels.open);
@@ -290,16 +284,17 @@ function updateNow() {
 }
 
 nowButton.addEventListener('click', () => {
-  if (state.view !== 'timeline') {
-    state.view = 'timeline';
-    render();
-  }
+  const behavior = reducedMotion.matches ? 'instant' : 'smooth';
   if (timeline && anchor) {
     const header = timeline.querySelector('.wf-schedule__axis-head').offsetHeight;
     timeline.scrollTo({
       top: anchor.offsetTop + header - timeline.clientHeight / 3,
-      behavior: reducedMotion.matches ? 'instant' : 'smooth',
+      behavior,
     });
+  } else if (state.view === 'list') {
+    const current = results.querySelectorAll('[data-state="current"]');
+    const event = current[current.length - 1] ?? results.querySelector('[data-state="next"]');
+    event?.scrollIntoView({ block: 'center', behavior });
   }
 });
 
@@ -317,13 +312,12 @@ function render() {
   } else {
     results.replaceChildren(renderList(events));
   }
-  legend.hidden = !events.length;
   updateViewportTools();
   updateNow();
 }
 
 if (root) {
-  root.replaceChildren(toolbar, legend, results, dialog);
+  root.replaceChildren(toolbar, results, dialog);
   render();
   setInterval(updateNow, 30_000);
 }
