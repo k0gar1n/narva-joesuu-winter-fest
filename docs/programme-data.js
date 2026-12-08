@@ -20,7 +20,6 @@ const days = [
           et: 'Kell 12.00 süütame mere ääres pidulikult suure lõkke.',
           en: 'The big bonfire is ceremonially lit by the sea at noon.',
         },
-        route: '/festival/warmth/',
       },
       {
         id: 'noep-live',
@@ -57,7 +56,6 @@ const days = [
           et: 'Kell 17.00 algab Old City Lightsi suur tuleetendus. Kohe pärast etendust mängib pealaval kuni kella 19.00-ni dj bassofsky.',
           en: 'Old City Lights’ fire show starts at 17:00. Right after the show, dj bassofsky plays on the main stage until 19:00.',
         },
-        route: '/festival/music/',
       },
       {
         id: 'public-skating-morning',
@@ -89,7 +87,6 @@ const days = [
           et: 'Iluuisutajate näidisesinemised festivali uisuväljakul.',
           en: 'Figure skaters perform on the festival ice rink.',
         },
-        route: '/festival/skating/',
       },
       {
         id: 'u8-hockey',
@@ -175,7 +172,6 @@ const days = [
           et: 'Suusasõidu stardinumbreid saab kätte sadama juures.',
           en: 'Collect your ski race bib by the harbour.',
         },
-        route: '/skiing/#programme',
       },
       {
         id: 'winter-ski-kids',
@@ -354,7 +350,6 @@ const days = [
           et: 'Meelelahutusprogramm lastele perealal.',
           en: 'Entertainment for children in the family area.',
         },
-        route: '/festival/family/',
       },
       {
         id: 'sauna-village',
