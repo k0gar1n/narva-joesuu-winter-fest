@@ -20,18 +20,22 @@ COPY = {
         'general_new': 'Категории для компаний, самоуправлений, гимназий и всех желающих.',
         'open_card': 'Все желающие · 16+', 'participants': 'Учителя и ученики · 16+',
         'heading': 'Команды гимназий',
-        'intro': 'Гимназия может выставить команду учителей, команду учеников или обе. В каждой команде пять человек. Спортивная подготовка не нужна.',
+        'intro': 'Учителя и ученики выступают отдельными командами. В каждой команде пять человек. Спортивная подготовка не нужна.',
         'staff': 'Команда учителей',
         'staff_text': 'Соберите команду из пяти коллег по гимназии. На зимних станциях вы будете проходить задания вместе, от эстафет до испытаний на меткость.',
         'students': 'Команда учеников',
-        'students_text': 'Соберите пятерых учеников от 16 лет из своей гимназии. Учитель или руководитель внеклассной работы оформляет заявку и остаётся на связи с организатором.',
+        'students_text': 'От гимназии можно заявить несколько ученических команд, например по одной от каждого класса. В каждой команде пять учеников от 16 лет. Учитель или руководитель внеклассной работы оформляет заявки и остаётся на связи с организатором.',
         'day': 'Как пройдёт день',
-        'day_text': 'После инструктажа и парада вы пройдёте игровые станции по графику своей команды. За задания начисляются общие баллы. В программе также тёплый обед, отдых, награждение и концерт для участников.',
+        'day_together': 'Все пятеро проходят каждую станцию вместе.',
+        'day_example': 'На лыжах, в эстафетах и в заданиях на меткость участвует вся команда. Баллы за все испытания складываются в общий результат.',
+        'day_text': 'После инструктажа и парада каждая команда отправляется по своему маршруту. В программе также тёплый обед, отдых, награждение и концерт для участников.',
         'register_heading': 'Как заявить команду',
+        'offer_title': 'Спецпредложение для нескольких команд',
+        'offer': 'Если гимназия заявляет несколько команд, можем предложить более выгодную цену за команду. Напишите нам, сколько команд планируете привезти.',
         'steps': [
             ('Выберите командный билет в Fienta', 'Используйте регистрацию «WINTER CUP 2027 – Avatud talvine võistlus». На каждую команду нужен один билет на пять человек.'),
-            ('Укажите гимназию и тип команды', 'Добавьте их к названию команды, например «Название гимназии · ученики». Укажите контакт ответственного и имя капитана. Если заявляете команду учителей и команду учеников, оформите два командных билета.'),
-            ('Пришлите состав до 19 января', 'Отправьте название команды, имена и фамилии всех пяти участников на <a href="mailto:info@winterfest.ee">info@winterfest.ee</a>. Ответственному пришлём график и место встречи.'),
+            ('Укажите гимназию и тип команды', 'Добавьте их к названию команды, например «Название гимназии · ученики». Укажите контакт ответственного и имя капитана.'),
+            ('Пришлите состав до 19 января', 'Для каждой команды отправьте её название, имена и фамилии всех пяти участников на <a href="mailto:info@winterfest.ee">info@winterfest.ee</a>. Ответственному пришлём график и место встречи.'),
         ],
         'more': 'Подробнее об участии',
     },
@@ -44,18 +48,22 @@ COPY = {
         'general_new': 'Kategooriad ettevõtetele, omavalitsustele, gümnaasiumidele ja kõigile soovijatele.',
         'open_card': 'Kõik huvilised · 16+', 'participants': 'Õpetajad ja õpilased · 16+',
         'heading': 'Gümnaasiumide võistkonnad',
-        'intro': 'Gümnaasium võib välja panna õpetajate või õpilaste võistkonna või mõlemad. Igas võistkonnas on viis osalejat. Spordikogemus ei ole vajalik.',
+        'intro': 'Õpetajad ja õpilased osalevad eraldi võistkondades. Igas võistkonnas on viis osalejat. Spordikogemus ei ole vajalik.',
         'staff': 'Õpetajate võistkond',
         'staff_text': 'Pange koos kolleegidega kokku viieliikmeline võistkond. Talvistes mängupunktides läbite koos nii teatevõistlusi kui ka täpsusülesandeid.',
         'students': 'Õpilaste võistkond',
-        'students_text': 'Pange oma gümnaasiumi vähemalt 16-aastastest õpilastest kokku viieliikmeline võistkond. Õpetaja või huvijuht registreerib võistkonna ja on korraldaja kontaktisik.',
+        'students_text': 'Ühest gümnaasiumist võib osaleda mitu õpilaste võistkonda, näiteks üks igast klassist. Igas võistkonnas on viis vähemalt 16-aastast õpilast. Õpetaja või huvijuht registreerib võistkonnad ja on korraldaja kontaktisik.',
         'day': 'Kuidas päev kulgeb',
-        'day_text': 'Pärast juhendamist ja paraadi läbite mängupunktid oma võistkonna ajakava järgi. Ülesannete eest kogute punkte ühisesse arvestusse. Päeva kuuluvad ka soe lõunasöök, puhkus, autasustamine ja kontsert osalejatele.',
+        'day_together': 'Kõik viis võistkonnaliiget läbivad iga mängupunkti koos.',
+        'day_example': 'Suusa-, teate- ja täpsusülesannetes osaleb kogu võistkond. Kõigi ülesannete punktid liidetakse võistkonna tulemuseks.',
+        'day_text': 'Pärast juhendamist ja paraadi asub iga võistkond oma rajale. Päeva kuuluvad ka soe lõunasöök, puhkus, autasustamine ja kontsert osalejatele.',
         'register_heading': 'Võistkonna registreerimine',
+        'offer_title': 'Eripakkumine mitmele võistkonnale',
+        'offer': 'Kui gümnaasium registreerib mitu võistkonda, saame pakkuda soodsamat hinda võistkonna kohta. Kirjutage meile, mitu võistkonda plaanite osalema tuua.',
         'steps': [
             ('Valige Fientas võistkonnapilet', 'Registreeruge üritusele „WINTER CUP 2027 – Avatud talvine võistlus“. Igale viieliikmelisele võistkonnale on vaja üht võistkonnapiletit.'),
-            ('Märkige kool ja võistkonna tüüp', 'Lisage need võistkonna nimesse, näiteks „Gümnaasiumi nimi · õpilased“. Märkige kontaktisik ja kapteni nimi. Õpetajate ja õpilaste võistkonna jaoks ostke kaks eraldi võistkonnapiletit.'),
-            ('Saatke koosseis 19. jaanuariks', 'Saatke võistkonna nimi ning kõigi viie osaleja ees- ja perekonnanimed aadressile <a href="mailto:info@winterfest.ee">info@winterfest.ee</a>. Saadame kontaktisikule võistkonna ajakava ja kogunemiskoha.'),
+            ('Märkige kool ja võistkonna tüüp', 'Lisage need võistkonna nimesse, näiteks „Gümnaasiumi nimi · õpilased“. Märkige kontaktisik ja kapteni nimi.'),
+            ('Saatke koosseis 19. jaanuariks', 'Saatke iga võistkonna nimi ning selle viie osaleja ees- ja perekonnanimed aadressile <a href="mailto:info@winterfest.ee">info@winterfest.ee</a>. Saadame kontaktisikule võistkonna ajakava ja kogunemiskoha.'),
         ],
         'more': 'Lähemalt osalemisest',
     },
@@ -68,18 +76,22 @@ COPY = {
         'general_new': 'Categories for companies, municipalities, upper secondary schools and everyone else.',
         'open_card': 'Everyone aged 16+', 'participants': 'Teachers and students · 16+',
         'heading': 'School teams',
-        'intro': 'Enter a teachers’ team, a students’ team or both. Each team has five members. No sporting experience is needed.',
+        'intro': 'Teachers and students compete in separate teams of five. No sporting experience is needed.',
         'staff': 'Teachers’ team',
         'staff_text': 'Get five colleagues from your school together. At each station you’ll tackle a different winter challenge together, from relays to target games.',
         'students': 'Students’ team',
-        'students_text': 'Bring together five students aged 16 or over from the same school. A teacher or activities coordinator registers the team and acts as the organiser’s contact.',
+        'students_text': 'Schools can enter several student teams, for example one from each class. Each team has five students aged 16 or over. A teacher or activities coordinator registers the teams and acts as the organiser’s contact.',
         'day': 'How the day works',
-        'day_text': 'After the briefing and parade, each team follows its own schedule of challenges. You earn points as a team. The day also includes a hot lunch, time to rest, awards and a concert for participants.',
+        'day_together': 'All five team members take part at every station together.',
+        'day_example': 'The whole team takes part in the skiing, relays and target games. Points from every challenge count towards the team’s total score.',
+        'day_text': 'After the briefing and parade, each team follows its own route. The day also includes a hot lunch, time to rest, awards and a concert for participants.',
         'register_heading': 'How to enter a team',
+        'offer_title': 'Special offer for multiple teams',
+        'offer': 'We can offer your school a lower price per team if you enter several teams. Email us with the number of teams you plan to bring.',
         'steps': [
             ('Choose a team ticket on Fienta', 'Register for “WINTER CUP 2027 – Avatud talvine võistlus”. Each team of five needs one team ticket.'),
-            ('Include your school and team type', 'Add both to the team name, for example “School name · students”. Enter the contact person and the captain’s name. If entering a teachers’ team and a students’ team, buy two team tickets.'),
-            ('Send your roster by 19 January', 'Email your team name and the full names of all five members to <a href="mailto:info@winterfest.ee">info@winterfest.ee</a>. We’ll send the schedule and meeting point to the contact person.'),
+            ('Include your school and team type', 'Add both to the team name, for example “School name · students”. Enter the contact person and the captain’s name.'),
+            ('Send your roster by 19 January', 'Email each team’s name and the full names of its five members to <a href="mailto:info@winterfest.ee">info@winterfest.ee</a>. We’ll send the schedule and meeting point to the contact person.'),
         ],
         'more': 'Participation details',
     },
@@ -116,6 +128,9 @@ def render(source, c):
     package = fragment(template, r'<div class="mc-package">[^\n]+')
     sports = fragment(template, r'<section class="mc-section mc-sports-section"[^>]*>.*?</section>')
     fees = fragment(template, r'<div class="mc-fees">.*?</div>(?=<div class="mc-admin">)')
+    offer = f'<aside class="mc-refund-note gymnasium-offer"><h3>{esc(c["offer_title"])}</h3><p>{esc(c["offer"])} <a href="mailto:info@winterfest.ee">info@winterfest.ee</a></p></aside>'
+    refund = fragment(fees, r'<aside class="mc-refund-note">')
+    fees = fees.replace(refund, offer + refund, 1)
     bottom = template[template.index('<section class="mc-section mc-rules-compact"'):].strip()
 
     steps = '\n'.join(f'        <article><h4>{esc(title)}</h4><p>{text}</p></article>' for title, text in c['steps'])
@@ -131,7 +146,7 @@ def render(source, c):
     </div>
     <div class="mc-story-format">
       <div class="mc-story-symbol"><img src="{BASE}/assets/23-team.webp" width="115" height="100" loading="lazy" alt=""></div>
-      <div><h3>{esc(c['day'])}</h3><p>{esc(c['day_text'])}</p></div>
+      <div><h3>{esc(c['day'])}</h3><p><strong>{esc(c['day_together'])}</strong> {esc(c['day_example'])}</p><p>{esc(c['day_text'])}</p></div>
     </div>
     {package}
   </section>
