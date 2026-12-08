@@ -477,6 +477,14 @@
   margin-bottom: 3px;
 }
 
+.wf-schedule__item:has(> [data-event="bonfire-lighting"]) {
+  min-height: 68px;
+}
+
+.wf-schedule__event[data-event="bonfire-lighting"][data-variant="timeline"] .wf-schedule__event-title {
+  -webkit-line-clamp: 3;
+}
+
 .wf-schedule__item[data-short="true"] .wf-schedule__event-content {
   padding-block: 4px;
 }
