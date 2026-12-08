@@ -66,7 +66,7 @@ const pages={
   ['Бесплатные уроки беговых лыж 23 января 2027 в Нарва-Йыэсуу. Дети и взрослые, четыре группы по 25 человек. Лыжи, палки и ботинки предоставляются.','Tasuta murdmaasuusatunnid 23. jaanuaril 2027 Narva-Jõesuus. Laste ja täiskasvanute rühmad, varustus on kohapeal olemas. Vajalik registreerimine.','Free cross-country ski lessons in Narva-Jõesuu on 23 January 2027. Groups for children and adults, with skis, poles and boots provided. Registration required.'],'ski-lessons-1600.webp'),
  'festival/skating/':seoPage(
   ['Каток у моря в Нарва-Йыэсуу — 23–24 января 2027','Mereäärne liuväli Narva-Jõesuus — 23.–24.01.2027','Seaside ice rink in Narva-Jõesuu — 23–24 January 2027'],
-  ['Открытый зимний каток в центре Estonia Winter Fest. 23 и 24 января, 11:00–20:00. Можно прийти со своими коньками или взять их напрокат.','Estonia Winter Festi mereäärne väliliuväli on avatud 23. ja 24. jaanuaril kell 11–20. Tule oma uiskudega või laenuta need kohapeal.','The outdoor seaside rink at Estonia Winter Fest is open 23 and 24 January, 11:00–20:00. Bring your own skates or rent a pair on site.'],'skates-1600.webp'),
+  ['Открытый зимний каток в центре Estonia Winter Fest. 23 января, 11:00–18:00, и 24 января, 11:00–20:00. Можно прийти со своими коньками или взять их напрокат.','Estonia Winter Festi mereäärne väliliuväli on avatud 23. jaanuaril kell 11–18 ja 24. jaanuaril kell 11–20. Tule oma uiskudega või laenuta need kohapeal.','The outdoor seaside rink at Estonia Winter Fest is open on 23 January from 11:00 to 18:00 and on 24 January from 11:00 to 20:00. Bring your own skates or rent a pair on site.'],'skates-1600.webp'),
  'festival/market/':seoPage(
   ['Зимняя ярмарка в Нарва-Йыэсуу 23 января 2027','Talvelaat Narva-Jõesuus 23. jaanuaril 2027','Winter market in Narva-Jõesuu on 23 January 2027'],
   ['Большая зимняя ярмарка у моря: горячие напитки, уличная еда, местные продукты, подарки и зимние украшения. 23 января, 11:00–20:00. Вход свободный.','Suur mereäärne talvelaat kuumade jookide, tänavatoidu, kohalike toodete, kingituste ja talvekaunistustega. 23. jaanuaril kell 11–20. Sissepääs tasuta.','A large seaside winter market with hot drinks, street food, local produce, gifts and winter decorations. 23 January, 11:00–20:00. Free entry.'],'market-1600.webp'),
@@ -166,7 +166,7 @@ async function refreshSiteIndex(){
   await fs.writeFile(f,html);
  }
 
- const indexableRoutes=[...new Set([...Object.keys(pages),'festival/family/','festival/retro-winter/','skiing/','festival/sports/','visit/explore/','partners/','contact/','winter-cup/municipalities/rules/'])];
+ const indexableRoutes=[...new Set([...Object.keys(pages),'festival/family/','festival/retro-winter/','festival/hockey/','skiing/','festival/sports/','visit/explore/','partners/','contact/','winter-cup/municipalities/rules/'])];
  const sitemap=indexableRoutes.flatMap(route=>langs.map(lang=>`  <url><loc>${url(lang,route)}</loc>${langs.map(l=>`<xhtml:link rel="alternate" hreflang="${l}" href="${url(l,route)}"/>`).join('')}<xhtml:link rel="alternate" hreflang="x-default" href="${url('et',route)}"/></url>`)).join('\n');
  await fs.writeFile(path.join(docs,'sitemap.xml'),`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${sitemap}\n</urlset>\n`);
  await fs.writeFile(path.join(docs,'robots.txt'),`User-agent: *\nAllow: /\n\nSitemap: ${origin}/sitemap.xml\n`);

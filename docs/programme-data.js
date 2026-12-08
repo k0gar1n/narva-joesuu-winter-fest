@@ -108,6 +108,7 @@ const days = [
           et: 'U8 vanuseklassi mäng formaadis 3 vs 3.',
           en: 'A 3-on-3 match between the U8 teams.',
         },
+        route: '/festival/hockey/',
       },
       {
         id: 'public-skating-afternoon',

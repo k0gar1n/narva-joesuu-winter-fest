@@ -1,0 +1,14 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Winter Fest//U8 Ice Hockey Match//EN
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:hockey-u8-2027@winterfest.ee
+DTSTAMP:20261208T120000Z
+DTSTART:20270123T120000Z
+DTEND:20270123T123000Z
+SUMMARY:Narva PSK vs SK Viru Sputnik (U8)
+LOCATION:Suur-Lootsi Kultuurikvartal\, Narva-Jõesuu\, Estonia
+URL:https://www.winterfest.ee/festival/hockey/
+END:VEVENT
+END:VCALENDAR
