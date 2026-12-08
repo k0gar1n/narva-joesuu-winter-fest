@@ -8,7 +8,7 @@ const days = [
         id: 'bonfire-lighting',
         category: 'stage',
         type: 'start',
-        start: '12:00',
+        start: '14:00',
         featured: true,
         title: {
           ru: 'Торжественное зажжение большого костра',
@@ -16,9 +16,9 @@ const days = [
           en: 'Ceremonial lighting of the big bonfire',
         },
         description: {
-          ru: 'В 12:00 торжественно зажигаем большой костёр на берегу моря.',
-          et: 'Kell 12.00 süütame mere ääres pidulikult suure lõkke.',
-          en: 'The big bonfire is ceremonially lit by the sea at noon.',
+          ru: 'В 14:00 торжественно зажигаем большой костёр на берегу моря.',
+          et: 'Kell 14.00 süütame mere ääres pidulikult suure lõkke.',
+          en: 'The big bonfire is ceremonially lit by the sea at 14:00.',
         },
       },
       {
