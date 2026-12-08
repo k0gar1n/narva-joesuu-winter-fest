@@ -65,11 +65,11 @@ Object.assign(window.WF_TRANSLATIONS.en,{horseRidingTitle:'Horse and pony rides'
 
 Object.assign(window.WF_TRANSLATIONS.et, {
   cupGymnasiumTitle: 'Gümnaasiumidele',
-  cupGymnasiumNote: 'Eraldi võistkonnad õpetajatele ja vähemalt 16-aastastele õpilastele.',
+  cupGymnasiumNote: 'Eraldi võistkonnad õpetajatele ja vähemalt 15-aastastele õpilastele.',
 });
 Object.assign(window.WF_TRANSLATIONS.en, {
   cupGymnasiumTitle: 'For upper secondary schools',
-  cupGymnasiumNote: 'Separate teams for teachers and students aged 16 and up.',
+  cupGymnasiumNote: 'Separate teams for teachers and students aged 15 and up.',
 });
 
 // BEGIN mobile activity catalogue

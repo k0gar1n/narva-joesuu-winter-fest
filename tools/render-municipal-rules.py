@@ -40,6 +40,7 @@ def chunks(md):
 for idx,lang in enumerate(['ru','et','en']):
  def t(*xs):return xs[idx]
  md=(ROOT/f'content/{source_folder}/{lang}.md').read_text();lines=md.splitlines();title=lines[0][2:];subtitle=lines[1];version=lines[2];sections=chunks(md)
+ version_number=re.search(r'\b\d+\.\d+\b',version)[0]
  assert '[На согласовании' not in md
  pdfname=f'winter-cup-{category}-rules-v1-{lang}.pdf';outfile=OUT/pdfname
  route=f'/winter-cup/{category}/rules/';base='/narva-joesuu-winter-fest';prefix=base+('' if lang=='ru' else '/'+lang)
@@ -50,7 +51,7 @@ for idx,lang in enumerate(['ru','et','en']):
   canvas.setFont('ManropeBold',8);canvas.setFillColor(BLUE);canvas.drawString(48,h-32,'ESTONIA WINTER FEST')
   canvas.setFont('Manrope',8);canvas.setFillColor(GRAY);canvas.drawRightString(w-48,h-32,'22.01.2027 · NARVA-JÕESUU')
   canvas.setStrokeColor(HexColor('#cbd2d9'));canvas.line(48,44,w-48,44)
-  canvas.setFont('Manrope',7.5);canvas.drawString(48,29,'winterfest.ee · info@winterfest.ee');canvas.drawRightString(w-48,29,f'v1.0  /  {doc.page}')
+  canvas.setFont('Manrope',7.5);canvas.drawString(48,29,'winterfest.ee · info@winterfest.ee');canvas.drawRightString(w-48,29,f'v{version_number}  /  {doc.page}')
   canvas.restoreState()
  doc=SimpleDocTemplate(str(outfile),pagesize=(595.28,841.89),leftMargin=48,rightMargin=48,topMargin=58,bottomMargin=62,title=title,author='MTÜ Noorteaeg')
  story=[Paragraph(e(title),styles['title']),Paragraph(e(subtitle)+'<br/>'+e(version),styles['meta'])]

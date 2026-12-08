@@ -1,6 +1,6 @@
 # Winter Cup for everyone
 General rules · Estonia Winter Fest 2027
-Version 1.0 · 22 September 2026
+Version 1.1 · 8 December 2026
 
 ## 1. Date, location and organiser
 
@@ -14,7 +14,7 @@ Teams of friends, relatives, acquaintances and club members are welcome. You do 
 
 No sporting experience is required: the challenges suit participants with different levels of experience.
 
-Each team has five participants aged 16 or over. No reserve participants are registered. There are no restrictions on sporting ability or competitive level.
+Each team has five participants aged 15 or over. No reserve participants are registered. There are no restrictions on sporting ability or competitive level.
 
 Multiple teams may register subject to availability. Each team registers, pays and competes separately.
 
@@ -24,7 +24,7 @@ Registration and payment take place through Fienta. Enter your team name and a c
 
 By 19 January 2027, the coordinator must email info@winterfest.ee with the five participants’ first and last names.
 
-If a participant cannot attend, another participant aged 16 or over may replace them. Email info@winterfest.ee with the team name, the participant being replaced and the new participant’s name. The team remains five people.
+If a participant cannot attend, another participant aged 15 or over may replace them. Email info@winterfest.ee with the team name, the participant being replaced and the new participant’s name. The team remains five people.
 
 ## 4. Entry fee
 

@@ -1,6 +1,6 @@
 # Winter Cup for municipalities
 General rules · Estonia Winter Fest 2027
-Version 1.0 · 22 September 2026
+Version 1.1 · 8 December 2026
 
 ## 1. Date, location and organiser
 
@@ -14,7 +14,7 @@ Teams are formed, entered and paid for by a city or rural municipal government. 
 
 Eligible organisations include municipal schools, kindergartens, libraries, cultural, sporting and social institutions, and municipal enterprises. Living in the municipality or receiving funding from its budget does not, on its own, establish eligibility.
 
-Each team has five participants aged 16 or over. No reserve participants are registered. There are no restrictions on sporting ability or competitive level.
+Each team has five participants aged 15 or over. No reserve participants are registered. There are no restrictions on sporting ability or competitive level.
 
 A municipality may enter multiple teams subject to availability. Each team registers, pays and competes separately. Joint teams representing different municipalities are not permitted.
 

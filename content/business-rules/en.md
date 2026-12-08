@@ -1,6 +1,6 @@
 # Winter Cup for companies and organisations
 General rules · Estonia Winter Fest 2027
-Version 1.0 · 22 September 2026
+Version 1.1 · 8 December 2026
 
 ## 1. Date, location and organiser
 
@@ -14,7 +14,7 @@ Teams from companies, organisations and institutions are welcome. Teams consist 
 
 No sporting experience is required: the challenges are designed for ordinary workplace teams, not just athletes.
 
-Each team has five participants aged 16 or over. No reserve participants are registered. There are no restrictions on sporting ability or competitive level.
+Each team has five participants aged 15 or over. No reserve participants are registered. There are no restrictions on sporting ability or competitive level.
 
 An organisation may enter multiple teams subject to availability. Each team registers, pays and competes separately.
 

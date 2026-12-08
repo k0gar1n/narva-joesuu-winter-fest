@@ -1,6 +1,6 @@
 # Winter Cup ettevõtetele ja organisatsioonidele
 Üldjuhend · Estonia Winter Fest 2027
-Versioon 1.0 · 22. september 2026
+Versioon 1.1 · 8. detsember 2026
 
 ## 1. Aeg, koht ja korraldaja
 
@@ -14,7 +14,7 @@ Osaleda võivad ettevõtete, organisatsioonide ja asutuste võistkonnad. Võistk
 
 Sportlik ettevalmistus ei ole vajalik: ülesanded on mõeldud tavalistele kollektiividele, mitte üksnes sportlastele.
 
-Võistkonnas on viis vähemalt 16-aastast osalejat. Varuliikmeid ei registreerita. Sportliku ettevalmistuse tasemele piiranguid ei seata.
+Võistkonnas on viis vähemalt 15-aastast osalejat. Varuliikmeid ei registreerita. Sportliku ettevalmistuse tasemele piiranguid ei seata.
 
 Üks organisatsioon võib vabade kohtade olemasolul registreerida mitu võistkonda. Iga võistkond registreeritakse ja tasutakse eraldi ning võistleb iseseisvalt.
 
