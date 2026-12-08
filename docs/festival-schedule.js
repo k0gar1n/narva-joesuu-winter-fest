@@ -6,24 +6,24 @@ const lang = document.documentElement.lang;
 const copy = {
   ru: {
     views: 'Формат программы', timeline: 'Сетка', list: 'Список', timelineRegion: 'Сетка программы',
-    filters: 'Направления', all: 'Все направления', time: 'Время',
-    day: 'День фестиваля', start: 'Отметка старта', ongoing: 'Доступно весь интервал',
+    directions: 'Направления', time: 'Время',
+    day: 'День фестиваля', start: 'Отметка старта',
     previous: 'Предыдущие направления', next: 'Следующие направления', now: 'Что происходит сейчас?',
-    open: 'Страница активности', close: 'Закрыть', empty: 'На этот день событий в этом направлении нет.',
+    open: 'Страница активности', close: 'Закрыть', empty: 'На этот день событий нет.',
   },
   et: {
     views: 'Programmi vaade', timeline: 'Ajajoon', list: 'Nimekiri', timelineRegion: 'Festivali ajajoon',
-    filters: 'Teemad', all: 'Kõik teemad', time: 'Kell',
-    day: 'Festivalipäev', start: 'Algusaeg', ongoing: 'Avatud kogu märgitud ajal',
+    directions: 'Teemad', time: 'Kell',
+    day: 'Festivalipäev', start: 'Algusaeg',
     previous: 'Eelmised teemad', next: 'Järgmised teemad', now: 'Mis praegu toimub?',
-    open: 'Tegevuse leht', close: 'Sulge', empty: 'Sel päeval selles teemas tegevusi ei ole.',
+    open: 'Tegevuse leht', close: 'Sulge', empty: 'Sel päeval tegevusi ei ole.',
   },
   en: {
     views: 'Programme view', timeline: 'Timeline', list: 'List', timelineRegion: 'Festival timeline',
-    filters: 'Categories', all: 'All categories', time: 'Time',
-    day: 'Festival day', start: 'Start time', ongoing: 'Open throughout this time',
+    directions: 'Categories', time: 'Time',
+    day: 'Festival day', start: 'Start time',
     previous: 'Previous categories', next: 'Next categories', now: 'What’s on now?',
-    open: 'Activity page', close: 'Close', empty: 'There are no events in this category on this day.',
+    open: 'Activity page', close: 'Close', empty: 'There are no events on this day.',
   },
 };
 const labels = copy[lang] ?? copy.en;
@@ -42,7 +42,7 @@ const clock = new Intl.DateTimeFormat('en-CA', {
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const categories = programme.categories;
 const dayList = programme.days;
-const state = { day: dayList[0], category: '', view: 'timeline' };
+const state = { day: dayList[0], view: 'timeline' };
 let timeline;
 let anchor;
 let focusBeforeDialog;
@@ -86,8 +86,7 @@ function eventTime(event, name) {
 
 const toolbar = el('div', 'toolbar');
 const formats = group('formats', labels.views);
-const filters = group('filters', labels.filters);
-const viewportTools = group('viewport-tools', labels.filters);
+const viewportTools = group('viewport-tools', labels.directions);
 const earlier = button('scroll-button', '←');
 const later = button('scroll-button', '→');
 const nowButton = button('now-button', labels.now);
@@ -135,22 +134,7 @@ for (const view of ['timeline', 'list']) {
 }
 toolbar.append(formats, nowButton, viewportTools);
 
-for (const category of [{ id: '', label: { [lang]: labels.all } }, ...categories]) {
-  const control = button('filter', local(category.label));
-  control.dataset.category = category.id;
-  control.addEventListener('click', () => {
-    if (category.id === state.category) return;
-    state.category = category.id;
-    render({ keepTime: true });
-  });
-  filters.append(control);
-}
-
-for (const kind of ['start', 'ongoing']) {
-  const key = el('span', 'key', labels[kind]);
-  key.dataset.type = kind;
-  legend.append(key);
-}
+legend.append(el('span', 'key', labels.start));
 
 const dialog = el('dialog', 'detail');
 dialog.setAttribute('aria-labelledby', 'wf-schedule-detail-title');
@@ -183,9 +167,8 @@ function showEvent(event, trigger) {
   const stamp = eventTime(event, 'detail-time');
   const body = el('p', 'detail-description', local(event.description));
   detailBody.replaceChildren(theme, title, stamp, body);
-  if (event.type !== 'interval') {
-    const annotation = el('p', 'detail-note', labels[event.type]);
-    detailBody.append(annotation);
+  if (event.type === 'start') {
+    detailBody.append(el('p', 'detail-note', labels.start));
   }
   const route = activityHref(event.route);
   if (route) {
@@ -224,7 +207,6 @@ function createEventControl(event, variant) {
     const category = categories.find(item => item.id === event.category);
     const tag = el('span', 'event-category', local(category?.label));
     content.append(tag, title, eventTime(event, 'event-time'));
-    if (event.type === 'ongoing') content.append(el('span', 'event-note', labels.ongoing));
   } else {
     content.append(eventTime(event, 'event-time'), title);
   }
@@ -250,10 +232,6 @@ function renderList(events) {
     list.append(row);
   }
   return list;
-}
-
-function visibleEvents() {
-  return state.day.events.filter(event => !state.category || event.category === state.category);
 }
 
 function updateViewportTools() {
@@ -302,7 +280,7 @@ function updateNow() {
     anchor?.remove();
     anchor = null;
   }
-  const events = visibleEvents();
+  const events = state.day.events;
   const next = now && events.map(event => minuteOfDay(event.start))
     .filter(minute => minute > now.minute).sort((a, b) => a - b)[0];
   const byId = new Map(events.map(event => [event.id, event]));
@@ -331,21 +309,17 @@ nowButton.addEventListener('click', () => {
   }
 });
 
-function render({ keepTime = false } = {}) {
-  const top = keepTime ? timeline?.scrollTop ?? 0 : 0;
-  const events = visibleEvents();
-  const shown = state.category ? categories.filter(category => category.id === state.category) : categories;
+function render() {
+  const events = state.day.events;
   timeline = null;
   anchor = null;
   for (const control of formats.children) control.setAttribute('aria-pressed', String(control.dataset.view === state.view));
-  for (const control of filters.children) control.setAttribute('aria-pressed', String(control.dataset.category === state.category));
   if (!events.length) {
     results.replaceChildren(el('p', 'empty', labels.empty));
   } else if (state.view === 'timeline') {
-    timeline = renderTimeline({ day: state.day, categories: shown, events, lang, labels, createEventControl });
+    timeline = renderTimeline({ day: state.day, categories, events, lang, labels, createEventControl });
     timeline.addEventListener('scroll', updateViewportTools, { passive: true });
     results.replaceChildren(timeline);
-    timeline.scrollTop = top;
   } else {
     results.replaceChildren(renderList(events));
   }
@@ -355,7 +329,7 @@ function render({ keepTime = false } = {}) {
 }
 
 if (root) {
-  root.replaceChildren(toolbar, filters, legend, results, dialog);
+  root.replaceChildren(toolbar, legend, results, dialog);
   render();
   setInterval(updateNow, 30_000);
 }

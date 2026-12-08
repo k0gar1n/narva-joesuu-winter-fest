@@ -1,0 +1,170 @@
+.football-page .hockey-wrap {
+  max-width: 1060px;
+}
+
+.football-photo {
+  aspect-ratio: 2 / 1;
+  object-fit: cover;
+  object-position: 54% 54%;
+}
+
+.football-event-links,
+.hockey-info.football-info,
+.football-events {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.football-event-link {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 5px 12px;
+  min-height: 77px;
+  padding: 10px clamp(14px, 2.5vw, 26px);
+  border-top: 3px solid #9db9fb;
+  color: #f0f7ff;
+  text-align: start;
+  text-decoration: none;
+}
+
+.football-event-link:last-child {
+  border-color: #5377fe;
+  background: #193477;
+}
+
+.football-event-link:hover,
+.football-event-link:focus-visible {
+  background: #224da5;
+}
+
+.football-event-link:focus-visible {
+  outline: 2px solid #f0f7ff;
+  outline-offset: -5px;
+}
+
+.football-event-time {
+  color: var(--blue);
+  font-size: clamp(13px, 1.7vw, 17px);
+  font-weight: 850;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.football-event-link .football-event-time {
+  color: #c7d9ff;
+}
+
+.football-event-link strong {
+  grid-column: 1;
+  font-size: clamp(14px, 2vw, 22px);
+  line-height: 1.15;
+}
+
+.football-event-arrow {
+  grid-area: 1 / 2 / 3;
+  align-self: center;
+  font-size: 23px;
+}
+
+.football-event-arrow .brand-arrow {
+  background: #e7efff;
+}
+
+.football-info .hockey-when,
+.football-info .hockey-place {
+  min-height: 92px;
+}
+
+.football-date {
+  font-size: clamp(16px, 2.3vw, 27px);
+}
+
+.football-details {
+  padding-block: clamp(26px, 5vw, 68px);
+}
+
+.football-events {
+  gap: clamp(12px, 2vw, 22px);
+}
+
+.football-event {
+  display: grid;
+  grid-template-rows: auto auto 1fr auto;
+  align-content: start;
+  gap: 12px;
+  border-top: 3px solid var(--blue);
+  padding: clamp(17px, 3vw, 32px);
+  background: #e6edf9;
+  scroll-margin-block-start: 100px;
+}
+
+.football-event:last-child {
+  background: #152b4b;
+  color: #f0f7ff;
+}
+
+.football-event:last-child .football-event-time {
+  color: #c7d9ff;
+}
+
+.football-event h2 {
+  margin: 0;
+  font-size: clamp(21px, 2.8vw, 36px);
+  line-height: 1.12;
+}
+
+.football-event p {
+  margin: 0;
+}
+
+.football-duration {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 7px;
+  border-bottom: 1px solid currentColor;
+  padding-block: 4px 10px;
+  font-weight: 750;
+}
+
+.football-duration strong {
+  font: 700 clamp(38px, 5.2vw, 65px) / 1 Oswald, sans-serif;
+}
+
+.football-programme {
+  display: flex;
+  width: fit-content;
+  min-height: 44px;
+  align-items: center;
+  gap: 12px;
+  margin-top: 16px;
+  color: var(--blue);
+  font-weight: 850;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+
+@media (max-width: 600px) {
+  .football-photo {
+    aspect-ratio: 4 / 3;
+  }
+
+  .football-event-links,
+  .football-events {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .football-event-link {
+    grid-template-columns: max-content minmax(0, 1fr) auto;
+    min-height: 56px;
+  }
+
+  .football-event-link strong {
+    grid-column: 2;
+  }
+
+  .football-event-arrow {
+    grid-area: auto;
+  }
+}

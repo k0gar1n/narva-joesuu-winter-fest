@@ -92,6 +92,11 @@
   --schedule-pale: #dcece3;
 }
 
+.wf-schedule [data-category="football"] {
+  --schedule-track: #155050;
+  --schedule-pale: #daefec;
+}
+
 .wf-schedule [data-category="sport"] {
   --schedule-track: #613ba0;
   --schedule-pale: #eee4fa;
@@ -190,50 +195,6 @@
   background: #e2e8fb;
 }
 
-.wf-schedule__filters {
-  display: flex;
-  gap: 6px;
-  padding-block: 2px 6px;
-  margin-bottom: 5px;
-  overflow-x: auto;
-  overscroll-behavior-inline: contain;
-  scrollbar-color: var(--schedule-line) transparent;
-  scrollbar-width: thin;
-}
-
-.wf-schedule__filter {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  flex: none;
-  min-height: 44px;
-  max-width: 100%;
-  border: 1px solid var(--schedule-line);
-  padding: 5px 11px;
-  color: inherit;
-  background: var(--schedule-grid);
-  font-size: 12px;
-  font-weight: 800;
-}
-
-.wf-schedule__filter[data-category]:not([data-category=""])::before {
-  flex: none;
-  width: 8px;
-  height: 8px;
-  background: var(--schedule-track);
-  content: '';
-}
-
-.wf-schedule__filter:hover,
-.wf-schedule__filter[aria-pressed="true"] {
-  border-color: var(--schedule-blue);
-  background: #e0e7ff;
-}
-
-.wf-schedule__filter[aria-pressed="true"] {
-  box-shadow: inset 0 -2px 0 var(--schedule-blue);
-}
-
 .wf-schedule__legend {
   display: flex;
   flex-wrap: wrap;
@@ -252,22 +213,12 @@
 }
 
 .wf-schedule__key::before {
-  width: 9px;
-  height: 9px;
-  content: '';
-}
-
-.wf-schedule__key[data-type="start"]::before {
   width: 7px;
   height: 7px;
   margin-inline: 1px;
   rotate: 45deg;
   background: var(--schedule-blue);
-}
-
-.wf-schedule__key[data-type="ongoing"]::before {
-  border: 1px solid var(--schedule-blue);
-  background: repeating-linear-gradient(135deg, #dce5ff 0 2px, white 2px 4px);
+  content: '';
 }
 
 .wf-schedule__timeline {
@@ -391,7 +342,6 @@
 
 .wf-schedule__event:focus-visible,
 .wf-schedule__timeline:focus-visible,
-.wf-schedule__filter:focus-visible,
 .wf-schedule__format:focus-visible {
   outline: 2px solid currentColor;
   outline-offset: -3px;
@@ -555,7 +505,7 @@
   padding: 10px 27px 10px 11px;
 }
 
-.wf-schedule__event[data-variant="list"]::after {
+button.wf-schedule__event[data-variant="list"]::after {
   position: absolute;
   top: 11px;
   right: 9px;
@@ -564,18 +514,10 @@
   font-weight: 850;
 }
 
-.wf-schedule__event-category,
-.wf-schedule__event-note {
+.wf-schedule__event-category {
   font-size: 11px;
   font-weight: 800;
-}
-
-.wf-schedule__event-category {
   color: var(--schedule-track);
-}
-
-.wf-schedule__event-note {
-  color: var(--schedule-muted);
 }
 
 .wf-schedule__event[data-variant="list"] .wf-schedule__event-time {
@@ -719,10 +661,6 @@
   .wf-schedule__mast-hours {
     align-self: start;
     font-size: clamp(15px, 1.5vw, 22px);
-  }
-
-  .wf-schedule__filters {
-    flex-wrap: wrap;
   }
 
   .wf-schedule__axis-head,
