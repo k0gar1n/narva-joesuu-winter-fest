@@ -78,7 +78,7 @@ const pages={
   ["Бесплатный концерт NOËP под открытым небом в Нарва-Йыэсуу 23 января 2027 года с 16:00 до 17:00.","NOËPi tasuta vabaõhukontsert Narva-Jõesuus 23. jaanuaril 2027 kell 16.00–17.00.","A free outdoor concert by NOËP in Narva-Jõesuu on 23 January 2027, from 16:00 to 17:00."],'noep/card-960.webp','noep'),
  'winter-cup/':seoPage(
   ['Winter Cup — командные соревнования 22 января 2027','Winter Cup — talvised võistkonnamängud 22.01.2027','Winter Cup — winter team games, 22 January 2027'],
-  ['Командные зимние игры в Нарва-Йыэсуу 22 января 2027. Категории для компаний, самоуправлений и всех желающих. Выберите свою категорию.','Talvised võistkonnamängud Narva-Jõesuus 22. jaanuaril 2027. Kategooriad ettevõtetele, omavalitsustele ja kõigile soovijatele.','Winter team games in Narva-Jõesuu on 22 January 2027. Categories for companies, municipalities and everyone else. Choose your team category.'],'cup-1600.webp','cup'),
+  ['Командные зимние игры в Нарва-Йыэсуу 22 января 2027. Категории для компаний, самоуправлений, гимназий и всех желающих. Выберите свою категорию.','Talvised võistkonnamängud Narva-Jõesuus 22. jaanuaril 2027. Kategooriad ettevõtetele, omavalitsustele, gümnaasiumidele ja kõigile soovijatele.','Winter team games in Narva-Jõesuu on 22 January 2027. Categories for companies, municipalities, upper secondary schools and everyone else. Choose your team category.'],'cup-1600.webp','cup'),
  'winter-cup/business/':seoPage(
   ['Winter Cup для компаний и организаций — 22 января 2027','Winter Cup ettevõtetele ja organisatsioonidele — 22.01.2027','Winter Cup for companies and organisations — 22 January 2027'],
   ['Зимний командный день для коллег в Нарва-Йыэсуу. Пять участников, совместные испытания, питание, бани и концерт. Условия и регистрация.','Talvine meeskonnapäev kolleegidele Narva-Jõesuus. Viis osalejat, ühised ülesanded, toitlustus, saunad ja kontsert. Tingimused ja registreerimine.','A winter team day for colleagues in Narva-Jõesuu. Five participants, shared challenges, meals, saunas and a concert. Details and registration.'],'cup-1600.webp','cup'),
@@ -166,7 +166,7 @@ async function refreshSiteIndex(){
   await fs.writeFile(f,html);
  }
 
- const indexableRoutes=[...new Set([...Object.keys(pages),'festival/family/','festival/retro-winter/','festival/hockey/','skiing/','festival/sports/','visit/explore/','partners/','contact/','winter-cup/municipalities/rules/'])];
+ const indexableRoutes=[...new Set([...Object.keys(pages),'festival/family/','festival/retro-winter/','festival/hockey/','skiing/','festival/sports/','visit/explore/','partners/','contact/','winter-cup/municipalities/rules/','winter-cup/gymnasium/'])];
  const sitemap=indexableRoutes.flatMap(route=>langs.map(lang=>`  <url><loc>${url(lang,route)}</loc>${langs.map(l=>`<xhtml:link rel="alternate" hreflang="${l}" href="${url(l,route)}"/>`).join('')}<xhtml:link rel="alternate" hreflang="x-default" href="${url('et',route)}"/></url>`)).join('\n');
  await fs.writeFile(path.join(docs,'sitemap.xml'),`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${sitemap}\n</urlset>\n`);
  await fs.writeFile(path.join(docs,'robots.txt'),`User-agent: *\nAllow: /\n\nSitemap: ${origin}/sitemap.xml\n`);

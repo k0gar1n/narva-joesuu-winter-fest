@@ -1,0 +1,64 @@
+.gymnasium-page .mc-hero h1 {
+  margin-bottom: 12px;
+}
+
+.gymnasium-teams {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 26px;
+}
+
+.gymnasium-teams article {
+  padding: clamp(18px, 2.5vw, 32px);
+  border-top: 3px solid var(--blue);
+  background: #e8edf3;
+}
+
+.gymnasium-teams p {
+  margin-top: 10px;
+  color: var(--mc-muted);
+}
+
+.gymnasium-page .mc-admin a {
+  color: var(--blue);
+  text-decoration: underline;
+  text-underline-offset: .15em;
+}
+
+@media (min-width: 761px) {
+  .gymnasium-page .mc-hero-poster .mc-date {
+    transform: translateX(-10%) rotate(-3deg);
+  }
+
+  .cup-categories:has(.cup-choice--gymnasium) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1160px) {
+  .cup-categories:has(.cup-choice--gymnasium) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .cup-categories:has(.cup-choice--gymnasium) .cup-choice {
+    padding-inline: clamp(16px, 1.65vw, 25px);
+  }
+
+  .cup-categories:has(.cup-choice--gymnasium) h3 {
+    font-size: clamp(20px, 1.65vw, 29px);
+    overflow-wrap: anywhere;
+  }
+}
+
+@media (max-width: 760px) {
+  .gymnasium-page .mc-hero h1 {
+    font-size: clamp(32px, 9.5vw, 53px);
+    overflow-wrap: anywhere;
+  }
+
+  .gymnasium-teams {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+}
