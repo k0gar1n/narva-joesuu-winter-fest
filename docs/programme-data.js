@@ -109,6 +109,7 @@ const days = [
           en: 'A 3-on-3 match between the U8 teams.',
         },
         route: '/festival/hockey/',
+        linkDirectly: true,
       },
       {
         id: 'public-skating-afternoon',

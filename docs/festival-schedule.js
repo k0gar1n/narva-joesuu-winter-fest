@@ -202,15 +202,24 @@ function showEvent(event, trigger) {
 }
 
 function createEventControl(event, variant) {
-  const control = button('event');
+  const href = event.linkDirectly ? activityHref(event.route) : null;
+  const control = href ? el('a', 'event') : button('event');
   control.dataset.category = event.category;
   control.dataset.type = event.type;
   control.dataset.variant = variant;
   control.dataset.event = event.id;
   if (event.featured) control.dataset.featured = 'true';
-  control.setAttribute('aria-haspopup', 'dialog');
   const content = el('span', 'event-content');
   const title = el('span', 'event-title', local(event.title));
+  if (href) {
+    control.href = href;
+    const arrow = el('span', null, ' ↗');
+    arrow.setAttribute('aria-hidden', 'true');
+    title.append(arrow);
+  } else {
+    control.setAttribute('aria-haspopup', 'dialog');
+    control.addEventListener('click', () => showEvent(event, control));
+  }
   if (variant === 'list') {
     const category = categories.find(item => item.id === event.category);
     const tag = el('span', 'event-category', local(category?.label));
@@ -220,7 +229,6 @@ function createEventControl(event, variant) {
     content.append(eventTime(event, 'event-time'), title);
   }
   control.append(content);
-  control.addEventListener('click', () => showEvent(event, control));
   return control;
 }
 

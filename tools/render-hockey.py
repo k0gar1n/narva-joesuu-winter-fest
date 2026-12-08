@@ -155,29 +155,35 @@ def render(lang, c, template):
     return source.replace('</head>', script + '</head>')
 
 
-def add_links(lang, c, rink, catalogue):
+def add_rink_link(lang, c, rink):
     href = local(lang, ROUTE)
     if href not in rink:
         link = f'<p><a class="rink-programme" href="{href}">{esc(c["card"])} · 14:00 <span aria-hidden="true">↗</span></a></p>'
         rink, count = re.subn(r'(<div class="rink-day-copy">.*?</a>)(</div>)', lambda m: m[1] + link + m[2], rink, count=1)
         if count != 1:
             raise ValueError(f'Cannot add the hockey link to skating ({lang})')
-    if href not in catalogue:
-        tile = f'''<article class="experience-tile tile-hockey" data-category="sport"><a href="{href}"><div class="tile-photo"><img src="{BASE}{ART}-960.webp" width="960" height="540" alt="" loading="lazy" decoding="async"></div><div class="tile-caption"><h2>{esc(c['card'])}</h2><img class="activity-figure" src="{BASE}/assets/06-hockey.webp" width="100" height="86" alt="" loading="lazy"><span class="tile-arrow" aria-hidden="true">↗</span></div></a></article>'''
-        catalogue, count = re.subn(r'<article class="experience-tile tile-skating".*?</article>', lambda m: m[0] + tile, catalogue, count=1)
-        if count != 1:
-            raise ValueError(f'Cannot add the hockey card to activities ({lang})')
-    return rink, catalogue
+    return rink
+
+
+def add_activity_card(lang, c, page):
+    href = local(lang, ROUTE)
+    if href in page:
+        return page
+    tile = f'''<article class="experience-tile tile-hockey" data-category="sport"><a href="{href}"><div class="tile-photo"><img src="{BASE}{ART}-960.webp" width="960" height="540" alt="" loading="lazy" decoding="async"></div><div class="tile-caption"><h2>{esc(c['card'])}</h2><img class="activity-figure" src="{BASE}/assets/06-hockey.webp" width="100" height="86" alt="" loading="lazy"><span class="tile-arrow" aria-hidden="true">↗</span></div></a></article>'''
+    page, count = re.subn(r'<article class="experience-tile tile-skating".*?</article>', lambda m: m[0] + tile, page, count=1)
+    if count != 1:
+        raise ValueError(f'Cannot find a skating card ({lang})')
+    return page
 
 
 for lang, copy in COPY.items():
     folder = DOCS / language_path(lang).strip('/')
     rink_file = folder / 'festival/skating/index.html'
-    catalogue_file = folder / 'festival/index.html'
     rink_template = rink_file.read_text()
     page = folder / ROUTE.strip('/') / 'index.html'
     page.parent.mkdir(parents=True, exist_ok=True)
     page.write_text(render(lang, copy, rink_template))
-    rink, catalogue = add_links(lang, copy, rink_template, catalogue_file.read_text())
-    rink_file.write_text(rink)
-    catalogue_file.write_text(catalogue)
+    rink_file.write_text(add_rink_link(lang, copy, rink_template))
+    for relative in ('festival/index.html', 'festival/family/index.html', 'festival/sports/index.html', 'festival/skiing/index.html'):
+        index = folder / relative
+        index.write_text(add_activity_card(lang, copy, index.read_text()))

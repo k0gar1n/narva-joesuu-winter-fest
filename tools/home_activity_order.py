@@ -10,6 +10,7 @@ ACTIVITY_ORDER = [
     '/festival/ski-lessons/',
     '/winter-run/',
     '/skiing/',
+    '/festival/hockey/',
     '/festival/sports/',
     '/festival/horse-riding/',
     '/festival/retro-winter/',
