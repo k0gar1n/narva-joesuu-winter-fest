@@ -26,6 +26,10 @@
   text-underline-offset: .15em;
 }
 
+.gymnasium-offer {
+  background: #e8edf3;
+}
+
 @media (min-width: 761px) {
   .gymnasium-page .mc-hero-poster .mc-date {
     transform: translateX(-10%) rotate(-3deg);

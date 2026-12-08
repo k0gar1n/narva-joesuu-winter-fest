@@ -129,8 +129,6 @@ def render(source, c):
     sports = fragment(template, r'<section class="mc-section mc-sports-section"[^>]*>.*?</section>')
     fees = fragment(template, r'<div class="mc-fees">.*?</div>(?=<div class="mc-admin">)')
     offer = f'<aside class="mc-refund-note gymnasium-offer"><h3>{esc(c["offer_title"])}</h3><p>{esc(c["offer"])} <a href="mailto:info@winterfest.ee">info@winterfest.ee</a></p></aside>'
-    refund = fragment(fees, r'<aside class="mc-refund-note">')
-    fees = fees.replace(refund, offer + refund, 1)
     bottom = template[template.index('<section class="mc-section mc-rules-compact"'):].strip()
 
     steps = '\n'.join(f'        <article><h4>{esc(title)}</h4><p>{text}</p></article>' for title, text in c['steps'])
@@ -157,6 +155,7 @@ def render(source, c):
       {fees}
       <div class="mc-admin">
 {steps}
+        {offer}
       </div>
     </div>
   </section>
