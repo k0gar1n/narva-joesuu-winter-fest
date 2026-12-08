@@ -184,6 +184,6 @@ for lang, copy in COPY.items():
     page.parent.mkdir(parents=True, exist_ok=True)
     page.write_text(render(lang, copy, rink_template))
     rink_file.write_text(add_rink_link(lang, copy, rink_template))
-    for relative in ('festival/index.html', 'festival/family/index.html', 'festival/sports/index.html', 'festival/skiing/index.html'):
+    for relative in ('festival/index.html', 'festival/family/index.html', 'festival/skiing/index.html'):
         index = folder / relative
         index.write_text(add_activity_card(lang, copy, index.read_text()))

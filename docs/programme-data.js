@@ -265,7 +265,6 @@ const days = [
           et: 'Tutvu laskesuusatamisega ja proovi märki lasta.',
           en: 'Get an introduction to biathlon and try shooting at targets.',
         },
-        route: '/festival/sports/',
       },
       {
         id: 'ski-lesson-kids',

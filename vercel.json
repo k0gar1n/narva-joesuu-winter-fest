@@ -44,6 +44,21 @@
       "source": "/en/festival/skiing/",
       "destination": "/en/skiing/",
       "permanent": true
+    },
+    {
+      "source": "/festival/sports/",
+      "destination": "/festival/",
+      "permanent": true
+    },
+    {
+      "source": "/et/festival/sports/",
+      "destination": "/et/festival/",
+      "permanent": true
+    },
+    {
+      "source": "/en/festival/sports/",
+      "destination": "/en/festival/",
+      "permanent": true
     }
   ]
 }

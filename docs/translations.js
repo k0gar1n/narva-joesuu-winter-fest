@@ -40,8 +40,8 @@ window.WF_TRANSLATIONS = {
 Object.assign(window.WF_TRANSLATIONS.et,{"heroLine":"Eesti suurim<br> talvefestival","festivalTitle":"Mis sind ootab","skiTitle":"Suusasõit","rinkTitle":"Uisuväljak","concertTitle":"NOËP","saunaTitle":"Saunaküla","free":"TASUTA","skiingCardAlt":"Suusasõit","skatingCardAlt":"Uisuväljak","musicCardAlt":"NOËP","warmthCardAlt":"Saunaküla"});
 Object.assign(window.WF_TRANSLATIONS.en,{"heroLine":"Estonia’s largest<br> winter festival","festivalTitle":"What to expect","skiTitle":"Ski event","rinkTitle":"Ice rink","concertTitle":"NOËP","saunaTitle":"Sauna Villages","free":"FREE ENTRY","skiingCardAlt":"Ski event","skatingCardAlt":"Ice rink","musicCardAlt":"NOËP","warmthCardAlt":"Sauna Villages"});
 
-Object.assign(window.WF_TRANSLATIONS.et,{footballTitle:"Lumejalgpall",footballCardAlt:"Jalgpall lumel",activitiesMore:"Ja palju muud"});
-Object.assign(window.WF_TRANSLATIONS.en,{footballTitle:"Snow football",footballCardAlt:"Football on snow",activitiesMore:"And much more"});
+Object.assign(window.WF_TRANSLATIONS.et,{footballTitle:"Talvejalgpall",footballCardAlt:"Jalgpall lumel",activitiesMore:"Ja palju muud"});
+Object.assign(window.WF_TRANSLATIONS.en,{footballTitle:"Winter Football",footballCardAlt:"Football on snow",activitiesMore:"And much more"});
 
 Object.assign(window.WF_TRANSLATIONS.et,{"cupDefinition":"Mis on Winter Cup?","cupExplanation":"Võistkondlikud võistlused eri spordialadel. Läbite koos ülesandeid, kogute punkte ja võistlete oma kategooria võidu nimel.","cupTogether":"Erinevad ülesanded.<br>Ühine võistkonna tulemus.","cupBusinessTitle":"Ettevõtetele","cupBusinessNote":"Kolleegidest saab võistkond, kes läheb üheskoos starti.","cupMunicipalTitle":"Omavalitsustele","cupMunicipalNote":"Linnad ja vallad võistlevad oma omavalitsuste võistkondadega.","cupOpenTitle":"Kõigile soovijatele","cupOpenNote":"Sõbrad, klubid ja segavõistkonnad. Pange oma tiim kokku.","cupConditions":"Lähemalt osalemisest"});
 

@@ -19,7 +19,6 @@ COPY = {
         'show_detail': 'Два тайма, один большой кубок для победителей. Имена звёзд объявим позже.',
         'show_unit': 'минут',
         'programme': 'Вся программа фестиваля',
-        'summary': '12:00–14:00 — детский турнир. 14:30–15:00 — матч звёзд.',
         'description': 'Зимний футбол 23 января 2027 в Нарва-Йыэсуу. С 12:00 до 14:00 — детский турнир, с 14:30 до 15:00 — футбольный матч звёзд.',
     },
     'et': {
@@ -32,7 +31,6 @@ COPY = {
         'show_detail': 'Kaks poolaega ja võitjatele suur karikas. Mängijate nimed avaldame hiljem.',
         'show_unit': 'minutit',
         'programme': 'Kogu festivali programm',
-        'summary': '12.00–14.00 laste jalgpalliturniir. 14.30–15.00 jalgpallitähtede show-mäng.',
         'description': 'Talvejalgpall Narva-Jõesuus 23. jaanuaril 2027. Kell 12.00–14.00 toimub laste jalgpalliturniir, kell 14.30–15.00 jalgpallitähtede show-mäng.',
     },
     'en': {
@@ -45,7 +43,6 @@ COPY = {
         'show_detail': 'Two halves, one big trophy for the winners. The star line-up will be announced later.',
         'show_unit': 'minutes',
         'programme': 'Full festival programme',
-        'summary': '12:00–14:00 children’s tournament. 14:30–15:00 all-star match.',
         'description': 'Winter Football in Narva-Jõesuu on 23 January 2027. The children’s tournament runs from 12:00 to 14:00 and the all-star match from 14:30 to 15:00.',
     },
 }
@@ -127,7 +124,7 @@ def render(template, c, prefix):
     return re.sub(r'<main\b.*?</main>', lambda _: body(c, prefix), source, flags=re.S)
 
 
-def add_activity_links(directory, c, prefix):
+def add_activity_link(directory, c, prefix):
     href = BASE + prefix + ROUTE
     title = html.escape(c['title'])
     overview = directory / 'index.html'
@@ -144,19 +141,6 @@ def add_activity_links(directory, c, prefix):
             raise ValueError(f'Cannot add the football activity to {overview}')
         overview.write_text(source, encoding='utf-8')
 
-    sports = directory / 'sports/index.html'
-    source = sports.read_text(encoding='utf-8')
-    source, count = re.subn(
-        r'(<section class="activity-detail-row"[^>]*><span class="detail-number">01</span><div>)<h3>.*?</h3><p>.*?</p>(</div><img[^>]+/25-football\.webp)',
-        lambda match: match[1] + f'<h3><a href="{href}">{title} <span aria-hidden="true">↗</span></a></h3>'
-        + f'<p>{html.escape(c["summary"])}</p>' + match[2],
-        source, count=1,
-    )
-    if count != 1:
-        raise ValueError(f'Cannot locate the football row in {sports}')
-    sports.write_text(source, encoding='utf-8')
-
-
 for lang, copy in COPY.items():
     prefix = '' if lang == 'ru' else '/' + lang
     directory = DOCS / prefix.strip('/') / 'festival'
@@ -164,4 +148,4 @@ for lang, copy in COPY.items():
     target = directory / 'football/index.html'
     target.parent.mkdir(parents=True, exist_ok=True)
     target.write_text(render(template, copy, prefix), encoding='utf-8')
-    add_activity_links(directory, copy, prefix)
+    add_activity_link(directory, copy, prefix)
