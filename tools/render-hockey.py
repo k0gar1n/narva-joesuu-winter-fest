@@ -12,52 +12,46 @@ ROUTE = '/festival/hockey/'
 ART = '/assets/hockey/match'
 COPY = {
     'ru': {
-        'friendly': 'Товарищеский', 'match': 'хоккейный матч', 'card': 'Хоккейный матч U8',
+        'match': 'Хоккейный матч', 'card': 'Хоккейный матч U8',
         'date': '23 января 2027', 'free': 'Вход свободный', 'admission': 'Зрителям регистрация не нужна.',
-        'place': 'Открытый каток у моря', 'calendar': 'В календарь', 'directions': 'Как добраться',
-        'schedule': 'Расписание катка', 'programme': 'Программа фестиваля',
+        'place': 'Открытый каток у моря', 'schedule': 'Расписание катка',
         'narva': 'Нарва', 'kohta': 'Кохтла-Ярве',
         'photo': 'Афиша матча с эмблемами клубов и юными хоккеистами на катке у моря',
-        'intro': 'Юные хоккеисты из Нарвы и Кохтла-Ярве сыграют 3 на 3 на открытом льду у Балтийского моря. Приходите поддержать команды.',
         'public': 'Свободное катание', 'skaters': 'Показательные выступления фигуристов', 'reopen': 'Свободное катание возобновляется',
         'before': 'Можно выйти на лёд до начала выступлений фигуристов.',
         'performance': 'На время выступлений и хоккейного матча свободное катание приостанавливается.',
-        'game': 'Товарищеский матч команд U8 в формате 3 на 3. Игра длится 30 минут.',
+        'game': 'Хоккеисты Narva PSK и SK Viru Sputnik сыграют 3 на 3. Матч длится 30 минут.',
         'after': 'После матча каток снова открыт для посетителей до 18:00.',
-        'details': 'О катке', 'organizer': 'Организатор',
-        'description': 'Товарищеский хоккейный матч Narva PSK vs SK Viru Sputnik (U8) 23 января 2027 с 14:00 до 14:30 на открытом катке WINTER FEST в Нарва-Йыэсуу. Вход свободный.',
+        'organizer': 'Организатор',
+        'description': 'Хоккейный матч Narva PSK vs SK Viru Sputnik (U8) 23 января 2027 с 14:00 до 14:30 на открытом катке WINTER FEST в Нарва-Йыэсуу. Вход свободный.',
     },
     'et': {
-        'friendly': 'Jäähoki', 'match': 'sõpruskohtumine', 'card': 'U8 jäähokimäng',
+        'match': 'Jäähokimäng', 'card': 'U8 jäähokimäng',
         'date': '23. jaanuar 2027', 'free': 'Sissepääs tasuta', 'admission': 'Pealtvaatajatel pole vaja registreeruda.',
-        'place': 'Mereäärne väliliuväli', 'calendar': 'Lisa kalendrisse', 'directions': 'Kuidas kohale jõuda',
-        'schedule': 'Uisuväljaku ajakava', 'programme': 'Festivali programm',
+        'place': 'Mereäärne väliliuväli', 'schedule': 'Uisuväljaku ajakava',
         'narva': 'Narva', 'kohta': 'Kohtla-Järve',
         'photo': 'Mängu plakat klubide logode ja mereäärsel välijääl mängivate noorte hokimängijatega',
-        'intro': 'Narva ja Kohtla-Järve noored hokimängijad kohtuvad mereäärsel välijääl mängus kolm kolme vastu. Tule võistkondadele kaasa elama.',
         'public': 'Vaba uisutamine', 'skaters': 'Iluuisutajate näidisesinemised', 'reopen': 'Vaba uisutamine jätkub',
         'before': 'Jää on uisutajatele avatud kuni iluuisutajate etteastete alguseni.',
         'performance': 'Iluuisutajate etteastete ja hokimängu ajaks vaba uisutamine peatub.',
-        'game': 'U8 vanuseklassi sõprusmäng kolm kolme vastu kestab 30 minutit.',
+        'game': 'Narva PSK ja SK Viru Sputnik mängivad kolm kolme vastu. Mäng kestab 30 minutit.',
         'after': 'Pärast mängu on jää jälle kõigile avatud kuni kella 18.00-ni.',
-        'details': 'Uisuväljaku info', 'organizer': 'Korraldaja',
-        'description': 'Narva PSK ja SK Viru Sputniku U8 jäähoki sõpruskohtumine 23. jaanuaril 2027 kell 14.00–14.30 WINTER FESTi väliliuväljakul Narva-Jõesuus. Sissepääs on tasuta.',
+        'organizer': 'Korraldaja',
+        'description': 'Narva PSK ja SK Viru Sputniku U8 jäähokimäng 23. jaanuaril 2027 kell 14.00–14.30 WINTER FESTi väliliuväljakul Narva-Jõesuus. Sissepääs on tasuta.',
     },
     'en': {
-        'friendly': 'Friendly', 'match': 'Ice Hockey Match', 'card': 'U8 Ice Hockey Match',
+        'match': 'Ice Hockey Match', 'card': 'U8 Ice Hockey Match',
         'date': '23 January 2027', 'free': 'Free entry', 'admission': 'Spectators can come without registering.',
-        'place': 'Outdoor rink by the sea', 'calendar': 'Add to calendar', 'directions': 'Getting here',
-        'schedule': 'Ice rink schedule', 'programme': 'Festival programme',
+        'place': 'Outdoor rink by the sea', 'schedule': 'Ice rink schedule',
         'narva': 'Narva', 'kohta': 'Kohtla-Järve',
         'photo': 'Match poster showing the team crests and young hockey players at a seaside rink',
-        'intro': 'Young players from Narva and Kohtla-Järve meet for a 3-on-3 game on outdoor ice by the Baltic Sea. Come and cheer on the teams.',
         'public': 'Public skating', 'skaters': 'Figure skating performances', 'reopen': 'Public skating resumes',
         'before': 'The rink is open to everyone until the figure skating performances.',
         'performance': 'Public skating pauses for the figure skating performances and the hockey match.',
-        'game': 'The friendly U8 match is played 3-on-3 and lasts 30 minutes.',
+        'game': 'Narva PSK and SK Viru Sputnik play 3-on-3. The match lasts 30 minutes.',
         'after': 'The rink reopens for public skating after the match and stays open until 18:00.',
-        'details': 'Rink information', 'organizer': 'Organiser',
-        'description': 'Friendly U8 ice hockey match between Narva PSK and SK Viru Sputnik on 23 January 2027, 14:00–14:30, at the outdoor WINTER FEST rink in Narva-Jõesuu. Free entry.',
+        'organizer': 'Organiser',
+        'description': 'U8 ice hockey match between Narva PSK and SK Viru Sputnik on 23 January 2027, 14:00–14:30, at the outdoor WINTER FEST rink in Narva-Jõesuu. Free entry.',
     },
 }
 
@@ -78,7 +72,7 @@ def range_markup(start, end):
     return f'<time datetime="{start}">{start}</time>–<time datetime="{end}">{end}</time>'
 
 
-def body(lang, c):
+def body(c):
     slots = [
         ('11:00', '13:45', c['public'], c['before']),
         ('13:45', '14:00', c['skaters'], c['performance']),
@@ -93,43 +87,35 @@ def body(lang, c):
           <p>{esc(detail)}</p>
         </details>''')
     return f'''<main id="main" class="hockey-page">
-  <section class="hockey-hero hockey-wrap" aria-labelledby="hockey-title">
-    <div class="hockey-heading">
-      <h1 class="display" id="hockey-title"><span>{esc(c['friendly'])}</span> {esc(c['match'])}</h1>
-    </div>
-    <div class="hockey-match">
-      <img class="hockey-photo" src="{BASE}{ART}-1920.webp" srcset="{BASE}{ART}-960.webp 960w, {BASE}{ART}-1920.webp 1920w" sizes="(max-width: 960px) 96vw, 65vw" width="1920" height="1080" alt="{esc(c['photo'])}" fetchpriority="high">
-      <div class="hockey-teams">
-        <div><strong>Narva PSK</strong><span>{esc(c['narva'])}</span></div>
-        <span class="hockey-versus">VS</span>
-        <div><strong>SK Viru Sputnik</strong><span>{esc(c['kohta'])}</span></div>
+  <section class="hockey-hero" aria-labelledby="hockey-title">
+    <div class="hockey-wrap">
+      <h1 class="display" id="hockey-title">{esc(c['match'])}</h1>
+      <div class="hockey-match">
+        <img class="hockey-photo" src="{BASE}{ART}-1920.webp" srcset="{BASE}{ART}-960.webp 960w, {BASE}{ART}-1920.webp 1920w" sizes="(max-width: 800px) 100vw, 1160px" width="1920" height="1080" alt="{esc(c['photo'])}" fetchpriority="high">
+        <div class="hockey-teams">
+          <div class="hockey-team"><strong>Narva PSK</strong><span>{esc(c['narva'])}</span></div>
+          <span class="hockey-format">U8 <span aria-hidden="true">·</span> 3 × 3</span>
+          <div class="hockey-team"><strong>SK Viru Sputnik</strong><span>{esc(c['kohta'])}</span></div>
+        </div>
       </div>
-    </div>
-    <div class="hockey-info">
-      <div class="hockey-when">
-        <time datetime="2027-01-23">{esc(c['date'])}</time>
-        <strong class="hockey-clock">{range_markup('14:00', '14:30')}</strong>
-        <span class="hockey-format">U8 <span aria-hidden="true">·</span> 3 × 3</span>
-      </div>
-      <p class="hockey-admission"><strong>{esc(c['free'])}</strong><span>{esc(c['admission'])}</span></p>
-      <p class="hockey-place">{esc(c['place'])}<br><span>Narva-Jõesuu · Suur-Lootsi Kultuurikvartal</span></p>
-      <div class="hockey-actions">
-        <a class="button" href="{BASE}{ROUTE}match.ics" download><span>{esc(c['calendar'])}</span><span aria-hidden="true">+</span></a>
-        <a class="text-link" href="{local(lang, '/visit/travel/')}"><span>{esc(c['directions'])}</span><span class="brand-arrow" aria-hidden="true"></span></a>
+      <div class="hockey-info">
+        <div class="hockey-when">
+          <time datetime="2027-01-23">{esc(c['date'])}</time>
+          <strong class="hockey-clock">{range_markup('14:00', '14:30')}</strong>
+        </div>
+        <div class="hockey-place">
+          <span>{esc(c['place'])}</span>
+          <strong>Narva-Jõesuu</strong>
+          <span lang="et">Suur-Lootsi Kultuurikvartal</span>
+        </div>
+        <div class="hockey-admission"><strong>{esc(c['free'])}</strong><span>{esc(c['admission'])}</span></div>
       </div>
     </div>
   </section>
   <section class="hockey-schedule hockey-wrap" id="rink-schedule" aria-labelledby="rink-schedule-title">
-    <div>
-      <h2 class="display" id="rink-schedule-title">{esc(c['schedule'])}</h2>
-      <p class="hockey-intro">{esc(c['intro'])}</p>
-    </div>
+    <h2 class="display" id="rink-schedule-title">{esc(c['schedule'])}</h2>
     <div class="hockey-agenda">
 {chr(10).join(rows)}
-      <nav class="hockey-links" aria-label="{esc(c['schedule'])}">
-        <a class="text-link" href="{local(lang, '/festival/skating/')}"><span>{esc(c['details'])}</span><span class="brand-arrow" aria-hidden="true"></span></a>
-        <a class="text-link" href="{local(lang, '/programme/')}"><span>{esc(c['programme'])}</span><span class="brand-arrow" aria-hidden="true"></span></a>
-      </nav>
       <p class="hockey-organizer">{esc(c['organizer'])} · MTÜ Noorteaeg</p>
     </div>
   </section>
@@ -137,7 +123,7 @@ def body(lang, c):
 
 
 def render(lang, c, template):
-    title = f"{c['friendly']} {c['match']} — Narva PSK vs SK Viru Sputnik (U8)"
+    title = f"{c['match']} — Narva PSK vs SK Viru Sputnik (U8)"
     canonical = ORIGIN + language_path(lang) + ROUTE
     description = c['description']
     image = ORIGIN + ART + '-1920.webp'
@@ -153,7 +139,7 @@ def render(lang, c, template):
         'property="og:image"': image,
     }.items():
         source = re.sub(r'<meta ' + attribute + r' content="[^"]*">', f'<meta {attribute} content="{esc(value)}">', source)
-    source = re.sub(r'<main\b.*?</main>', lambda _: body(lang, c), source, flags=re.S)
+    source = re.sub(r'<main\b.*?</main>', lambda _: body(c), source, flags=re.S)
     event = {
         '@context': 'https://schema.org', '@type': 'SportsEvent', '@id': canonical + '#match',
         'name': title, 'description': description, 'url': canonical, 'image': image, 'inLanguage': lang,

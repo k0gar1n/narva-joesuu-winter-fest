@@ -1,50 +1,32 @@
 .hockey-page {
+  --hockey-night: #0c1930;
   --hockey-line: #b8c8dd;
-  --hockey-ice: #e7f0fa;
   color: var(--navy);
 }
 
 .hockey-wrap {
-  width: min(100%, 1560px);
+  width: min(calc(100% - clamp(32px, 6vw, 100px)), 1160px);
   margin-inline: auto;
-  padding-inline: var(--pad);
 }
 
 .hockey-hero {
-  display: grid;
-  grid-template-areas: "heading" "artwork" "info";
-  gap: 20px;
-  padding-block: 28px 42px;
+  padding-block: clamp(22px, 3vw, 46px);
+  background: radial-gradient(ellipse at 50% 16%, #1c3862, var(--hockey-night) 76%);
+  text-align: center;
 }
 
-.hockey-heading { grid-area: heading; }
-
-.hockey-heading .display {
-  margin: 0;
-  font-size: clamp(36px, 7.5vw, 62px);
+.hockey-hero h1 {
+  margin: 0 0 clamp(16px, 2.3vw, 31px);
+  color: #f0f7ff;
+  font-size: clamp(31px, 7.3vw, 80px);
   line-height: 1.02;
-  overflow-wrap: anywhere;
-}
-
-html[lang="et"] .hockey-heading .display {
-  font-size: clamp(31px, 6vw, 54px);
-}
-
-.hockey-heading h1 span {
-  display: block;
-  margin-bottom: 5px;
-  color: var(--navy);
-  font-size: .59em;
-  letter-spacing: 0;
 }
 
 .hockey-match {
-  grid-area: artwork;
-  align-self: center;
-  min-width: 0;
-  background: var(--navy);
-  color: #f0f7ff;
-  clip-path: polygon(16px 0, 100% 0, 100% calc(100% - 16px), calc(100% - 16px) 100%, 0 100%, 0 16px);
+  overflow: hidden;
+  background: #152b4b;
+  color: #edf5ff;
+  clip-path: polygon(18px 0, 100% 0, 100% calc(100% - 18px), calc(100% - 18px) 100%, 0 100%, 0 18px);
 }
 
 .hockey-photo {
@@ -56,131 +38,136 @@ html[lang="et"] .hockey-heading .display {
 .hockey-teams {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
-  gap: 12px;
-  align-items: center;
-  padding: clamp(10px, 1.7vw, 24px) clamp(10px, 2vw, 25px);
-  text-align: center;
+  align-items: stretch;
 }
 
-.hockey-teams strong {
-  display: block;
-  font-size: clamp(13px, 2vw, 25px);
-  line-height: 1.15;
+.hockey-team {
+  display: grid;
+  align-content: center;
+  gap: 2px;
+  min-height: 54px;
+  padding: 8px 5px;
+  border-top: 3px solid #ee656b;
+}
+
+.hockey-team:last-child {
+  border-color: #ffd357;
+}
+
+.hockey-team strong {
+  font-size: clamp(13px, 2.2vw, 25px);
   font-weight: 850;
+  line-height: 1.15;
 }
 
-.hockey-teams div span {
-  display: block;
-  margin-top: 3px;
-  color: #bdd2ec;
-  font-size: clamp(11px, 1.15vw, 14px);
+.hockey-team span {
+  color: #c1d3ed;
+  font-size: clamp(10px, 1.2vw, 13px);
+  line-height: 1.25;
 }
 
-.hockey-versus {
-  color: #bdd2ec;
-  font: 400 clamp(18px, 2.5vw, 32px)/1 Anton, Oswald, sans-serif;
+.hockey-format {
+  align-self: center;
+  padding-inline: clamp(9px, 2.5vw, 27px);
+  color: #d3e2f8;
+  font-size: clamp(10px, 1.4vw, 15px);
+  font-weight: 850;
+  white-space: nowrap;
 }
 
-.hockey-info { grid-area: info; }
+.hockey-info {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: stretch;
+  gap: clamp(9px, 1.1vw, 15px);
+  margin-top: clamp(13px, 1.6vw, 16px);
+}
+
+.hockey-when,
+.hockey-place,
+.hockey-admission {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 6px;
+  min-height: 116px;
+  padding: 14px 10px;
+  line-height: 1.2;
+}
 
 .hockey-when {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: end;
-  gap: 4px 8px;
-  margin-bottom: 14px;
-  color: var(--blue);
-}
-
-.hockey-when > time {
-  grid-column: 1 / -1;
-  font-size: 15px;
+  background: #ccddfb;
+  color: #0e2b61;
+  font-size: clamp(11px, 1.5vw, 16px);
   font-weight: 850;
 }
 
 .hockey-clock {
-  font: 400 clamp(34px, 5vw, 58px)/1.1 Anton, Oswald, sans-serif;
+  font: 400 clamp(25px, 4vw, 50px)/1.07 Anton, Oswald, sans-serif;
   letter-spacing: -.025em;
   white-space: nowrap;
 }
 
-.hockey-format {
-  padding: 5px 8px;
-  border: 1px solid var(--hockey-line);
-  font-size: 13px;
+.hockey-place {
+  background: #eff5fd;
+  color: #142f51;
+  font-size: clamp(10px, 1.23vw, 14px);
+  font-weight: 650;
+}
+
+.hockey-place strong {
+  font-size: clamp(14px, 2.3vw, 29px);
   font-weight: 850;
-  white-space: nowrap;
+}
+
+.hockey-place [lang="et"] {
+  overflow-wrap: anywhere;
 }
 
 .hockey-admission {
-  display: grid;
-  gap: 1px;
-  margin: 0;
-  padding: 12px 14px;
-  background: var(--hockey-ice);
-  border-inline-start: 4px solid var(--blue);
-  line-height: 1.45;
+  position: relative;
+  overflow: hidden;
+  background: var(--blue);
+  color: #f1f7ff;
 }
+
+.hockey-admission::before,
+.hockey-admission::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: var(--hockey-night);
+}
+
+.hockey-admission::before { left: -8px; }
+.hockey-admission::after { right: -8px; }
 
 .hockey-admission strong {
-  color: var(--blue);
-  font-size: 17px;
+  font-size: clamp(20px, 2.1vw, 30px);
   font-weight: 900;
+  letter-spacing: -.04em;
 }
 
-.hockey-admission span,
-.hockey-place span {
-  font-size: 13px;
-}
-
-.hockey-place {
-  margin: 15px 0 10px;
-  font-weight: 800;
-}
-
-.hockey-place span { font-weight: 600; }
-
-.hockey-actions,
-.hockey-links {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 10px 18px;
-}
-
-.hockey-actions > a,
-.hockey-links > a {
-  min-height: 44px;
-}
-
-.hockey-actions .button {
-  gap: 16px;
-  padding: 9px 15px;
-  font-size: 13px;
-}
-
-.hockey-actions .button > span:last-child {
-  font-size: 19px;
-  line-height: 1;
+.hockey-admission span {
+  border-top: 1px dashed #ffffff80;
+  padding-top: 7px;
+  color: #e4edff;
+  font-size: clamp(11px, 1.15vw, 14px);
 }
 
 .hockey-schedule {
-  display: grid;
-  gap: 22px;
-  border-top: 1px solid var(--hockey-line);
-  padding-block: 36px 50px;
+  max-width: 860px;
+  padding-block: clamp(32px, 5vw, 70px);
 }
 
 .hockey-schedule .display {
-  margin: 0;
-  font-size: clamp(34px, 5vw, 59px);
-  line-height: 1.04;
-}
-
-.hockey-intro {
-  max-width: 45ch;
-  margin: 13px 0 0;
-  font-size: clamp(14px, 1.4vw, 17px);
+  margin: 0 0 clamp(18px, 2.1vw, 30px);
+  font-size: clamp(28px, 4.3vw, 54px);
+  line-height: 1.08;
+  text-align: center;
 }
 
 .hockey-slot { border-bottom: 1px solid var(--hockey-line); }
@@ -188,11 +175,10 @@ html[lang="et"] .hockey-heading .display {
 
 .hockey-slot summary {
   display: grid;
-  grid-template-columns: minmax(84px, .7fr) minmax(0, 2fr) 18px;
-  justify-content: start;
+  grid-template-columns: clamp(84px, 18%, 135px) minmax(0, 1fr) 18px;
   gap: 10px;
-  padding: 12px 10px;
-  min-height: 55px;
+  min-height: 56px;
+  padding: 12px clamp(8px, 2%, 18px);
   font-size: clamp(13px, 1.45vw, 16px);
   line-height: 1.35;
 }
@@ -204,7 +190,10 @@ html[lang="et"] .hockey-heading .display {
   white-space: nowrap;
 }
 
-.hockey-slot--match { background: var(--hockey-ice); }
+.hockey-slot--match {
+  background: #e1ebff;
+  border-inline-start: 3px solid var(--blue);
+}
 
 .hockey-slot summary:hover,
 .hockey-slot[open] summary {
@@ -236,34 +225,38 @@ html[lang="et"] .hockey-heading .display {
 
 .hockey-slot p {
   margin: 0;
-  padding: 12px 10px;
+  padding: 12px clamp(8px, 2%, 18px);
   font-size: 14px;
 }
 
-.hockey-links { margin-block: 12px 16px; }
-.hockey-organizer { margin: 0; font-size: 13px; font-weight: 650; }
+.hockey-organizer {
+  margin: 20px 0 0;
+  font-size: 13px;
+  font-weight: 650;
+  text-align: center;
+}
 
 @media (min-width: 961px) {
   .hockey-hero {
-    grid-template-columns: minmax(0, .87fr) minmax(0, 1.58fr);
-    grid-template-areas: "heading artwork" "info artwork";
-    grid-template-rows: 1fr auto;
-    align-items: end;
-    gap: 16px clamp(28px, 3.4vw, 52px);
-    padding-block: clamp(38px, 4vw, 64px);
+    padding-block: 26px 35px;
   }
 
-  .hockey-match { align-self: stretch; display: grid; align-content: center; }
-  .hockey-heading .display { font-size: clamp(41px, 4.45vw, 69px); }
-  html[lang="et"] .hockey-heading .display { font-size: clamp(31px, 3.2vw, 54px); }
+  .hockey-hero h1 {
+    margin-bottom: 20px;
+    font-size: clamp(60px, 5.25vw, 80px);
+  }
 
-  .hockey-schedule {
-    grid-template-columns: minmax(0, .87fr) minmax(0, 1.58fr);
-    gap: clamp(28px, 3.4vw, 52px);
+  .hockey-hero .hockey-wrap {
+    max-width: clamp(760px, calc((100svh - 425px) * 1.78), 1160px);
   }
 }
 
 @media (max-width: 760px) {
-  .hockey-wrap { padding-inline: 20px; }
-  .hockey-hero { gap: 16px; padding-block-start: 22px; }
+  .hockey-info { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .hockey-when, .hockey-place { min-height: 92px; }
+  .hockey-admission { grid-column: 1 / -1; min-height: 82px; }
+  .hockey-clock { font-size: clamp(24px, 6.4vw, 36px); }
+  .hockey-match {
+    clip-path: polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px);
+  }
 }
