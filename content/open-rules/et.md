@@ -1,6 +1,6 @@
 # Winter Cup kõigile huvilistele
 Üldjuhend · Estonia Winter Fest 2027
-Versioon 1.1 · 8. detsember 2026
+Versioon 1.2 · 10. detsember 2026
 
 ## 1. Aeg, koht ja korraldaja
 
@@ -14,7 +14,7 @@ Osaleda võivad sõprade, pereliikmete, tuttavate ja klubide võistkonnad. Ettev
 
 Sportlik ettevalmistus ei ole vajalik: ülesanded sobivad erineva kogemusega osalejatele.
 
-Võistkonnas on viis vähemalt 15-aastast osalejat. Varuliikmeid ei registreerita. Sportliku ettevalmistuse tasemele piiranguid ei seata.
+Võistkonnas on viis osalejat. Varuliikmeid ei registreerita. Sportliku ettevalmistuse tasemele piiranguid ei seata.
 
 Vabade kohtade olemasolul võib registreerida mitu võistkonda. Iga võistkond registreeritakse ja tasutakse eraldi ning võistleb iseseisvalt.
 
@@ -24,7 +24,7 @@ Registreerimine ja tasumine toimuvad Fientas. Märkige võistkonna nimi ja konta
 
 Hiljemalt 19. jaanuaril 2027 saadab kontaktisik aadressile info@winterfest.ee viie osaleja ees- ja perekonnanimed.
 
-Kui osaleja ei saa tulla, võib ta asendada teise vähemalt 15-aastase osalejaga. Saatke aadressile info@winterfest.ee võistkonna nimi, asendatava osaleja nimi ja uue osaleja nimi. Võistkonna suurus jääb viieks inimeseks.
+Kui osaleja ei saa tulla, võib ta asendada teise osalejaga. Saatke aadressile info@winterfest.ee võistkonna nimi, asendatava osaleja nimi ja uue osaleja nimi. Võistkonna suurus jääb viieks inimeseks.
 
 ## 4. Osalustasu
 

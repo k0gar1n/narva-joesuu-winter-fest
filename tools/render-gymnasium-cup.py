@@ -14,11 +14,12 @@ COPY = {
     'ru': {
         'category': 'Для гимназий',
         'note': 'Отдельные команды учителей и учеников от 15 лет.',
+        'card_note': 'Отдельные команды учителей и учеников.',
         'title': 'Winter Cup для гимназий — 22 января 2027',
         'description': 'Зимние командные соревнования для учителей и учеников гимназий в Нарва-Йыэсуу 22 января 2027. Пять участников от 15 лет в команде. Регистрация через Fienta.',
         'general': 'Категории для компаний, самоуправлений и всех желающих.',
         'general_new': 'Категории для компаний, самоуправлений, гимназий и всех желающих.',
-        'open_card': 'Все желающие · 15+', 'participants': 'Учителя и ученики · 15+',
+        'open_card': 'Все желающие', 'participants': 'Учителя и ученики · 15+',
         'heading': 'Команды гимназий',
         'intro': 'Учителя и ученики выступают отдельными командами. В каждой команде пять человек. Спортивная подготовка не нужна.',
         'staff': 'Команда учителей',
@@ -42,11 +43,12 @@ COPY = {
     'et': {
         'category': 'Gümnaasiumidele',
         'note': 'Eraldi võistkonnad õpetajatele ja vähemalt 15-aastastele õpilastele.',
+        'card_note': 'Eraldi võistkonnad õpetajatele ja õpilastele.',
         'title': 'Winter Cup gümnaasiumidele — 22. jaanuar 2027',
         'description': 'Talvised võistkonnamängud gümnaasiumide õpetajatele ja õpilastele 22. jaanuaril 2027 Narva-Jõesuus. Viis vähemalt 15-aastast osalejat võistkonnas. Registreerimine Fientas.',
         'general': 'Kategooriad ettevõtetele, omavalitsustele ja kõigile soovijatele.',
         'general_new': 'Kategooriad ettevõtetele, omavalitsustele, gümnaasiumidele ja kõigile soovijatele.',
-        'open_card': 'Kõik huvilised · 15+', 'participants': 'Õpetajad ja õpilased · 15+',
+        'open_card': 'Kõik huvilised', 'participants': 'Õpetajad ja õpilased · 15+',
         'heading': 'Gümnaasiumide võistkonnad',
         'intro': 'Õpetajad ja õpilased osalevad eraldi võistkondades. Igas võistkonnas on viis osalejat. Spordikogemus ei ole vajalik.',
         'staff': 'Õpetajate võistkond',
@@ -70,11 +72,12 @@ COPY = {
     'en': {
         'category': 'For upper secondary schools',
         'note': 'Separate teams for teachers and students aged 15 and up.',
+        'card_note': 'Separate teams for teachers and students.',
         'title': 'Winter Cup for upper secondary schools — 22 January 2027',
         'description': 'Winter team games for upper secondary teachers and students in Narva-Jõesuu on 22 January 2027. Five team members aged 15 or over. Register through Fienta.',
         'general': 'Categories for companies, municipalities and everyone else.',
         'general_new': 'Categories for companies, municipalities, upper secondary schools and everyone else.',
-        'open_card': 'Everyone aged 15+', 'participants': 'Teachers and students · 15+',
+        'open_card': 'Everyone', 'participants': 'Teachers and students · 15+',
         'heading': 'School teams',
         'intro': 'Teachers and students compete in separate teams of five. No sporting experience is needed.',
         'staff': 'Teachers’ team',
@@ -168,7 +171,7 @@ def add_category(source, href, c, homepage=False):
     title_attr = ' data-i18n="cupGymnasiumTitle"' if homepage else ''
     note_attr = ' data-i18n="cupGymnasiumNote"' if homepage else ''
     more_attr = ' data-i18n="cupConditions"' if homepage else ''
-    card = f'''<a class="cup-choice cup-choice--gymnasium" href="{href}"{route}><img class="cup-choice-icon" src="{BASE}/assets/35-trophy.webp" width="100" height="88" alt="" loading="lazy"><h3{title_attr}>{esc(c['category'])}</h3><p{note_attr}>{esc(c['note'])}</p><span class="cup-choice-footer"><span{more_attr}>{esc(c['more'])}</span><span aria-hidden="true">↗</span></span></a>'''
+    card = f'''<a class="cup-choice cup-choice--gymnasium" href="{href}"{route}><img class="cup-choice-icon" src="{BASE}/assets/35-trophy.webp" width="100" height="88" alt="" loading="lazy"><h3{title_attr}>{esc(c['category'])}</h3><p{note_attr}>{esc(c['card_note'])}</p><span class="cup-choice-footer"><span{more_attr}>{esc(c['more'])}</span><span aria-hidden="true">↗</span></span></a>'''
     source = re.sub(r'<a class="cup-choice cup-choice--gymnasium".*?</a>', '', source, flags=re.S)
     source, count = re.subn(r'<a class="cup-choice" href="[^"]+/winter-cup/open/"', lambda m: card + m[0], source)
     if count != 1:
