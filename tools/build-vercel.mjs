@@ -2,6 +2,8 @@ import {readFile, writeFile, readdir, mkdir, copyFile, rm} from 'node:fs/promise
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {createHash} from 'node:crypto';
+import {prepareSearchIndex} from './site-search.mjs';
+import {renderProgrammeList} from './render-programme-list.mjs';
 
 const source=fileURLToPath(new URL('../docs/',import.meta.url));
 const output=fileURLToPath(new URL('../dist/',import.meta.url));
@@ -14,23 +16,9 @@ const origin=parsed.origin;
 const clarityConfig=JSON.parse(await readFile(path.join(source,'clarity-config.json'),'utf8'));
 const clarityProjectId=(process.env.CLARITY_PROJECT_ID??clarityConfig.projectId??'').trim();
 if(clarityProjectId&&!/^[a-z0-9]+$/i.test(clarityProjectId))throw Error('CLARITY_PROJECT_ID must contain only letters and digits');
-const clarityTag=clarityProjectId?`<!-- Microsoft Clarity -->
-<script type="text/javascript">
-    (function(c,l,a,r,i,t,y){
-        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
-        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
-        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
-    })(window, document, "clarity", "script", ${JSON.stringify(clarityProjectId)});
-</script>`:'';
-const googleTag=`<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-Y2YC35PEE2"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('set', 'linker', {domains: ['winterfest.ee', 'fienta.com'], accept_incoming: true});
-  gtag('js', new Date());
-  gtag('config', 'G-Y2YC35PEE2');
-</script>`;
+const {redirects}=JSON.parse(await readFile(new URL('../vercel.json',import.meta.url),'utf8'));
+const analyticsEnabled=process.env.VERCEL_ENV!=='preview';
+const analyticsTag=analyticsEnabled?`<link rel="stylesheet" href="/analytics-consent.css"><script src="/analytics.js" data-clarity-project="${clarityProjectId}" defer></script>`:'';
 await readFile(path.join(source,'index.html'),'utf8');
 await rm(output,{recursive:true,force:true});
 await mkdir(output,{recursive:true});
@@ -48,7 +36,7 @@ function addVersionedAsset(file,content){
  const name=`${file.slice(0,-extension.length)}.${version}${extension}`;
  versionedAssets.set('/'+file,{name,content});
 }
-for(const file of ['app.js','translations.js','home-programme.css','programme-data.js','programme-timeline.js','festival-schedule.css','winter-run.css','winter-run.js','skiing.js','hockey.css','football.css','gymnasium-cup.css']){
+for(const file of ['analytics.js','analytics-consent.css','app.js','translations.js','noep.js','home-programme.css','programme-data.js','programme-timeline.js','festival-schedule.css','winter-run.css','winter-run.js','skiing.js','hockey.css','football.css','gymnasium-cup.css']){
  addVersionedAsset(file,await readFile(path.join(source,file),'utf8'));
 }
 const scheduleModule='festival-schedule.js';
@@ -65,12 +53,23 @@ async function build(relative=''){
   if(/\.(html|js|css|xml|ics)$/.test(name)){
    let content=await readFile(from,'utf8');
    content=content.replaceAll(githubOrigin,origin).replaceAll(githubBase+'/','/');
+   if(/\.(html|css)$/.test(name)){
+    content=content.replace(/(assets\/(?:Anton-Regular|Manrope-variable|Oswald-700|RobotoCondensed-900))\.ttf/g,'$1.woff2')
+      .replaceAll('font/ttf','font/woff2').replaceAll("format('truetype')","format('woff2')");
+   }
    if(name.endsWith('.html')){
     if(!content.includes('<head>'))throw Error(`Missing <head> in ${name}`);
-    content=content.replace('<head>',`<head>${googleTag}${clarityTag}`);
-    // One shared embed per page; the source pages keep their editable settings.
+    content=content.replaceAll('src="/assets/noorteaeg-transparent.png"','src="/assets/noorteaeg-logo-360.webp"');
+    if(/^(?:(?:et|en)\/)?programme\/index\.html$/.test(name)){
+     const language=name.startsWith('programme/')?'ru':name.split('/')[0];
+     content=content.replace(/(<div id="festival-schedule">)\s*<noscript>.*?<\/noscript>/s,(_,open)=>open+renderProgrammeList(language));
+    }
+    if(!name.endsWith('404.html')&&!content.includes('http-equiv="refresh"'))content=content.replace('</head>',`${analyticsTag}</head>`);
+    // Load checkout code only on pages with an embedded registration link.
     content=content.replace(/<script\b[^>]*\bsrc=["']https:\/\/fienta\.com\/embed\.js["'][^>]*>\s*<\/script>/gi,'');
-    content=content.replace('</body>','<script src="/analytics.js" defer></script><script src="https://fienta.com/embed.js" defer></script></body>');
+    if(/<a\b[^>]*\bclass="[^"]*\bfienta-embed\b/.test(content)){
+     content=content.replace('</body>',`<script>window.fientaSettings=Object.assign({link_selector:'a.fienta-embed',background:'rgba(7,27,57,.78)',border_radius:'0'},window.fientaSettings,{utm_source:''});</script><script src="https://fienta.com/embed.js" defer></script></body>`);
+    }
     content=content.replaceAll('href="/?lang=et"','href="/et/"').replaceAll('href="/?lang=en"','href="/en/"').replaceAll('href="/?lang=ru"','href="/"');
    }
    if(name.endsWith('.html'))content=content.replace(/((?:src|href)=")([^"?]+)(?:\?[^" ]*)?(")/g,(match,start,url,end)=>{
@@ -85,9 +84,10 @@ async function build(relative=''){
  }
 }
 await build();
+await prepareSearchIndex(output,origin,redirects);
 for(const {name,content} of versionedAssets.values()){
  await writeFile(path.join(output,name),content);
  count++;
 }
 console.log(`Built ${count} files for ${origin}`);
-console.log(clarityProjectId?`Clarity enabled: ${clarityProjectId}`:'Clarity disabled: add the Winter Fest project ID to docs/clarity-config.json');
+console.log(analyticsEnabled ? 'Analytics loads after visitor consent' : 'Analytics disabled on preview builds');

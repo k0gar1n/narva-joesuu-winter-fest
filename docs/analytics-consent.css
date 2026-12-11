@@ -1,0 +1,39 @@
+.wf-consent[hidden] { display: none; }
+.wf-consent {
+  position: fixed;
+  z-index: 50;
+  left: max(12px, env(safe-area-inset-left));
+  bottom: max(12px, env(safe-area-inset-bottom));
+  width: min(470px, calc(100vw - 24px));
+  padding: 15px;
+  color: #102a4c;
+  background: #f2f3ee;
+  border: 1px solid #102a4c;
+  box-shadow: 0 6px 24px #102a4c22;
+  font: 500 13px/1.45 Manrope, system-ui, sans-serif;
+}
+.wf-consent strong { font-size: 15px; }
+.wf-consent p { margin: 4px 0 12px; }
+.wf-consent a { color: #173dda; text-decoration: underline; }
+.wf-consent-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.wf-consent-actions button {
+  min-height: 44px;
+  padding: 7px;
+  border: 1px solid #173dda;
+  color: #173dda;
+  background: transparent;
+  font: inherit;
+  font-weight: 800;
+  cursor: pointer;
+}
+.wf-consent-actions button:hover { background: #e3e9f9; }
+.wf-consent-settings {
+  padding: 4px 0;
+  border: 0;
+  margin-inline-start: 12px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}

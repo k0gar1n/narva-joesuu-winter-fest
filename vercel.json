@@ -59,6 +59,66 @@
       "source": "/en/festival/sports/",
       "destination": "/en/festival/",
       "permanent": true
+    },
+    {
+      "source": "/winter-run/rules/",
+      "destination": "/winter-run/#rules",
+      "permanent": true
+    },
+    {
+      "source": "/winter-run/participant-info/",
+      "destination": "/winter-run/#participant-info",
+      "permanent": true
+    },
+    {
+      "source": "/winter-run/programme/",
+      "destination": "/winter-run/#programme",
+      "permanent": true
+    },
+    {
+      "source": "/winter-run/route/",
+      "destination": "/winter-run/#route",
+      "permanent": true
+    },
+    {
+      "source": "/et/winter-run/rules/",
+      "destination": "/et/winter-run/#rules",
+      "permanent": true
+    },
+    {
+      "source": "/et/winter-run/participant-info/",
+      "destination": "/et/winter-run/#participant-info",
+      "permanent": true
+    },
+    {
+      "source": "/et/winter-run/programme/",
+      "destination": "/et/winter-run/#programme",
+      "permanent": true
+    },
+    {
+      "source": "/et/winter-run/route/",
+      "destination": "/et/winter-run/#route",
+      "permanent": true
+    },
+    {
+      "source": "/en/winter-run/rules/",
+      "destination": "/en/winter-run/#rules",
+      "permanent": true
+    },
+    {
+      "source": "/en/winter-run/participant-info/",
+      "destination": "/en/winter-run/#participant-info",
+      "permanent": true
+    },
+    {
+      "source": "/en/winter-run/programme/",
+      "destination": "/en/winter-run/#programme",
+      "permanent": true
+    },
+    {
+      "source": "/en/winter-run/route/",
+      "destination": "/en/winter-run/#route",
+      "permanent": true
     }
   ]
 }

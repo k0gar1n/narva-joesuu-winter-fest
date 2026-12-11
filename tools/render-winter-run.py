@@ -105,7 +105,7 @@ def render(lang, copy):
     <h1 id="run-title" class="ski-sr">WINTER RUN</h1>
     <div class="run-hero-artwork">
       <a class="run-hero-photo" href="{poster}" target="_blank" rel="noopener" title="{escape(copy["posterOpen"])}">
-        <img src="{poster}" width="1672" height="941" alt="{escape(copy["posterAlt"])}" fetchpriority="high">
+        <img src="{poster}" srcset="{BASE}/assets/winter-run-medal-poster-1000.webp 1000w, {poster} 1672w" sizes="100vw" width="1672" height="941" alt="{escape(copy["posterAlt"])}" fetchpriority="high">
       </a>
     </div>
     <div class="ski-hero-bottom run-hero-bottom">

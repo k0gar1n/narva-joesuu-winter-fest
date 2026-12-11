@@ -1,4 +1,17 @@
 (() => {
+  const player = document.querySelector('.noep-listen__embed[data-src]');
+  if (player) {
+    const loadPlayer = () => { player.src = player.dataset.src; };
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver(entries => {
+        if (!entries.some(entry => entry.isIntersecting)) return;
+        loadPlayer();
+        observer.disconnect();
+      }, { rootMargin: '100px' });
+      observer.observe(player);
+    } else loadPlayer();
+  }
+
   const trigger = document.querySelector('[data-noep-video]');
   const dialog = document.querySelector('.noep-video');
 
