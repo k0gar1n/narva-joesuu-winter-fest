@@ -76,8 +76,8 @@ const pages={
   ['Банная деревня на Estonia Winter Fest в Нарва-Йыэсуу','Saunaküla Estonia Winter Festil Narva-Jõesuus','Sauna village at Estonia Winter Fest in Narva-Jõesuu'],
   ['Бани, тёплые зоны и места для отдыха на зимнем фестивале 23 января 2027 в Нарва-Йыэсуу. Условия посещения и расписание будут опубликованы здесь.','Saunad, soojad alad ja puhkekohad talvefestivalil Narva-Jõesuus 23. jaanuaril 2027. Külastustingimused ja ajakava avaldatakse siin.','Saunas, warm areas and places to rest at the winter festival in Narva-Jõesuu on 23 January 2027. Visiting details and times will be published here.'],'sauna-1600.webp'),
  'festival/music/':seoPage(
-  ['Бесплатный концерт NOËP в Нарва-Йыэсуу | WINTER FEST','NOËPi tasuta kontsert Narva-Jõesuus | WINTER FEST','Free NOËP concert in Narva-Jõesuu | WINTER FEST'],
-  ["Бесплатный концерт NOËP под открытым небом в Нарва-Йыэсуу 23 января 2027 года с 16:00 до 17:00.","NOËPi tasuta vabaõhukontsert Narva-Jõesuus 23. jaanuaril 2027 kell 16.00–17.00.","A free outdoor concert by NOËP in Narva-Jõesuu on 23 January 2027, from 16:00 to 17:00."],'noep/card-960.webp','noep'),
+  ['Концерт NOËP в Эстонии — Нарва-Йыэсуу, 23 января 2027','NOËP kontsert Eestis — Narva-Jõesuu, 23.01.2027','Free NOËP concert in Narva-Jõesuu | WINTER FEST'],
+  ["NOËP (Ноэп) выступит в Нарва-Йыэсуу рядом с Нарвой 23 января 2027 с 16:00 до 17:00. Бесплатный концерт в Эстонии на WINTER FEST.","NOËPi tasuta kontsert Eestis, Narva-Jõesuus Narva lähedal. 23. jaanuaril 2027 kell 16.00–17.00 Suur-Lootsi Kultuurikvartalis.","A free outdoor concert by NOËP in Narva-Jõesuu on 23 January 2027, from 16:00 to 17:00."],'noep/card-960.webp','noep'),
  'winter-cup/':seoPage(
   ['Winter Cup — командные соревнования 22 января 2027','Winter Cup — talvised võistkonnamängud 22.01.2027','Winter Cup — winter team games, 22 January 2027'],
   ['Командные зимние игры в Нарва-Йыэсуу 22 января 2027. Категории для компаний, самоуправлений, гимназий и всех желающих. Выберите свою категорию.','Talvised võistkonnamängud Narva-Jõesuus 22. jaanuaril 2027. Kategooriad ettevõtetele, omavalitsustele, gümnaasiumidele ja kõigile soovijatele.','Winter team games in Narva-Jõesuu on 22 January 2027. Categories for companies, municipalities, upper secondary schools and everyone else. Choose your team category.'],'cup-1600.webp','cup'),
@@ -175,7 +175,7 @@ for(const [route,data] of selectedPages)for(const [i,lang] of langs.entries()){
  if(data.about==='noep')event={
   '@type':'MusicEvent','@id':canonical+'#concert',name:['Концерт NOËP','NOËPi kontsert','NOËP concert'][i],description:data.descriptions[i],
   eventStatus:'https://schema.org/EventScheduled',startDate:'2027-01-23T16:00:00+02:00',endDate:'2027-01-23T17:00:00+02:00',url:canonical,image,isAccessibleForFree:true,eventAttendanceMode:'https://schema.org/OfflineEventAttendanceMode',
-  performer:{'@type':'Person',name:'NOËP',url:'https://www.noepmusic.com/'},organizer:{'@id':organization['@id']},
+  performer:{'@type':'Person',name:'NOËP',alternateName:['NOEP','Ноэп','Нёп'],url:'https://www.noepmusic.com/'},organizer:{'@id':organization['@id']},
   location:venue
  };
  if(data.about==='ski'||data.about==='football') {

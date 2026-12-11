@@ -3,19 +3,10 @@
   'use strict';
   const measurementId = 'G-Y2YC35PEE2';
   const clarityProject = document.currentScript?.dataset.clarityProject;
-  const preferenceKey = 'wf-analytics-consent';
   const campaignKey = 'wf-campaign';
   const navigationKey = 'wf-navigation-event';
   const campaignKeys = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_id', 'utm_content', 'utm_term'];
   const language = document.documentElement.lang;
-  const translations = {
-    et: { title: 'Analüütikaküpsised', message: 'Google Analytics ja Microsoft Clarity aitavad meil veebilehte parandada.', accept: 'Nõustun', decline: 'Keeldun', manage: 'Küpsiste seaded', privacy: 'Privaatsus' },
-    ru: { title: 'Аналитические cookies', message: 'Google Analytics и Microsoft Clarity помогают нам улучшать сайт.', accept: 'Разрешить', decline: 'Отклонить', manage: 'Настройки cookies', privacy: 'Конфиденциальность' },
-    en: { title: 'Analytics cookies', message: 'Google Analytics and Microsoft Clarity help us improve the site.', accept: 'Allow', decline: 'Decline', manage: 'Cookie settings', privacy: 'Privacy' },
-  };
-  const copy = translations[language] ?? translations.ru;
-  const prefix = language === 'et' || language === 'en' ? `/${language}` : '';
-  const denied = { analytics_storage: 'denied', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' };
   let enabled = false;
 
   const cleanPath = path => path.replace(/^\/(?:et|en)(?=\/)/, '');
@@ -38,14 +29,6 @@
   const parameters = new URLSearchParams(location.search);
   const campaign = Object.fromEntries(campaignKeys.filter(key => parameters.get(key)).map(key => [key, parameters.get(key).slice(0, 120)]));
 
-  function readPreference() {
-    try {
-      const value = JSON.parse(localStorage.getItem(preferenceKey));
-      return value?.expires > Date.now() ? value.choice : null;
-    } catch {
-      return null;
-    }
-  }
   function loadScript(src) {
     const script = document.createElement('script');
     script.async = true;
@@ -67,79 +50,16 @@
       const value = parameters.get(key);
       if (value && /^[a-z0-9_-]{1,150}$/i.test(value)) pageUrl.searchParams.set(key, value);
     }
-    window.gtag('consent', 'default', denied);
-    window.gtag('consent', 'update', { ...denied, analytics_storage: 'granted' });
     window.gtag('set', 'linker', { domains: ['winterfest.ee', 'fienta.com'], accept_incoming: true });
     window.gtag('js', new Date());
     window.gtag('config', measurementId, { ...pageContext, page_location: pageUrl.href, allow_google_signals: false, allow_ad_personalization_signals: false });
     loadScript(`https://www.googletagmanager.com/gtag/js?id=${measurementId}`);
     if (clarityProject) {
       window.clarity = window.clarity || function () { (window.clarity.q = window.clarity.q || []).push(arguments); };
-      window.clarity('consentv2', { ad_Storage: 'denied', analytics_Storage: 'granted' });
       loadScript(`https://www.clarity.ms/tag/${clarityProject}`);
     }
   }
-  function stopAnalytics() {
-    const wasEnabled = enabled;
-    enabled = false;
-    try {
-      sessionStorage.removeItem(campaignKey);
-      sessionStorage.removeItem(navigationKey);
-    } catch {}
-    if (wasEnabled) {
-      window[`ga-disable-${measurementId}`] = true;
-      window.gtag('consent', 'update', denied);
-      window.clarity?.('consentv2', { ad_Storage: 'denied', analytics_Storage: 'denied' });
-    }
-    for (const entry of document.cookie.split(';')) {
-      const name = entry.split('=')[0].trim();
-      if (!/^(_ga(?:_.+)?|_clck|_clsk)$/.test(name)) continue;
-      document.cookie = `${name}=; Max-Age=0; Path=/`;
-      document.cookie = `${name}=; Max-Age=0; Path=/; Domain=winterfest.ee`;
-    }
-    return wasEnabled;
-  }
-  function savePreference(choice) {
-    let persisted = false;
-    try {
-      localStorage.setItem(preferenceKey, JSON.stringify({ choice, expires: Date.now() + 180 * 86400000 }));
-      persisted = true;
-    } catch {}
-    if (choice === 'allow') startAnalytics();
-    else if (stopAnalytics() && persisted) location.reload();
-  }
-
-  const banner = document.createElement('aside');
-  banner.className = 'wf-consent';
-  banner.setAttribute('aria-labelledby', 'wf-consent-title');
-  banner.hidden = true;
-  banner.innerHTML = `<div class="wf-consent-copy"><strong id="wf-consent-title">${copy.title}</strong><p>${copy.message} <a href="${prefix}/privacy/">${copy.privacy}</a></p></div><div class="wf-consent-actions"><button type="button" data-consent="decline">${copy.decline}</button><button type="button" data-consent="allow">${copy.accept}</button></div>`;
-  banner.addEventListener('click', event => {
-    const choice = event.target.closest('button')?.dataset.consent;
-    if (!choice) return;
-    banner.hidden = true;
-    savePreference(choice);
-    if (openedFromSettings) settings.focus();
-  });
-  document.body.append(banner);
-  const settings = document.createElement('button');
-  settings.type = 'button';
-  settings.className = 'wf-consent-settings';
-  settings.textContent = copy.manage;
-  let openedFromSettings = false;
-  settings.addEventListener('click', () => {
-    openedFromSettings = true;
-    banner.hidden = false;
-    banner.querySelector('button').focus();
-  });
-  const footer = document.querySelector('footer');
-  const privacyLink = footer?.querySelector('a[href$="/privacy/"]');
-  if (privacyLink) privacyLink.after(settings);
-  else (footer ?? document.body).append(settings);
-  const choice = readPreference();
-  if (choice === 'allow') startAnalytics();
-  else if (choice === 'decline') stopAnalytics();
-  else banner.hidden = false;
+  startAnalytics();
 
   function send(name, details = {}) {
     if (enabled) window.gtag('event', name, { ...pageContext, ...details, send_to: measurementId });

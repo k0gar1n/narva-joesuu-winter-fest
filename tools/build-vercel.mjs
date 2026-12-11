@@ -18,7 +18,7 @@ const clarityProjectId=(process.env.CLARITY_PROJECT_ID??clarityConfig.projectId?
 if(clarityProjectId&&!/^[a-z0-9]+$/i.test(clarityProjectId))throw Error('CLARITY_PROJECT_ID must contain only letters and digits');
 const {redirects}=JSON.parse(await readFile(new URL('../vercel.json',import.meta.url),'utf8'));
 const analyticsEnabled=process.env.VERCEL_ENV!=='preview';
-const analyticsTag=analyticsEnabled?`<link rel="stylesheet" href="/analytics-consent.css"><script src="/analytics.js" data-clarity-project="${clarityProjectId}" defer></script>`:'';
+const analyticsTag=analyticsEnabled?`<script src="/analytics.js" data-clarity-project="${clarityProjectId}" defer></script>`:'';
 await readFile(path.join(source,'index.html'),'utf8');
 await rm(output,{recursive:true,force:true});
 await mkdir(output,{recursive:true});
@@ -36,7 +36,7 @@ function addVersionedAsset(file,content){
  const name=`${file.slice(0,-extension.length)}.${version}${extension}`;
  versionedAssets.set('/'+file,{name,content});
 }
-for(const file of ['analytics.js','analytics-consent.css','app.js','translations.js','noep.js','home-programme.css','programme-data.js','programme-timeline.js','festival-schedule.css','winter-run.css','winter-run.js','skiing.js','hockey.css','football.css','gymnasium-cup.css']){
+for(const file of ['analytics.js','app.js','translations.js','noep.js','home-programme.css','programme-data.js','programme-timeline.js','festival-schedule.css','winter-run.css','winter-run.js','skiing.js','hockey.css','football.css','gymnasium-cup.css']){
  addVersionedAsset(file,await readFile(path.join(source,file),'utf8'));
 }
 const scheduleModule='festival-schedule.js';
@@ -97,4 +97,4 @@ for(const {name,content} of versionedAssets.values()){
  count++;
 }
 console.log(`Built ${count} files for ${origin}`);
-console.log(analyticsEnabled ? 'Analytics loads after visitor consent' : 'Analytics disabled on preview builds');
+console.log(analyticsEnabled ? 'Analytics loads automatically' : 'Analytics disabled on preview builds');
