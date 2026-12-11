@@ -5,6 +5,7 @@
   const clarityProject = document.currentScript?.dataset.clarityProject;
   const preferenceKey = 'wf-analytics-consent';
   const campaignKey = 'wf-campaign';
+  const navigationKey = 'wf-navigation-event';
   const campaignKeys = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_id', 'utm_content', 'utm_term'];
   const language = document.documentElement.lang;
   const translations = {
@@ -81,7 +82,10 @@
   function stopAnalytics() {
     const wasEnabled = enabled;
     enabled = false;
-    try { sessionStorage.removeItem(campaignKey); } catch {}
+    try {
+      sessionStorage.removeItem(campaignKey);
+      sessionStorage.removeItem(navigationKey);
+    } catch {}
     if (wasEnabled) {
       window[`ga-disable-${measurementId}`] = true;
       window.gtag('consent', 'update', denied);
@@ -140,6 +144,26 @@
   function send(name, details = {}) {
     if (enabled) window.gtag('event', name, { ...pageContext, ...details, send_to: measurementId });
   }
+  // The previous page can unload before GA4 flushes its event queue. For
+  // same-tab internal links, send the action after the destination is loaded.
+  function sendNavigation(event, anchor, target, name, details = {}) {
+    if (!(event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) && (!anchor.target || anchor.target === '_self')) {
+      const action = { name, details: { ...pageContext, ...details, from_page: location.pathname }, path: target.pathname, at: Date.now() };
+      try {
+        sessionStorage.setItem(navigationKey, JSON.stringify(action));
+        return;
+      } catch {}
+    }
+    send(name, details);
+  }
+  if (enabled) {
+    try {
+      const queued = JSON.parse(sessionStorage.getItem(navigationKey));
+      sessionStorage.removeItem(navigationKey);
+      if (queued?.path === location.pathname && Date.now() - queued.at < 15000) send(queued.name, queued.details);
+    } catch {}
+  }
+
   function forwardCampaign(anchor, target) {
     try {
       const saved = JSON.parse(sessionStorage.getItem(campaignKey));
@@ -187,10 +211,10 @@
     }
     if (target.origin !== location.origin) return;
     const route = cleanPath(target.pathname);
-    if (route === '/programme/' && cleanPath(location.pathname) !== route) send('programme_open');
-    if (route === '/visit/travel/' && cleanPath(location.pathname) !== route) send('directions_click', { button_position: position(anchor) });
+    if (route === '/programme/' && cleanPath(location.pathname) !== route) sendNavigation(event, anchor, target, 'programme_open');
+    if (route === '/visit/travel/' && cleanPath(location.pathname) !== route) sendNavigation(event, anchor, target, 'directions_click', { button_position: position(anchor) });
     const activity = activityFromPath(target.pathname);
-    if (activity && activity !== pageActivity) send('select_activity', { activity });
+    if (activity && activity !== pageActivity) sendNavigation(event, anchor, target, 'select_activity', { activity });
   }, true);
 
   window.addEventListener('message', event => {
