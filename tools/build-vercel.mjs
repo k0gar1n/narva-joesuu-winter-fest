@@ -48,6 +48,8 @@ async function build(relative=''){
  for(const entry of await readdir(path.join(source,relative),{withFileTypes:true})){
   if(entry.name.startsWith('.'))continue;
   const name=path.join(relative,entry.name),from=path.join(source,name),to=path.join(output,name);
+  // Football is temporarily unpublished. Keep its source and assets for restoration.
+  if(entry.isDirectory()&&/^(?:(?:et|en)\/)?festival\/football$/.test(name))continue;
   if(entry.isDirectory()){await mkdir(to,{recursive:true});await build(name);continue;}
   if(!entry.isFile())continue;
   if(/\.(html|js|css|xml|ics)$/.test(name)){
