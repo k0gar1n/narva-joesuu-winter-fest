@@ -119,6 +119,11 @@
       "source": "/en/winter-run/route/",
       "destination": "/en/winter-run/#route",
       "permanent": true
+    },
+    {
+      "source": "/ru/winter-run/",
+      "destination": "/winter-run/",
+      "permanent": true
     }
   ]
 }
