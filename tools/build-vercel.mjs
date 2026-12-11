@@ -59,7 +59,14 @@ async function build(relative=''){
    }
    if(name.endsWith('.html')){
     if(!content.includes('<head>'))throw Error(`Missing <head> in ${name}`);
-    content=content.replaceAll('src="/assets/noorteaeg-transparent.png"','src="/assets/noorteaeg-logo-360.webp"');
+    content=content.replace(/<img\b[^>]*\bsrc="\/assets\/noorteaeg-transparent\.png"[^>]*>/gi,tag=>{
+     const optimized=tag.replace('noorteaeg-transparent.png','noorteaeg-logo-360.webp');
+     return /\bloading=/.test(optimized)?optimized:optimized.replace('>',' loading="lazy" decoding="async">');
+    });
+    if(/^(?:(?:et|en)\/)?(?:festival\/music\/)?index\.html$/.test(name)){
+     content=content.replace(/<img\b[^>]*\bloading="lazy"[^>]*>/gi,tag=>
+      /\bfetchpriority=/.test(tag)?tag:tag.replace('>',' fetchpriority="low">'));
+    }
     if(/^(?:(?:et|en)\/)?programme\/index\.html$/.test(name)){
      const language=name.startsWith('programme/')?'ru':name.split('/')[0];
      content=content.replace(/(<div id="festival-schedule">)\s*<noscript>.*?<\/noscript>/s,(_,open)=>open+renderProgrammeList(language));
