@@ -28,9 +28,9 @@
 }
 .arisaun-page .arisaun-slogan { font-size: clamp(1.02rem, 2vw, 1.38rem); font-weight: 750; line-height: 1.25; }
 
-.arisaun-lead { display: grid; grid-template-columns: minmax(0, 2.15fr) minmax(0, 1fr); align-items: stretch; }
-.arisaun-cover { background: #e4d7c6; min-height: 355px; position: relative; }
-.arisaun-cover img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; object-position: 54% 46%; }
+.arisaun-lead { display: grid; grid-template-columns: minmax(0, 2.15fr) minmax(0, 1fr); background: var(--arisaun-ink); }
+.arisaun-cover { align-self: center; }
+.arisaun-cover img { display: block; width: 100%; height: auto; }
 .arisaun-essentials {
   display: grid;
   align-content: center;
@@ -119,8 +119,6 @@ a.arisaun-register:hover { background: #102ca5; }
 @media (max-width: 720px) {
   .arisaun-mast { display: grid; }
   .arisaun-lead, .arisaun-feature, .arisaun-brief { grid-template-columns: minmax(0, 1fr); }
-  .arisaun-cover { min-height: 0; aspect-ratio: 1.8; }
-  .arisaun-cover img { object-position: 54% 45%; }
   .arisaun-essentials { grid-template-columns: minmax(0, .82fr) minmax(0, 1.18fr); align-items: start; gap: 10px 12px; padding: 12px; }
   .arisaun-place { border: 0; padding: 0; }
   .arisaun-action { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 5px 12px; }
