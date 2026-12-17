@@ -15,15 +15,15 @@ TABS = ['route', 'programme', 'prices', 'participant-info', 'rules']
 DATA = json.loads((ROOT / 'tools/winter-run-content.json').read_text())
 LABELS = {
     'ru': {
-        'prices': 'Цены', 'people': 'Участники', 'unit': 'м',
+        'prices': 'Цены', 'period': 'Период регистрации', 'unit': 'м',
         'question': 'Есть вопрос о забеге?',
     },
     'et': {
-        'prices': 'Hinnad', 'people': 'Osalejad', 'unit': 'm',
+        'prices': 'Hinnad', 'period': 'Registreerimisaeg', 'unit': 'm',
         'question': 'Küsimus talvejooksu kohta?',
     },
     'en': {
-        'prices': 'Fees', 'people': 'Participants', 'unit': 'm',
+        'prices': 'Fees', 'period': 'Registration period', 'unit': 'm',
         'question': 'A question about the race?',
     },
 }
@@ -91,10 +91,11 @@ def render(lang, copy):
         for time, title, note in sorted(copy['times'], key=lambda row: re.search(r'\d\d:\d\d', row[0]).group())
     )
     fees = []
-    for title, fee, sold in copy['ticketTiers']:
-        tier_class = ' class="is-sold"' if sold else ''
-        status = f'<small>{escape(copy["soldOut"])}</small>' if sold else ''
-        fees.append(f'        <tr{tier_class}><th scope="row">{escape(title)}{status}</th><td>{fee} €</td></tr>')
+    for title, fee, ended, *cutoff in copy['ticketTiers']:
+        tier_class = ' class="is-sold"' if ended else ''
+        status = f'<small>{escape(copy["soldOut"])}</small>' if ended else ''
+        deadline = f' data-run-price-deadline="{escape(cutoff[0])}"' if cutoff else ''
+        fees.append(f'        <tr{tier_class}{deadline}><th scope="row">{escape(title)}{status}</th><td>{fee} €</td></tr>')
     tab_links = '\n'.join(tabs)
     fee_rows = '\n'.join(fees)
     route_photo = f'{BASE}/assets/winter-run-route.webp'
@@ -142,7 +143,7 @@ def render(lang, copy):
     <section class="ski-panel ski-prices-panel" id="prices" aria-labelledby="run-prices-title">
       <h2 id="run-prices-title">{escape(copy["priceHeading"])}</h2>
       <table class="ski-fees-table run-fees-table">
-        <thead><tr><th scope="col">{escape(labels["people"])}</th><th scope="col">{escape(copy["adult"])}</th></tr></thead>
+        <thead><tr><th scope="col">{escape(labels["period"])}</th><th scope="col">{escape(copy["adult"])}</th></tr></thead>
         <tbody>
 {fee_rows}
         </tbody>

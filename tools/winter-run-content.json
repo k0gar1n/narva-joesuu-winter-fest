@@ -136,7 +136,7 @@
       ],
       [
         "Регистрация и стоимость",
-        "Регистрация через Fienta или на месте во время выдачи номеров. Стоимость участия на 3,5 и 7 км зависит от общего числа зарегистрированных на все дистанции, включая детский забег. Первые 100 мест по 8 € распроданы. Для участников 101–200 взнос составляет 10 €, для участников 201–300 — 15 €. С 301-го участника и при регистрации на месте взнос составляет 20 €. Участие в детском забеге стоит 5 €. Число участников не ограничено."
+        "Регистрация через Fienta или на месте во время выдачи номеров. Для дистанций 3,5 и 7 км взнос составлял 8 € до 1 декабря 2026 года. С 1 по 31 декабря включительно онлайн-регистрация стоит 10 €, с 1 января 2027 года — 15 €. Регистрация на месте стоит 20 €. Участие в детском забеге стоит 5 €. Число участников не ограничено."
       ],
       [
         "Программа",
@@ -161,25 +161,26 @@
     ],
     "allPrices": "Все тарифы",
     "priceHeading": "Стартовые взносы",
-    "soldOut": "Распродано",
+    "soldOut": "Период завершён",
     "ticketTiers": [
       [
-        "Первые 100 участников",
+        "До 1 декабря 2026",
         8,
         true
       ],
       [
-        "Участники 101–200",
+        "С 1 по 31 декабря 2026",
         10,
-        false
+        false,
+        "2027-01-01T00:00:00+02:00"
       ],
       [
-        "Участники 201–300",
+        "С 1 января 2027",
         15,
         false
       ],
       [
-        "С 301-го участника и на месте",
+        "Регистрация на месте",
         20,
         false
       ]
@@ -323,7 +324,7 @@
       ],
       [
         "Registreerimine ja osavõtutasu",
-        "Registreerimine toimub Fientas või kohapeal stardinumbrite väljastamise ajal. 3,5 ja 7 km distantsi osavõtutasu sõltub registreerunute koguarvust, mille hulka kuuluvad ka lastejooksul osalejad. Esimese 100 osaleja 8 € piletid on välja müüdud. 101.–200. osalejale maksab pilet 10 € ja 201.–300. osalejale 15 €. Alates 301. osalejast ja kohapeal on osavõtutasu 20 €. Lastejooksu osavõtutasu on 5 €. Osalejate arv ei ole piiratud."
+        "Registreeruda saab Fientas või kohapeal stardinumbrite väljastamise ajal. 3,5 ja 7 km distantsi osavõtutasu oli kuni 1. detsembrini 2026 8 €. Veebis registreerudes on tasu 1.–31. detsembril 10 € ja alates 1. jaanuarist 2027 15 €. Kohapeal registreerudes on tasu 20 €. Lastejooksu osavõtutasu on 5 €. Osalejate arv ei ole piiratud."
       ],
       [
         "Ajakava",
@@ -348,25 +349,26 @@
     ],
     "allPrices": "Kõik hinnad",
     "priceHeading": "Osavõtutasud",
-    "soldOut": "Välja müüdud",
+    "soldOut": "Lõppenud",
     "ticketTiers": [
       [
-        "Esimesed 100 osalejat",
+        "Kuni 1. detsembrini 2026",
         8,
         true
       ],
       [
-        "Osalejad 101–200",
+        "1.–31. detsember 2026",
         10,
-        false
+        false,
+        "2027-01-01T00:00:00+02:00"
       ],
       [
-        "Osalejad 201–300",
+        "Alates 1. jaanuarist 2027",
         15,
         false
       ],
       [
-        "Alates 301. osalejast ja kohapeal",
+        "Registreerimine kohapeal",
         20,
         false
       ]
@@ -510,7 +512,7 @@
       ],
       [
         "Registration and fees",
-        "Register through Fienta or on site during bib collection. The entry fee for the 3.5 km and 7 km races depends on the total number registered across all distances, including the children’s run. The first 100 places at €8 are sold out. Participants 101–200 pay €10 and participants 201–300 pay €15. The fee is €20 from the 301st participant onwards and for on-site registration. The children’s run costs €5. There is no participant limit."
+        "Register through Fienta or on site during bib collection. Entry to the 3.5 km and 7 km races was €8 before 1 December 2026. Online entry is €10 from 1 through 31 December and €15 from 1 January 2027. On-site entry costs €20. The children’s run costs €5. There is no participant limit."
       ],
       [
         "Schedule",
@@ -535,25 +537,26 @@
     ],
     "allPrices": "All prices",
     "priceHeading": "Entry fees",
-    "soldOut": "Sold out",
+    "soldOut": "Ended",
     "ticketTiers": [
       [
-        "First 100 participants",
+        "Before 1 December 2026",
         8,
         true
       ],
       [
-        "Participants 101–200",
+        "1–31 December 2026",
         10,
-        false
+        false,
+        "2027-01-01T00:00:00+02:00"
       ],
       [
-        "Participants 201–300",
+        "From 1 January 2027",
         15,
         false
       ],
       [
-        "From participant 301 and on the day",
+        "On-site registration",
         20,
         false
       ]

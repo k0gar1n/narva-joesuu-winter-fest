@@ -8,6 +8,25 @@
     return;
   }
 
+  const priceTier = document.querySelector('[data-run-price-deadline]');
+  if (priceTier) {
+    const daysLeft = Math.ceil((Date.parse(priceTier.dataset.runPriceDeadline) - Date.now()) / 86400000);
+    if (daysLeft <= 0) {
+      priceTier.classList.add('is-sold');
+    } else if (daysLeft <= 7) {
+      const language = document.documentElement.lang;
+      const priceIncrease = {
+        ru: 'Цена вырастет',
+        et: 'Hind tõuseb',
+        en: 'Price goes up'
+      }[language];
+      const timeLeft = new Intl.RelativeTimeFormat(language).format(daysLeft, 'day');
+      const notice = document.createElement('small');
+      notice.textContent = `${priceIncrease} ${timeLeft}`;
+      priceTier.querySelector('th').append(notice);
+    }
+  }
+
   let printState;
   window.addEventListener('beforeprint', () => {
     if (printState) return;
