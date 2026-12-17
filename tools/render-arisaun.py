@@ -146,6 +146,28 @@ def body(c, prefix):
 </main>'''
 
 
+def update_catalogue(lang):
+    prefix = '' if lang == 'ru' else '/' + lang
+    target = '/et' if lang == 'en' else prefix
+    language = ' hreflang="et"' if lang == 'en' else ''
+    page = DOCS / prefix.lstrip('/') / 'festival/index.html'
+    catalogue = page.read_text()
+    card = (f'<article class="experience-tile tile-arisaun" data-category="warmth"><a href="{BASE}{target}{ROUTE}"{language}>'
+            f'<div class="tile-photo"><img src="{ASSETS}/sauna-740.webp" width="740" height="417" alt="" loading="lazy" decoding="async"></div>'
+            '<div class="tile-caption"><h2>ÄRISAUN · <time datetime="2027-01-22">22.01</time></h2>'
+            f'<img class="activity-figure" src="{BASE}/assets/13-sauna.webp" width="100" height="86" alt="" loading="lazy">'
+            '<span class="tile-arrow" aria-hidden="true">↗</span></div></a></article>')
+    existing = r'<article class="experience-tile tile-arisaun".*?</article>'
+    if re.search(existing, catalogue, flags=re.S):
+        catalogue = re.sub(existing, lambda _: card, catalogue, count=1, flags=re.S)
+    else:
+        sauna = r'<article class="experience-tile tile-warmth".*?</article>'
+        catalogue, count = re.subn(sauna, lambda match: match[0] + card, catalogue, count=1, flags=re.S)
+        assert count == 1
+    catalogue = catalogue.replace('NARVA-JÕESUU · 23.01.2027', 'NARVA-JÕESUU · 22–23.01.2027')
+    page.write_text(catalogue)
+
+
 for lang, c in COPY.items():
     prefix = '' if lang == 'ru' else '/et'
     folder = DOCS / prefix.lstrip('/')
@@ -167,3 +189,6 @@ for lang, c in COPY.items():
     page = folder / 'festival/arisaun/index.html'
     page.parent.mkdir(parents=True, exist_ok=True)
     page.write_text(result)
+
+for language in ('ru', 'et', 'en'):
+    update_catalogue(language)
