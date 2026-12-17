@@ -9,7 +9,7 @@ BASE = '/narva-joesuu-winter-fest'
 ORIGIN = 'https://www.winterfest.ee'
 ROUTE = '/festival/arisaun/'
 ASSETS = BASE + '/assets/arisaun'
-REGISTRATION_URL = ''  # Set to the confirmed Google Forms URL once supplied.
+REGISTRATION_URL = 'https://forms.gle/4Knud4YepYyaETJN8'
 SPEAKER_PHOTO = ''  # Set to the approved portrait asset path once supplied.
 
 COPY = {
