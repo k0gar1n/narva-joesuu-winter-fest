@@ -17,8 +17,8 @@ COPY = {
         'title': 'ÄRISAUN — предпринимательский семинар в бане | WINTER FEST',
         'description': '22 января 2027 года в Нарва-Йыэсуу Евгений Тимощук проведёт бесплатный предпринимательский семинар в парной. 17:00–18:00, на эстонском языке, 80 мест.',
         'slogan': 'Горячая баня. Свежие идеи.',
-        'date': '22 января 2027', 'city': 'Нарва-Йыэсуу', 'venue': 'культурный квартал Suur-Lootsi',
-        'free': 'Бесплатно', 'capacity': '80 мест', 'language': 'На эстонском языке',
+        'date': '22 января 2027', 'city': 'Нарва-Йыэсуу', 'venue': 'Культурный квартал Suur-Lootsi',
+        'free': 'Бесплатно', 'capacity': '80 мест', 'language': 'Семинар на эстонском языке',
         'register': 'Зарегистрироваться', 'registration': 'Регистрация',
         'requirement': 'Нужна предварительная регистрация.',
         'photo': 'Деревянные полки и печи в парной мобильной бани',
@@ -34,7 +34,6 @@ COPY = {
         'pack': 'Что взять с собой', 'items': ('Полотенце', 'Купальные принадлежности', 'Тапочки', 'Сменную одежду'),
         'amenities': 'Будут тёплые раздевалки и отапливаемая зона отдыха.',
         'cup': 'Участникам WINTER CUP тоже нужно отдельно зарегистрироваться на ÄRISAUN.',
-        'registration_info': 'Участие бесплатное, всего 80 мест. Нужна предварительная регистрация.',
         'support': 'ÄRISAUN проходит в рамках WINTER FEST при поддержке городской управы Нарва-Йыэсуу.',
         'full_programme': 'Программа на 22 января',
     },
@@ -43,7 +42,7 @@ COPY = {
         'description': '22. jaanuaril 2027 kell 17.00–18.00 toimub Narva-Jõesuus Jevgeni Timoštšuki tasuta ettevõtlusseminar leiliruumis. Seminar on eesti keeles, kohti on 80.',
         'slogan': 'Kuum saun. Värsked ideed.',
         'date': '22. jaanuar 2027', 'city': 'Narva-Jõesuu', 'venue': 'Suur-Lootsi Kultuurikvartal',
-        'free': 'Tasuta', 'capacity': '80 kohta', 'language': 'Eesti keeles',
+        'free': 'Tasuta', 'capacity': '80 kohta', 'language': 'Seminar toimub eesti keeles',
         'register': 'Registreeru', 'registration': 'Registreerimine',
         'requirement': 'Osalemiseks tuleb eelnevalt registreeruda.',
         'photo': 'Puitlava ja kerised mobiilsauna leiliruumis',
@@ -59,7 +58,6 @@ COPY = {
         'pack': 'Mida kaasa võtta', 'items': ('Rätik', 'Ujumisriided', 'Plätud', 'Vahetusriided'),
         'amenities': 'Kohapeal on soojad riietusruumid ja köetav puhkeala.',
         'cup': 'Ka WINTER CUPil osalejad peavad ÄRISAUNale eraldi registreeruma.',
-        'registration_info': 'Osalemine on tasuta. Kohti on 80 ja osalemiseks tuleb eelnevalt registreeruda.',
         'support': 'ÄRISAUN on osa WINTER FESTi programmist. Üritus toimub Narva-Jõesuu Linnavalitsuse toetusel.',
         'full_programme': '22. jaanuari programm',
     },
@@ -82,53 +80,53 @@ def body(c, prefix):
     portrait = (f'      <img class="arisaun-portrait" src="{BASE}{e(SPEAKER_PHOTO)}" alt="{e(c["speaker"])}" loading="lazy" decoding="async">\n'
                 if SPEAKER_PHOTO else '')
     return f'''<main class="arisaun-page" id="main">
-  <section class="arisaun-hero" aria-labelledby="arisaun-title">
-    <div class="arisaun-wrap arisaun-hero-grid">
-      <div class="arisaun-hero-copy">
-        <h1 id="arisaun-title"><img src="{ASSETS}/wordmark.svg" width="339" height="174" alt="ÄRISAUN"></h1>
-        <p class="arisaun-slogan">{e(c["slogan"])}</p>
-        <p class="arisaun-date"><time datetime="2027-01-22">{e(c["date"])}</time><span><time datetime="17:00">17:00</time>–<time datetime="18:00">18:00</time></span></p>
-        <p class="arisaun-place"><strong>{e(c["city"])}</strong><span>{e(c["venue"])}</span></p>
-        <ul class="arisaun-facts" role="list"><li>{e(c["free"])}</li><li>{e(c["capacity"])}</li><li>{e(c["language"])}</li></ul>
-        <div class="arisaun-action">{registration(c["register"])}<p>{e(c["requirement"])}</p></div>
-      </div>
-      <figure class="arisaun-cover"><img src="{ASSETS}/sauna-1480.webp" srcset="{ASSETS}/sauna-740.webp 740w, {ASSETS}/sauna-1480.webp 1480w" sizes="(max-width: 760px) calc(100vw - 32px), 56vw" width="1480" height="833" alt="{e(c["photo"])}" fetchpriority="high"></figure>
+  <section class="arisaun-hero arisaun-wrap" aria-labelledby="arisaun-title">
+    <div class="arisaun-mast">
+      <h1 class="display" id="arisaun-title">ÄRISAUN</h1>
+      <p class="arisaun-slogan">{e(c["slogan"])}</p>
+    </div>
+    <figure class="arisaun-cover"><img src="{ASSETS}/sauna-1480.webp" srcset="{ASSETS}/sauna-740.webp 740w, {ASSETS}/sauna-1480.webp 1480w" sizes="(max-width: 760px) calc(100vw - 32px), (max-width: 1320px) 92vw, 1240px" width="1480" height="833" alt="{e(c["photo"])}" fetchpriority="high"></figure>
+    <div class="arisaun-essentials">
+      <p class="arisaun-date"><time datetime="2027-01-22">{e(c["date"])}</time><span><time datetime="17:00">17:00</time>–<time datetime="18:00">18:00</time></span></p>
+      <p class="arisaun-place"><strong>{e(c["venue"])}</strong><span>{e(c["city"])}</span></p>
+      <div class="arisaun-action">{registration(c["register"])}<p>{e(c["free"])} · {e(c["capacity"])}</p></div>
     </div>
   </section>
   <div class="arisaun-wrap arisaun-content">
-    <section class="arisaun-split" aria-labelledby="arisaun-about">
-      <div class="arisaun-copy">
+    <div class="arisaun-story">
+      <section class="arisaun-copy" aria-labelledby="arisaun-about">
         <h2 class="display" id="arisaun-about">{e(c["about"])}</h2>
         <p>{e(c["intro"])}</p>
+        <ul class="arisaun-topics">{topics}</ul>
         <p>{e(c["audience"])}</p>
-      </div>
-      <ul class="arisaun-topics">{topics}</ul>
-    </section>
-    <section class="arisaun-speaker" aria-labelledby="arisaun-speaker">
-{portrait}      <div class="arisaun-copy">
-        <p class="arisaun-label">{e(c["speaker_label"])}</p>
-        <h2 class="display" id="arisaun-speaker">{e(c["speaker"])}</h2>
-        <p>{e(c["bio"])}</p>
-      </div>
-    </section>
-    <section class="arisaun-split" aria-labelledby="arisaun-programme">
-      <div class="arisaun-copy">
+      </section>
+      <section class="arisaun-copy arisaun-programme" aria-labelledby="arisaun-programme">
         <h2 class="display" id="arisaun-programme">{e(c["programme"])}</h2>
-        <p>{e(c["tentative"])}</p>
-      </div>
-      <ol class="arisaun-agenda">
-        <li><span><time datetime="17:00">17:00</time>–<time datetime="17:30">17:30</time></span><p>{e(c["seminar"])}</p></li>
-        <li><span><time datetime="17:30">17:30</time>–<time datetime="18:00">18:00</time></span><p>{e(c["after"])}</p></li>
-      </ol>
-    </section>
-    <section class="arisaun-split" aria-labelledby="arisaun-pack">
-      <div class="arisaun-copy"><h2 class="display" id="arisaun-pack">{e(c["pack"])}</h2><p>{e(c["amenities"])}</p></div>
-      <ul class="arisaun-topics arisaun-pack">{items}</ul>
-    </section>
+        <ol class="arisaun-agenda">
+          <li><span><time datetime="17:00">17:00</time>–<time datetime="17:30">17:30</time></span><p>{e(c["seminar"])}</p></li>
+          <li><span><time datetime="17:30">17:30</time>–<time datetime="18:00">18:00</time></span><p>{e(c["after"])}</p></li>
+        </ol>
+        <p class="arisaun-note">{e(c["language"])}. {e(c["tentative"])}</p>
+      </section>
+    </div>
+    <div class="arisaun-practical">
+      <section class="arisaun-speaker" aria-labelledby="arisaun-speaker">
+{portrait}        <div class="arisaun-copy">
+          <p class="arisaun-label">{e(c["speaker_label"])}</p>
+          <h2 class="display" id="arisaun-speaker">{e(c["speaker"])}</h2>
+          <p>{e(c["bio"])}</p>
+        </div>
+      </section>
+      <section class="arisaun-copy" aria-labelledby="arisaun-pack">
+        <h2 class="display" id="arisaun-pack">{e(c["pack"])}</h2>
+        <ul class="arisaun-topics arisaun-pack">{items}</ul>
+        <p>{e(c["amenities"])}</p>
+      </section>
+    </div>
     <section class="arisaun-signup" id="registration" aria-labelledby="arisaun-registration">
       <div class="arisaun-copy">
         <h2 class="display" id="arisaun-registration">{e(c["registration"])}</h2>
-        <p>{e(c["registration_info"])}</p><p>{e(c["cup"])}</p>
+        <p>{e(c["requirement"])}</p><p>{e(c["cup"])}</p>
       </div>
       {registration(c["register"])}
     </section>
