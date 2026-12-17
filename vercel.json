@@ -124,6 +124,21 @@
       "source": "/ru/winter-run/",
       "destination": "/winter-run/",
       "permanent": true
+    },
+    {
+      "source": "/festival/warmth/",
+      "destination": "/festival/sauna/",
+      "permanent": true
+    },
+    {
+      "source": "/et/festival/warmth/",
+      "destination": "/et/festival/sauna/",
+      "permanent": true
+    },
+    {
+      "source": "/en/festival/warmth/",
+      "destination": "/en/festival/sauna/",
+      "permanent": true
     }
   ]
 }

@@ -325,11 +325,11 @@ const days = [
           en: 'Sauna Village',
         },
         description: {
-          ru: 'Банная деревня работает весь день. Расписание банных ритуалов появится позже.',
-          et: 'Saunaküla on avatud terve festivalipäeva. Saunarituaalide ajakava avaldame hiljem.',
-          en: 'The sauna village is open throughout the festival day. Sauna ritual times will be announced later.',
+          ru: 'Вход бесплатный. Время работы предварительное. Расписание ритуалов Meresuu SPA опубликуем ближе к фестивалю.',
+          et: 'Külastus on tasuta. Lahtiolekuaeg on esialgne. Meresuu SPA rituaalide ajakava avaldame festivalile lähemal.',
+          en: 'Free admission. Opening hours are provisional. We’ll publish the Meresuu SPA ritual schedule closer to the festival.',
         },
-        route: '/festival/warmth/',
+        route: '/festival/sauna/',
       },
       {
         id: 'winter-market',

@@ -5,7 +5,7 @@ import re
 ACTIVITY_ORDER = [
     '/festival/skating/',
     '/festival/music/',
-    '/festival/warmth/',
+    '/festival/sauna/',
     '/festival/market/',
     '/festival/ski-lessons/',
     '/winter-run/',

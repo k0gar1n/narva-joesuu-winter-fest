@@ -72,9 +72,6 @@ const pages={
  'festival/market/':seoPage(
   ['Зимняя ярмарка в Нарва-Йыэсуу 23 января 2027','Talvelaat Narva-Jõesuus 23. jaanuaril 2027','Winter market in Narva-Jõesuu on 23 January 2027'],
   ['Большая зимняя ярмарка у моря: горячие напитки, уличная еда, местные продукты, подарки и зимние украшения. 23 января, 11:00–20:00. Вход свободный.','Suur mereäärne talvelaat kuumade jookide, tänavatoidu, kohalike toodete, kingituste ja talvekaunistustega. 23. jaanuaril kell 11–20. Sissepääs tasuta.','A large seaside winter market with hot drinks, street food, local produce, gifts and winter decorations. 23 January, 11:00–20:00. Free entry.'],'market-1600.webp'),
- 'festival/warmth/':seoPage(
-  ['Банная деревня на Estonia Winter Fest в Нарва-Йыэсуу','Saunaküla Estonia Winter Festil Narva-Jõesuus','Sauna village at Estonia Winter Fest in Narva-Jõesuu'],
-  ['Бани, тёплые зоны и места для отдыха на зимнем фестивале 23 января 2027 в Нарва-Йыэсуу. Условия посещения и расписание будут опубликованы здесь.','Saunad, soojad alad ja puhkekohad talvefestivalil Narva-Jõesuus 23. jaanuaril 2027. Külastustingimused ja ajakava avaldatakse siin.','Saunas, warm areas and places to rest at the winter festival in Narva-Jõesuu on 23 January 2027. Visiting details and times will be published here.'],'sauna-1600.webp'),
  'festival/music/':seoPage(
   ['Концерт NOËP в Эстонии — Нарва-Йыэсуу, 23 января 2027','NOËP kontsert Eestis — Narva-Jõesuu, 23.01.2027','Free NOËP concert in Narva-Jõesuu | WINTER FEST'],
   ["NOËP (Ноэп) выступит в Нарва-Йыэсуу рядом с Нарвой 23 января 2027 с 16:00 до 17:00. Бесплатный концерт в Эстонии на WINTER FEST.","NOËPi tasuta kontsert Eestis, Narva-Jõesuus Narva lähedal. 23. jaanuaril 2027 kell 16.00–17.00 Suur-Lootsi Kultuurikvartalis.","A free outdoor concert by NOËP in Narva-Jõesuu on 23 January 2027, from 16:00 to 17:00."],'noep/card-960.webp','noep'),
