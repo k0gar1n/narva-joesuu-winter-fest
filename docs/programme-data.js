@@ -351,6 +351,28 @@ const days = [
       },
     ],
   },
+  {
+    date: '2027-01-22',
+    start: '17:00',
+    end: '18:00',
+    events: [
+      {
+        id: 'arisaun',
+        category: 'sauna',
+        type: 'interval',
+        start: '17:00',
+        end: '18:00',
+        title: { ru: 'ÄRISAUN', et: 'ÄRISAUN', en: 'ÄRISAUN' },
+        description: {
+          ru: 'Бесплатный предпринимательский семинар в парной. На эстонском языке, по предварительной регистрации.',
+          et: 'Tasuta ettevõtlusseminar leiliruumis. Seminar toimub eesti keeles ja osalemiseks tuleb eelnevalt registreeruda.',
+          en: 'A free entrepreneurship seminar in the sauna, held in Estonian. Advance registration is required.',
+        },
+        route: '/festival/arisaun/',
+        routeLanguages: ['ru', 'et'],
+      },
+    ],
+  },
 ];
 
 export const programme = {
@@ -370,3 +392,10 @@ export const programme = {
     { id: 'market', label: { ru: 'Зимняя ярмарка', et: 'Talvelaat', en: 'Winter Market' } },
   ],
 };
+
+export function programmeEventPath(event, language) {
+  if (!event.route?.startsWith('/')) return null;
+  const available = event.routeLanguages;
+  const destination = available && !available.includes(language) ? 'et' : language;
+  return (destination === 'ru' ? '' : '/' + destination) + event.route;
+}

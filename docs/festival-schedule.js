@@ -1,4 +1,4 @@
-import { programme } from './programme-data.js';
+import { programme, programmeEventPath } from './programme-data.js';
 import { renderTimeline } from './programme-timeline.js';
 
 const root = document.querySelector('#festival-schedule');
@@ -42,7 +42,8 @@ const clock = new Intl.DateTimeFormat('en-CA', {
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const categories = programme.categories;
 const dayList = programme.days;
-const state = { day: dayList[0], view: 'list' };
+const requestedDay = new URL(location.href).searchParams.get('day');
+const state = { day: dayList.find(day => day.date === requestedDay) ?? dayList[0], view: 'list' };
 let timeline;
 let anchor;
 let focusBeforeDialog;
@@ -102,20 +103,34 @@ nowButton.hidden = true;
 if (dayList.length > 1) {
   const dayPicker = el('select', 'day-picker');
   dayPicker.setAttribute('aria-label', labels.day);
-  for (const day of dayList) {
+  for (const day of [...dayList].sort((a, b) => a.date.localeCompare(b.date))) {
     const option = el('option', null, date(day.date));
     option.value = day.date;
     dayPicker.append(option);
   }
-  dayPicker.addEventListener('change', () => {
-    state.day = dayList.find(day => day.date === dayPicker.value) ?? dayList[0];
+  dayPicker.value = state.day.date;
+  function showDay() {
     const mastDate = document.querySelector('.wf-schedule__date');
     const mastHours = document.querySelector('.wf-schedule__mast-hours');
-    if (mastDate) {
+    if (mastDate && mastDate.dateTime !== state.day.date) {
       mastDate.dateTime = state.day.date;
       mastDate.textContent = date(state.day.date);
     }
     if (mastHours) mastHours.replaceChildren(time(null, state.day.start), '–', time(null, state.day.end));
+  }
+
+  showDay();
+  dayPicker.addEventListener('change', () => {
+    state.day = dayList.find(day => day.date === dayPicker.value) ?? dayList[0];
+    const url = new URL(location.href);
+    url.searchParams.set('day', state.day.date);
+    history.replaceState(history.state, '', url);
+    for (const link of document.querySelectorAll('a[data-language]')) {
+      const languageUrl = new URL(link.href);
+      languageUrl.searchParams.set('day', state.day.date);
+      link.href = languageUrl.href;
+    }
+    showDay();
     render();
   });
   toolbar.append(dayPicker);
@@ -148,11 +163,10 @@ dialog.addEventListener('click', event => {
 });
 dialog.addEventListener('close', () => focusBeforeDialog?.focus({ preventScroll: true }));
 
-function activityHref(route) {
-  if (!route?.startsWith('/')) return null;
+function activityHref(event) {
+  const route = programmeEventPath(event, lang);
   const base = (window.WF_BASE ?? '').replace(/\/$/, '');
-  const prefix = lang === 'ru' ? '' : `/${lang}`;
-  return base + prefix + route;
+  return route && base + route;
 }
 
 function showEvent(event, trigger) {
@@ -164,7 +178,7 @@ function showEvent(event, trigger) {
   const stamp = eventTime(event, 'detail-time');
   const body = el('p', 'detail-description', local(event.description));
   detailBody.replaceChildren(theme, title, stamp, body);
-  const route = activityHref(event.route);
+  const route = activityHref(event);
   if (route) {
     const link = el('a', 'detail-link', labels.open);
     link.href = route;
@@ -176,7 +190,7 @@ function showEvent(event, trigger) {
 }
 
 function createEventControl(event, variant) {
-  const href = event.linkDirectly ? activityHref(event.route) : null;
+  const href = event.linkDirectly ? activityHref(event) : null;
   const control = href ? el('a', 'event') : button('event');
   control.dataset.category = event.category;
   control.dataset.type = event.type;
