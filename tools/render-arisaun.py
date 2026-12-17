@@ -10,7 +10,6 @@ ORIGIN = 'https://www.winterfest.ee'
 ROUTE = '/festival/arisaun/'
 ASSETS = BASE + '/assets/arisaun'
 REGISTRATION_URL = 'https://forms.gle/4Knud4YepYyaETJN8'
-SPEAKER_PHOTO = ''  # Set to the approved portrait asset path once supplied.
 
 COPY = {
     'ru': {
@@ -21,13 +20,12 @@ COPY = {
         'free': 'Бесплатно', 'capacity': '80 мест', 'language': 'Семинар на эстонском языке',
         'register': 'Зарегистрироваться', 'registration': 'Регистрация',
         'requirement': 'Нужна предварительная регистрация.',
-        'photo': 'Деревянные полки и печи в парной мобильной бани',
+        'photo': 'Гости в парной мобильной бани',
         'about': 'Семинар в парной',
-        'intro': 'ÄRISAUN пройдёт в парной крупнейшей мобильной бани Эстонии. Здесь можно обсудить рабочие вопросы, обменяться опытом и продолжить разговор за пределами семинара.',
-        'audience': 'Встреча открыта для руководителей, владельцев бизнеса и тех, кто только планирует открыть своё дело.',
-        'topics': ('Предпринимательство и развитие бизнеса', 'Перспективы Ида-Вирумаа', 'Новые идеи и сотрудничество', 'Обмен опытом и знакомства'),
+        'intro': 'Предпринимательская встреча в парной крупнейшей мобильной бани Эстонии. Можно прийти со своим опытом или с первой идеей для бизнеса.',
+        'topics_label': 'Темы встречи', 'topics': ('Предпринимательство и развитие бизнеса', 'Перспективы Ида-Вирумаа', 'Новые идеи и сотрудничество', 'Обмен опытом и знакомства'),
         'speaker_label': 'Спикер', 'speaker': 'Евгений Тимощук',
-        'bio': 'Евгений много лет проводит мероприятия и обучает взрослых, модерирует дискуссии и работает с группами.',
+        'bio': 'Евгений много лет проводит мероприятия и тренинги для взрослых, ведёт дискуссии и групповую работу.',
         'programme': 'Программа', 'tentative': 'Расписание ориентировочное.',
         'seminar': 'Предпринимательский семинар в парной.',
         'after': 'Свободное посещение бань, общение и новые знакомства.',
@@ -45,13 +43,12 @@ COPY = {
         'free': 'Tasuta', 'capacity': '80 kohta', 'language': 'Seminar toimub eesti keeles',
         'register': 'Registreeru', 'registration': 'Registreerimine',
         'requirement': 'Osalemiseks tuleb eelnevalt registreeruda.',
-        'photo': 'Puitlava ja kerised mobiilsauna leiliruumis',
+        'photo': 'Külastajad mobiilsauna leiliruumis',
         'about': 'Seminar leiliruumis',
-        'intro': 'ÄRISAUN toimub Eesti suurima mobiilsauna leiliruumis. Seal saab arutada ettevõtluse üle, jagada kogemusi ja jätkata vestlust ka pärast seminari.',
-        'audience': 'Oodatud on ettevõtjad, juhid ja kõik, kes alles mõtlevad oma ettevõtte loomisele.',
-        'topics': ('Ettevõtlus ja äri arendamise võimalused', 'Ida-Virumaa arenguvõimalused', 'Uued ideed ja koostöö', 'Kogemuste jagamine ja tutvused'),
+        'intro': 'Ettevõtluskohtumine Eesti suurima mobiilsauna leiliruumis. Oodatud on nii kogenud ettevõtjad kui ka need, kel on alles esimene äriidee.',
+        'topics_label': 'Kohtumise teemad', 'topics': ('Ettevõtlus ja äri arendamise võimalused', 'Ida-Virumaa arenguvõimalused', 'Uued ideed ja koostöö', 'Kogemuste jagamine ja tutvused'),
         'speaker_label': 'Esineja', 'speaker': 'Jevgeni Timoštšuk',
-        'bio': 'Jevgenil on pikaajaline kogemus ürituste läbiviimisel, täiskasvanute koolitamisel, arutelude modereerimisel ja rühmaprotsesside juhtimisel.',
+        'bio': 'Jevgeni on aastaid korraldanud üritusi, koolitanud täiskasvanuid ning juhtinud arutelusid ja rühmatööd.',
         'programme': 'Ajakava', 'tentative': 'Ajakava on orienteeruv.',
         'seminar': 'Ettevõtlusseminar sauna leiliruumis.',
         'after': 'Vaba saunaskäik, suhtlemine ja uued tutvused.',
@@ -60,6 +57,30 @@ COPY = {
         'cup': 'Ka WINTER CUPil osalejad peavad ÄRISAUNale eraldi registreeruma.',
         'support': 'ÄRISAUN on osa WINTER FESTi programmist. Üritus toimub Narva-Jõesuu Linnavalitsuse toetusel.',
         'full_programme': '22. jaanuari programm',
+    },
+    'en': {
+        'title': 'ÄRISAUN — a business seminar in the sauna | WINTER FEST',
+        'description': 'A free business seminar in the sauna with Jevgeni Timoštšuk in Narva-Jõesuu on 22 January 2027, 17:00–18:00. In Estonian, with 80 places.',
+        'slogan': 'Hot sauna. Fresh ideas.',
+        'date': '22 January 2027', 'city': 'Narva-Jõesuu', 'venue': 'Suur-Lootsi Cultural Quarter',
+        'free': 'Free', 'capacity': '80 places', 'language': 'Seminar in Estonian',
+        'register': 'Register', 'registration': 'Registration',
+        'requirement': 'Please register in advance.',
+        'photo': 'Visitors inside the mobile sauna',
+        'about': 'A seminar in the sauna',
+        'intro': 'A business meetup inside Estonia’s largest mobile sauna. Come with years of experience or with your first business idea.',
+        'topics_label': 'What we’ll discuss',
+        'topics': ('Entrepreneurship and business growth', 'Opportunities in Ida-Virumaa', 'New ideas and partnerships', 'Sharing experience and meeting people'),
+        'speaker_label': 'Speaker', 'speaker': 'Jevgeni Timoštšuk',
+        'bio': 'Jevgeni has years of experience running events, training adults, moderating discussions and facilitating groups.',
+        'programme': 'Schedule', 'tentative': 'Times are approximate.',
+        'seminar': 'Business seminar in the sauna.',
+        'after': 'Open sauna time and informal conversation.',
+        'pack': 'What to bring', 'items': ('Towel', 'Swimwear', 'Flip-flops', 'Change of clothes'),
+        'amenities': 'There will be warm changing rooms and a heated rest area.',
+        'cup': 'WINTER CUP participants need to register separately for ÄRISAUN.',
+        'support': 'ÄRISAUN is part of WINTER FEST and is supported by Narva-Jõesuu City Government.',
+        'full_programme': '22 January programme',
     },
 }
 
@@ -77,30 +98,24 @@ def registration(label):
 def body(c, prefix):
     topics = ''.join(f'<li>{e(item)}</li>' for item in c['topics'])
     items = ''.join(f'<li>{e(item)}</li>' for item in c['items'])
-    portrait = (f'      <img class="arisaun-portrait" src="{BASE}{e(SPEAKER_PHOTO)}" alt="{e(c["speaker"])}" loading="lazy" decoding="async">\n'
-                if SPEAKER_PHOTO else '')
     return f'''<main class="arisaun-page" id="main">
   <section class="arisaun-hero arisaun-wrap" aria-labelledby="arisaun-title">
     <div class="arisaun-mast">
       <h1 class="display" id="arisaun-title">ÄRISAUN</h1>
       <p class="arisaun-slogan">{e(c["slogan"])}</p>
     </div>
-    <figure class="arisaun-cover"><img src="{ASSETS}/sauna-1480.webp" srcset="{ASSETS}/sauna-740.webp 740w, {ASSETS}/sauna-1480.webp 1480w" sizes="(max-width: 760px) calc(100vw - 32px), (max-width: 1320px) 92vw, 1240px" width="1480" height="833" alt="{e(c["photo"])}" fetchpriority="high"></figure>
-    <div class="arisaun-essentials">
-      <p class="arisaun-date"><time datetime="2027-01-22">{e(c["date"])}</time><span><time datetime="17:00">17:00</time>–<time datetime="18:00">18:00</time></span></p>
-      <p class="arisaun-place"><strong>{e(c["venue"])}</strong><span>{e(c["city"])}</span></p>
-      <div class="arisaun-action">{registration(c["register"])}<p>{e(c["free"])} · {e(c["capacity"])}</p></div>
+    <div class="arisaun-lead">
+      <figure class="arisaun-cover"><img src="{ASSETS}/gathering-1440.webp" srcset="{ASSETS}/gathering-720.webp 720w, {ASSETS}/gathering-1440.webp 1440w" sizes="(max-width: 720px) calc(100vw - 32px), 60vw" width="1440" height="960" alt="{e(c["photo"])}" fetchpriority="high"></figure>
+      <div class="arisaun-essentials">
+        <p class="arisaun-date"><time datetime="2027-01-22">{e(c["date"])}</time><span><time datetime="17:00">17:00</time>–<time datetime="18:00">18:00</time></span></p>
+        <p class="arisaun-place"><strong>{e(c["venue"])}</strong><span>{e(c["city"])}</span></p>
+        <div class="arisaun-action">{registration(c["register"])}<p>{e(c["free"])} · {e(c["capacity"])}</p></div>
+      </div>
     </div>
   </section>
   <div class="arisaun-wrap arisaun-content">
-    <div class="arisaun-story">
-      <section class="arisaun-copy" aria-labelledby="arisaun-about">
-        <h2 class="display" id="arisaun-about">{e(c["about"])}</h2>
-        <p>{e(c["intro"])}</p>
-        <ul class="arisaun-topics">{topics}</ul>
-        <p>{e(c["audience"])}</p>
-      </section>
-      <section class="arisaun-copy arisaun-programme" aria-labelledby="arisaun-programme">
+    <div class="arisaun-feature">
+      <section class="arisaun-programme" aria-labelledby="arisaun-programme">
         <h2 class="display" id="arisaun-programme">{e(c["programme"])}</h2>
         <ol class="arisaun-agenda">
           <li><span><time datetime="17:00">17:00</time>–<time datetime="17:30">17:30</time></span><p>{e(c["seminar"])}</p></li>
@@ -108,25 +123,29 @@ def body(c, prefix):
         </ol>
         <p class="arisaun-note">{e(c["language"])}. {e(c["tentative"])}</p>
       </section>
-    </div>
-    <div class="arisaun-practical">
       <section class="arisaun-speaker" aria-labelledby="arisaun-speaker">
-{portrait}        <div class="arisaun-copy">
+        <img class="arisaun-portrait" src="{ASSETS}/jevgeni-timostsuk-480.webp" srcset="{ASSETS}/jevgeni-timostsuk-480.webp 480w, {ASSETS}/jevgeni-timostsuk-960.webp 960w" sizes="(max-width: 480px) 140px, (max-width: 720px) 220px, 30vw" width="480" height="480" alt="" loading="lazy" decoding="async">
+        <div class="arisaun-copy">
           <p class="arisaun-label">{e(c["speaker_label"])}</p>
           <h2 class="display" id="arisaun-speaker">{e(c["speaker"])}</h2>
           <p>{e(c["bio"])}</p>
         </div>
       </section>
-      <section class="arisaun-copy" aria-labelledby="arisaun-pack">
-        <h2 class="display" id="arisaun-pack">{e(c["pack"])}</h2>
-        <ul class="arisaun-topics arisaun-pack">{items}</ul>
-        <p>{e(c["amenities"])}</p>
-      </section>
     </div>
+    <section class="arisaun-brief" aria-labelledby="arisaun-about">
+      <div class="arisaun-copy">
+        <h2 class="display" id="arisaun-about">{e(c["about"])}</h2>
+        <p>{e(c["intro"])}</p>
+      </div>
+      <div class="arisaun-details">
+        <details><summary>{e(c["topics_label"])}</summary><ul>{topics}</ul></details>
+        <details><summary>{e(c["pack"])}</summary><ul>{items}</ul><p>{e(c["amenities"])}</p></details>
+      </div>
+    </section>
     <section class="arisaun-signup" id="registration" aria-labelledby="arisaun-registration">
       <div class="arisaun-copy">
         <h2 class="display" id="arisaun-registration">{e(c["registration"])}</h2>
-        <p>{e(c["requirement"])}</p><p>{e(c["cup"])}</p>
+        <p>{e(c["requirement"])} {e(c["cup"])}</p>
       </div>
       {registration(c["register"])}
     </section>
@@ -146,12 +165,10 @@ def body(c, prefix):
 
 def update_catalogue(lang):
     prefix = '' if lang == 'ru' else '/' + lang
-    target = '/et' if lang == 'en' else prefix
-    language = ' hreflang="et"' if lang == 'en' else ''
     page = DOCS / prefix.lstrip('/') / 'festival/index.html'
     catalogue = page.read_text()
-    card = (f'<article class="experience-tile tile-arisaun" data-category="warmth"><a href="{BASE}{target}{ROUTE}"{language}>'
-            f'<div class="tile-photo"><img src="{ASSETS}/sauna-740.webp" width="740" height="417" alt="" loading="lazy" decoding="async"></div>'
+    card = (f'<article class="experience-tile tile-arisaun" data-category="warmth"><a href="{BASE}{prefix}{ROUTE}">'
+            f'<div class="tile-photo"><img src="{ASSETS}/gathering-720.webp" width="720" height="480" alt="" loading="lazy" decoding="async"></div>'
             '<div class="tile-caption"><h2>ÄRISAUN · <time datetime="2027-01-22">22.01</time></h2>'
             f'<img class="activity-figure" src="{BASE}/assets/13-sauna.webp" width="100" height="86" alt="" loading="lazy">'
             '<span class="tile-arrow" aria-hidden="true">↗</span></div></a></article>')
@@ -167,17 +184,19 @@ def update_catalogue(lang):
 
 
 for lang, c in COPY.items():
-    prefix = '' if lang == 'ru' else '/et'
+    prefix = '' if lang == 'ru' else '/' + lang
     folder = DOCS / prefix.lstrip('/')
     template = (folder / 'festival/sauna/index.html').read_text()
     template = template.replace('/festival/sauna/', ROUTE).replace('sauna-village.css', 'arisaun.css')
-    template = re.sub(r'<a [^>]+data-language="en"[^>]*>.*?</a>', '', template)
-    template = re.sub(r'<link rel="alternate" hreflang="en"[^>]*>\s*', '', template)
+    template, count = re.subn(
+        r'(<div class="sub-footer-top">.*?</a>)<p>.*?</p>', r'\1', template, count=1, flags=re.S,
+    )
+    assert count == 1
     template = re.sub(r'<title>.*?</title>', lambda _: f'<title>{e(c["title"])}</title>', template, count=1)
     for attribute, value in {
         'name="description"': c['description'], 'property="og:title"': c['title'],
-        'property="og:description"': c['description'], 'property="og:image"': ORIGIN + '/assets/arisaun/social.jpg',
-        'property="og:image:alt"': c['photo'], 'property="og:image:height"': '676',
+        'property="og:description"': c['description'], 'property="og:image"': ORIGIN + '/assets/arisaun/gathering-social.jpg',
+        'property="og:image:alt"': c['photo'], 'property="og:image:height"': '800',
     }.items():
         template, count = re.subn(r'<meta ' + attribute + r' content="[^"]*">',
                                   lambda _: f'<meta {attribute} content="{e(value)}">', template)

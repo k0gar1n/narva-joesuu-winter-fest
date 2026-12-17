@@ -369,7 +369,6 @@ const days = [
           en: 'A free entrepreneurship seminar in the sauna, held in Estonian. Advance registration is required.',
         },
         route: '/festival/arisaun/',
-        routeLanguages: ['ru', 'et'],
       },
     ],
   },
@@ -395,7 +394,5 @@ export const programme = {
 
 export function programmeEventPath(event, language) {
   if (!event.route?.startsWith('/')) return null;
-  const available = event.routeLanguages;
-  const destination = available && !available.includes(language) ? 'et' : language;
-  return (destination === 'ru' ? '' : '/' + destination) + event.route;
+  return (language === 'ru' ? '' : '/' + language) + event.route;
 }
