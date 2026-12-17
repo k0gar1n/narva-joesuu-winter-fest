@@ -36,12 +36,47 @@
   align-self: center;
   clip-path: polygon(18px 0, 100% 0, 100% 100%, 0 100%, 0 18px);
 }
-.sauna-facts { grid-area: facts; display: grid; gap: 12px; }
-.sauna-facts dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 14px; }
-.sauna-facts .sauna-location { grid-column: 1 / -1; }
-.sauna-facts dt { color: #c1ccdc; font-size: .83rem; }
-.sauna-facts dd { margin: 2px 0 0; font-weight: 700; }
-.sauna-facts dd span { display: block; color: #c1ccdc; font-size: .86rem; font-weight: 500; }
+.sauna-facts { grid-area: facts; display: grid; gap: 13px; }
+.sauna-session {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px clamp(15px, 2.5vw, 29px);
+}
+.sauna-date {
+  display: grid;
+  grid-template-columns: auto auto;
+  align-items: center;
+  gap: 9px;
+  color: #f2f6fb;
+  font-size: .88rem;
+  font-weight: 700;
+  line-height: 1.15;
+}
+.sauna-day {
+  font-family: Oswald, sans-serif;
+  font-size: clamp(42px, 5vw, 63px);
+  line-height: 1;
+}
+.sauna-year { display: block; margin-top: 3px; color: #c1ccdc; font-weight: 500; }
+.sauna-time {
+  border-inline-start: 1px solid #53637b;
+  padding-inline-start: clamp(15px, 2.5vw, 29px);
+  font-size: clamp(1.16rem, 2.6vw, 1.75rem);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.sauna-location {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 9px;
+  padding-top: 9px;
+  border-top: 1px solid #53637b;
+  color: #d3ddeb;
+}
+.sauna-location strong { color: #f2f6fb; }
 .sauna-facts .sauna-entry {
   width: fit-content;
   padding: 8px 14px;

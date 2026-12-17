@@ -13,7 +13,7 @@ COPY = {
     'ru': {
         'title': 'Крупнейшая баня Эстонии на берегу моря',
         'description': 'Бесплатная банная деревня WINTER FEST в Нарва-Йыэсуу 23 января 2027 года. Мобильная баня на 100 человек, ритуалы Meresuu SPA и тёплая палатка для отдыха.',
-        'date': '23 января 2027', 'date_label': 'Дата', 'hours': 'Часы работы', 'provisional': 'Предварительно',
+        'month': 'января',
         'place': 'Нарва-Йыэсуу', 'venue': 'культурный квартал Suur-Lootsi', 'entry': 'Посещение полностью бесплатное',
         'cover_alt': 'Визуализация банной деревни на заснеженном берегу моря',
         'about': 'Банная деревня', 'about_alt': 'Посетители сидят на деревянных полках в большой бане',
@@ -40,7 +40,7 @@ COPY = {
     'et': {
         'title': 'Eesti suurim saun mere ääres',
         'description': 'Tasuta saunaküla WINTER FESTil Narva-Jõesuus 23. jaanuaril 2027. Mobiilne saun 100 inimesele, Meresuu SPA saunarituaalid ja köetav puhketelk.',
-        'date': '23. jaanuar 2027', 'date_label': 'Kuupäev', 'hours': 'Lahtiolekuaeg', 'provisional': 'Esialgne',
+        'month': 'jaanuar',
         'place': 'Narva-Jõesuu', 'venue': 'Suur-Lootsi kultuurikvartal', 'entry': 'Külastus on tasuta',
         'cover_alt': 'Illustratsioon saunakülast lumisel merekaldal',
         'about': 'Saunaküla', 'about_alt': 'Külastajad istuvad suure sauna puidust laval',
@@ -67,7 +67,7 @@ COPY = {
     'en': {
         'title': 'Estonia’s largest sauna by the sea',
         'description': 'Visit the free WINTER FEST sauna village in Narva-Jõesuu on 23 January 2027. A 100-person mobile sauna, Meresuu SPA rituals and a heated lounge tent.',
-        'date': '23 January 2027', 'date_label': 'Date', 'hours': 'Opening hours', 'provisional': 'Provisional',
+        'month': 'January',
         'place': 'Narva-Jõesuu', 'venue': 'Suur-Lootsi Cultural Quarter', 'entry': 'Free admission',
         'cover_alt': 'Illustration of the sauna village on a snowy seashore',
         'about': 'Sauna Village', 'about_alt': 'Visitors sitting on wooden benches inside the large sauna',
@@ -134,11 +134,14 @@ def content(lang, c):
       <figure class="sauna-cover">{image("village", c["cover_alt"], cover=True)}</figure>
       <div class="sauna-facts">
         <p class="sauna-entry">{escape(c["entry"])}</p>
-        <dl>
-          <div><dt>{escape(c["date_label"])}</dt><dd><time datetime="2027-01-23">{escape(c["date"])}</time></dd></div>
-          <div><dt>{escape(c["hours"])}</dt><dd><time datetime="11:00">11:00</time>–<time datetime="18:00">18:00</time><span>{escape(c["provisional"])}</span></dd></div>
-          <div class="sauna-location"><dt>{escape(c["place"])}</dt><dd>{escape(c["venue"])}</dd></div>
-        </dl>
+        <div class="sauna-session">
+          <time class="sauna-date" datetime="2027-01-23">
+            <span class="sauna-day">{"23." if lang == "et" else "23"}</span>
+            <span>{escape(c["month"])} <span class="sauna-year">2027</span></span>
+          </time>
+          <p class="sauna-time"><time datetime="11:00">11:00</time>–<time datetime="18:00">18:00</time></p>
+        </div>
+        <p class="sauna-location"><strong>{escape(c["place"])}</strong> <span>{escape(c["venue"])}</span></p>
       </div>
     </div>
   </section>
