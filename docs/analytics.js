@@ -41,8 +41,6 @@
     if (Object.keys(campaign).length) {
       try { sessionStorage.setItem(campaignKey, JSON.stringify(campaign)); } catch {}
     }
-    window.dataLayer = window.dataLayer || [];
-    window.gtag = function () { window.dataLayer.push(arguments); };
     const pageUrl = new URL(location.pathname, location.origin);
     for (const [key, value] of Object.entries(campaign)) pageUrl.searchParams.set(key, value);
     // Retain Google campaign attribution without reporting arbitrary URL parameters.
@@ -51,9 +49,7 @@
       if (value && /^[a-z0-9_-]{1,150}$/i.test(value)) pageUrl.searchParams.set(key, value);
     }
     window.gtag('set', 'linker', { domains: ['winterfest.ee', 'fienta.com'], accept_incoming: true });
-    window.gtag('js', new Date());
     window.gtag('config', measurementId, { ...pageContext, page_location: pageUrl.href, allow_google_signals: false, allow_ad_personalization_signals: false });
-    loadScript(`https://www.googletagmanager.com/gtag/js?id=${measurementId}`);
     if (clarityProject) {
       window.clarity = window.clarity || function () { (window.clarity.q = window.clarity.q || []).push(arguments); };
       loadScript(`https://www.clarity.ms/tag/${clarityProject}`);

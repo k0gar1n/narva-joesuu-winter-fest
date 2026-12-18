@@ -18,7 +18,15 @@ const clarityProjectId=(process.env.CLARITY_PROJECT_ID??clarityConfig.projectId?
 if(clarityProjectId&&!/^[a-z0-9]+$/i.test(clarityProjectId))throw Error('CLARITY_PROJECT_ID must contain only letters and digits');
 const {redirects}=JSON.parse(await readFile(new URL('../vercel.json',import.meta.url),'utf8'));
 const analyticsEnabled=process.env.VERCEL_ENV!=='preview';
-const analyticsTag=analyticsEnabled?`<script src="/analytics.js" data-clarity-project="${clarityProjectId}" defer></script>`:'';
+// One Google bootstrap for the Ads container and the GA4 configuration in analytics.js.
+const googleTag=`<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){window.dataLayer.push(arguments);}
+gtag('consent', 'default', {ad_storage:'denied', ad_user_data:'denied', ad_personalization:'denied'});
+gtag('js', new Date());
+</script>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-N2TMHNBP"></script>`;
+const analyticsTag=`<script src="/analytics.js" data-clarity-project="${clarityProjectId}" defer></script>`;
 await readFile(path.join(source,'index.html'),'utf8');
 await rm(output,{recursive:true,force:true});
 await mkdir(output,{recursive:true});
@@ -73,7 +81,9 @@ async function build(relative=''){
      const language=name.startsWith('programme/')?'ru':name.split('/')[0];
      content=content.replace(/(<div id="festival-schedule">)\s*<noscript>.*?<\/noscript>/s,(_,open)=>open+renderProgrammeList(language));
     }
-    if(!name.endsWith('404.html')&&!content.includes('http-equiv="refresh"'))content=content.replace('</head>',`${analyticsTag}</head>`);
+    if(analyticsEnabled&&!name.endsWith('404.html')&&!content.includes('http-equiv="refresh"')){
+     content=content.replace('<head>',`<head>${googleTag}`).replace('</head>',`${analyticsTag}</head>`);
+    }
     // Load checkout code only on pages with an embedded registration link.
     content=content.replace(/<script\b[^>]*\bsrc=["']https:\/\/fienta\.com\/embed\.js["'][^>]*>\s*<\/script>/gi,'');
     if(/<a\b[^>]*\bclass="[^"]*\bfienta-embed\b/.test(content)){
