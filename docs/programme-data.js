@@ -236,9 +236,9 @@ const days = [
           en: 'Free winter karting',
         },
         description: {
-          ru: 'Пять картов на зимней трассе. Экипировка на месте, участие в порядке живой очереди.',
-          et: 'Viis karti talvisel rajal. Varustus kohapeal, sõidud elava järjekorra alusel.',
-          en: 'Five karts on a winter track. Equipment provided, join the queue on site.',
+          ru: 'Пять картов на зимней трассе. Экипировка на месте.',
+          et: 'Viis karti talvisel rajal. Varustus kohapeal.',
+          en: 'Five karts on a winter track. Equipment provided.',
         },
         route: '/festival/karting/',
         linkDirectly: true,

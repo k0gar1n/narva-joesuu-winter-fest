@@ -16,52 +16,43 @@ COPY = {
     'ru': {
         'name': 'Зимний картинг', 'card': 'Бесплатный картинг',
         'title': 'Бесплатный зимний картинг в Нарва-Йыэсуу | WINTER FEST',
-        'description': 'Попробуй зимний картинг бесплатно на WINTER FEST 23 января 2027 года в Нарва-Йыэсуу. С 11:00 до 16:00, пять картов и экипировка. Без предварительной регистрации.',
-        'headline': [('Попробуй', False), ('картинг', False), ('бесплатно!', True)],
+        'description': 'Попробуй зимний картинг бесплатно на WINTER FEST 23 января 2027 года в Нарва-Йыэсуу. С 11:00 до 16:00, пять картов и экипировка.',
+        'headline': [('Попробуй', False), ('зимний', False), ('картинг', False), ('бесплатно!', True)],
         'date': '23 января 2027', 'city': 'Нарва-Йыэсуу',
         'venue': 'Культурный квартал Suur-Lootsi',
-        'queue': 'Без регистрации. В порядке живой очереди.',
         'map': 'Карта фестиваля', 'map_button': 'Площадка фестиваля на карте',
         'track_location': 'Точное расположение картинговой трассы будет указано на схеме фестиваля.',
         'photo': 'Карт на шипованных колёсах на снежной трассе',
-        'poster': 'Открыть афишу', 'poster_title': 'Афиша зимнего картинга', 'close': 'Закрыть',
         'karts': 'картов', 'track': 'Специально оборудованная зимняя трасса.',
         'gear': 'Экипировка', 'gear_text': 'Всё необходимое для катания предоставляется на месте.',
-        'snow': 'Проведение картинга зависит от снежных условий.',
         'partner': 'Партнёр и организатор картинга',
     },
     'et': {
         'name': 'Talvine kardisõit', 'card': 'Tasuta kardisõit',
         'title': 'Tasuta talvine kardisõit Narva-Jõesuus | WINTER FEST',
-        'description': 'Proovi tasuta kardisõitu WINTER FESTil 23. jaanuaril 2027 Narva-Jõesuus. Kell 11.00–16.00, viis karti ja vajalik varustus kohapeal. Eelregistreerimiseta.',
-        'headline': [('Proovi', False), ('tasuta', True), ('kardisõitu!', False)],
+        'description': 'Proovi tasuta kardisõitu WINTER FESTil 23. jaanuaril 2027 Narva-Jõesuus. Kell 11.00–16.00, viis karti ja vajalik varustus kohapeal.',
+        'headline': [('Proovi', False), ('tasuta', True), ('talvist', False), ('kardisõitu!', False)],
         'date': '23. jaanuar 2027', 'city': 'Narva-Jõesuu',
         'venue': 'Suur-Lootsi kultuurikvartal',
-        'queue': 'Eelregistreerimist pole vaja. Sõidud elava järjekorra alusel.',
         'map': 'Festivali kaart', 'map_button': 'Vaata festivaliala kaardil',
         'track_location': 'Kardiraja täpne asukoht märgitakse festivali alade kaardile.',
         'photo': 'Naastrehvidega kart lumisel rajal',
-        'poster': 'Vaata plakatit', 'poster_title': 'Talvise kardisõidu plakat', 'close': 'Sulge',
         'karts': 'karti', 'track': 'Spetsiaalselt ettevalmistatud talvine kardirada.',
         'gear': 'Varustus', 'gear_text': 'Kogu sõiduks vajalik varustus on kohapeal olemas.',
-        'snow': 'Kardisõidu toimumine sõltub lumeoludest.',
         'partner': 'Kardisõidu partner ja korraldaja',
     },
     'en': {
         'name': 'Winter karting', 'card': 'Free karting',
         'title': 'Free winter karting in Narva-Jõesuu | WINTER FEST',
-        'description': 'Try winter karting for free at WINTER FEST in Narva-Jõesuu on 23 January 2027, 11:00–16:00. Five karts and equipment provided. No advance registration.',
-        'headline': [('Try', False), ('karting', False), ('for free!', True)],
+        'description': 'Try winter karting for free at WINTER FEST in Narva-Jõesuu on 23 January 2027, 11:00–16:00. Five karts and equipment provided.',
+        'headline': [('Try', False), ('winter', False), ('karting', False), ('for free!', True)],
         'date': '23 January 2027', 'city': 'Narva-Jõesuu',
         'venue': 'Suur-Lootsi cultural quarter',
-        'queue': 'No advance registration. Join the queue on site.',
         'map': 'Festival map', 'map_button': 'View the festival grounds on the map',
         'track_location': 'The exact kart track location will be marked on the festival site map.',
         'photo': 'A kart with studded tyres on a snowy track',
-        'poster': 'View the poster', 'poster_title': 'Winter karting poster', 'close': 'Close',
         'karts': 'karts', 'track': 'A specially prepared winter karting track.',
         'gear': 'Equipment', 'gear_text': 'All the equipment you need for karting is provided on site.',
-        'snow': 'Karting depends on snow conditions.',
         'partner': 'Karting partner and organiser',
     },
 }
@@ -86,11 +77,9 @@ def body(lang, c):
       <div class="karting-feature">
         <div class="karting-title-block">
           <h1 class="display" id="karting-title">{headline}</h1>
-          <p class="karting-queue">{escape(c['queue'])}</p>
         </div>
         <figure class="karting-cover">
           <img class="karting-photo" src="{ASSETS}/track-1080.webp" srcset="{ASSETS}/track-640.webp 640w, {ASSETS}/track-1080.webp 1080w" sizes="(max-width: 820px) calc(100vw - 32px), 60vw" width="1080" height="690" fetchpriority="high" decoding="async" alt="{escape(c['photo'])}">
-          <a class="karting-poster-link" data-poster-open href="{ASSETS}/poster.jpg">{escape(c['poster'])} <span aria-hidden="true">↗</span></a>
         </figure>
       </div>
       <div class="karting-essentials">
@@ -115,7 +104,6 @@ def body(lang, c):
       <div class="karting-equipment">
         <h2>{escape(c['gear'])}</h2>
         <p>{escape(c['gear_text'])}</p>
-        <p class="karting-note">{escape(c['snow'])}</p>
       </div>
     </section>
     <section class="karting-partner" aria-label="{escape(c['partner'])}">
@@ -126,12 +114,6 @@ def body(lang, c):
       <img src="{LOGO}" width="783" height="233" alt="Time to Race Motorsport" loading="lazy" decoding="async">
     </section>
   </div>
-  <dialog class="karting-poster-dialog" data-poster-dialog aria-label="{escape(c['poster_title'])}">
-    <form method="dialog" class="karting-poster-bar">
-      <button value="close">{escape(c['close'])} <span aria-hidden="true">×</span></button>
-    </form>
-    <img data-poster-image data-src="{ASSETS}/poster.jpg" width="1080" height="1350" alt="{escape(c['poster_title'])}">
-  </dialog>
 </main>'''
 
 
@@ -141,7 +123,6 @@ def render_page(lang, c, folder):
     source = (folder / 'festival/hockey/index.html').read_text()
     source = source.replace('/festival/hockey/', ROUTE).replace('hockey.css', 'karting.css')
     source = re.sub(r'<script type="application/ld\+json"[^>]*>.*?</script>', '', source, flags=re.S)
-    source = source.replace('</head>', f'<script defer src="{BASE}/karting.js"></script></head>')
     source = re.sub(r'<title>.*?</title>', lambda _: f'<title>{escape(c["title"])}</title>', source, count=1)
     for attribute, value in {
         'name="description"': c['description'], 'property="og:title"': c['title'],

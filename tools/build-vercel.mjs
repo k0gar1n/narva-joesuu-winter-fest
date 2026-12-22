@@ -44,7 +44,7 @@ function addVersionedAsset(file,content){
  const name=`${file.slice(0,-extension.length)}.${version}${extension}`;
  versionedAssets.set('/'+file,{name,content});
 }
-for(const file of ['analytics.js','app.js','translations.js','noep.js','home-programme.css','programme-data.js','programme-timeline.js','festival-schedule.css','winter-run.css','winter-run.js','skiing.js','hockey.css','karting.css','karting.js','football.css','gymnasium-cup.css']){
+for(const file of ['analytics.js','app.js','translations.js','noep.js','home-programme.css','programme-data.js','programme-timeline.js','festival-schedule.css','winter-run.css','winter-run.js','skiing.js','hockey.css','karting.css','football.css','gymnasium-cup.css']){
  addVersionedAsset(file,await readFile(path.join(source,file),'utf8'));
 }
 const scheduleModule='festival-schedule.js';

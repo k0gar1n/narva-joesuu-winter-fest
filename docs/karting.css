@@ -42,15 +42,6 @@
 .karting-title-block h1 span { display: block; }
 .karting-title-block h1 .karting-accent { color: var(--karting-yellow); }
 
-.karting-queue {
-  margin: clamp(18px, 2vw, 28px) 0 0;
-  max-width: 315px;
-  font-size: clamp(14px, 1.35vw, 19px);
-  font-weight: 650;
-  line-height: 1.5;
-  color: #dce5f3;
-}
-
 .karting-cover {
   position: relative;
   display: grid;
@@ -68,29 +59,11 @@
   object-fit: contain;
 }
 
-.karting-poster-link {
-  position: absolute;
-  right: 12px;
-  bottom: 12px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  min-height: 44px;
-  padding: 9px 14px;
-  background: var(--karting-night);
-  color: #fff;
-  font-size: 13px;
-  font-weight: 800;
-}
-
-.karting-poster-link .brand-arrow,
 .karting-map .brand-arrow {
   width: 20px!important;
   height: 16px!important;
   min-width: 20px;
 }
-.karting-poster-link .brand-arrow { background: #edf7ff; }
 
 .karting-essentials {
   display: grid;
@@ -157,8 +130,7 @@
 }
 
 .karting-map:hover, .karting-map:focus-visible { background: #ffe166; }
-.karting-poster-link:hover, .karting-poster-link:focus-visible { background: var(--blue); }
-.karting-map:focus-visible, .karting-poster-link:focus-visible { outline: 3px solid #fff; outline-offset: -5px; }
+.karting-map:focus-visible { outline: 3px solid #fff; outline-offset: -5px; }
 
 .karting-content { padding-block: clamp(28px, 4vw, 58px); }
 
@@ -208,12 +180,6 @@
   line-height: 1.2;
 }
 
-.karting-equipment .karting-note {
-  margin-top: 12px;
-  color: var(--muted);
-  font-size: 13px;
-}
-
 .karting-partner {
   display: flex;
   justify-content: space-between;
@@ -240,52 +206,11 @@
   height: auto;
 }
 
-.karting-poster-dialog {
-  position: fixed;
-  inset: 0;
-  margin: auto;
-  padding: 10px;
-  width: fit-content;
-  max-width: calc(100vw - 20px);
-  max-height: calc(100dvh - 20px);
-  overflow: auto;
-  border: 0;
-  background: var(--karting-night);
-  color: #fff;
-}
-
-.karting-poster-dialog::backdrop { background: #071b39df; }
-.karting-poster-bar { display: flex; justify-content: flex-end; padding-bottom: 8px; }
-.karting-poster-bar button {
-  display: inline-flex;
-  gap: 12px;
-  align-items: center;
-  min-height: 44px;
-  padding: 8px 14px;
-  color: var(--karting-night);
-  background: var(--karting-ice);
-  font: inherit;
-  font-weight: 750;
-  border: 0;
-  cursor: pointer;
-}
-.karting-poster-bar button span { font-size: 23px; line-height: 1; }
-.karting-poster-dialog img {
-  display: block;
-  width: auto;
-  max-width: 100%;
-  height: auto;
-  max-height: calc(100dvh - 94px);
-  object-fit: contain;
-  margin-inline: auto;
-}
-
 @media (min-width: 821px) and (prefers-reduced-motion: no-preference) {
   .karting-photo {
     animation: karting-photo-arrive .65s ease-out backwards;
     transition: transform .35s ease;
   }
-  .karting-cover:has(.karting-poster-link:hover) .karting-photo { transform: scale(1.025); }
   @keyframes karting-photo-arrive {
     from { opacity: .8; transform: scale(1.03); }
     to { opacity: 1; transform: scale(1); }
@@ -298,10 +223,10 @@
   .karting-title-block h1 { font-size: clamp(41px, 8.5vw, 75px); line-height: 1.08; }
   .karting-title-block h1 span { display: inline; }
   .karting-title-block h1 .karting-accent { display: inline-block; }
-  .karting-queue { margin-top: 12px; max-width: 100%; }
+
   .karting-cover { clip-path: polygon(0 0, calc(100% - 15px) 0, 100% 15px, 100% 100%, 0 100%); }
   .karting-photo { height: auto; }
-  .karting-poster-link { top: 9px; right: 9px; bottom: auto; }
+
   .karting-essentials { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 10px; }
   .karting-map { grid-column: 1 / -1; }
   .karting-date, .karting-place { padding: 14px 12px; }
@@ -316,9 +241,9 @@
   .karting-title-block h1 { font-size: clamp(33px, 10.1vw, 39px); }
   .karting-date > strong { font-size: 22px; }
   .karting-place > span { font-size: 12px; }
-  .karting-poster-link { right: 7px; top: 8px; font-size: 12px; }
+
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .karting-photo, .karting-map, .karting-poster-link { transition: none; animation: none; }
+  .karting-photo, .karting-map { transition: none; animation: none; }
 }
