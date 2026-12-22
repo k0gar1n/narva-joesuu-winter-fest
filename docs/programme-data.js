@@ -225,6 +225,25 @@ const days = [
         },
       },
       {
+        id: 'winter-karting',
+        category: 'sport',
+        type: 'ongoing',
+        start: '11:00',
+        end: '16:00',
+        title: {
+          ru: 'Бесплатный зимний картинг',
+          et: 'Tasuta talvine kardisõit',
+          en: 'Free winter karting',
+        },
+        description: {
+          ru: 'Пять картов на зимней трассе. Экипировка на месте, участие в порядке живой очереди.',
+          et: 'Viis karti talvisel rajal. Varustus kohapeal, sõidud elava järjekorra alusel.',
+          en: 'Five karts on a winter track. Equipment provided, join the queue on site.',
+        },
+        route: '/festival/karting/',
+        linkDirectly: true,
+      },
+      {
         id: 'ski-lesson-kids',
         category: 'sport',
         type: 'interval',

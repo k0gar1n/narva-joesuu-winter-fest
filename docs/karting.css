@@ -1,0 +1,324 @@
+.karting-page {
+  --karting-night: #102a4c;
+  --karting-ice: #e4effa;
+  --karting-yellow: #f3cf25;
+  color: var(--navy);
+}
+
+.karting-wrap {
+  width: min(1240px, calc(100% - clamp(32px, 7vw, 112px)));
+  margin-inline: auto;
+}
+
+.karting-hero {
+  background: var(--karting-night);
+  color: #edf7ff;
+  padding-block: clamp(24px, 4vw, 56px) clamp(24px, 3.2vw, 44px);
+}
+
+.karting-feature {
+  display: grid;
+  grid-template-columns: minmax(0, .86fr) minmax(0, 1.25fr);
+  align-items: stretch;
+  min-height: 0;
+}
+
+.karting-title-block {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  padding: clamp(12px, 2vw, 30px) clamp(12px, 2.4vw, 36px) clamp(20px, 2vw, 30px) 0;
+}
+
+.karting-title-block h1 {
+  margin: 0;
+  color: #edf7ff;
+  font: 700 clamp(38px, 5vw, 76px)/1.07 Oswald, sans-serif;
+  letter-spacing: -.025em;
+  text-transform: uppercase;
+}
+
+.karting-title-block h1 span { display: block; }
+.karting-title-block h1 .karting-accent { color: var(--karting-yellow); }
+
+.karting-queue {
+  margin: clamp(18px, 2vw, 28px) 0 0;
+  max-width: 315px;
+  font-size: clamp(14px, 1.35vw, 19px);
+  font-weight: 650;
+  line-height: 1.5;
+  color: #dce5f3;
+}
+
+.karting-cover {
+  position: relative;
+  display: grid;
+  align-items: center;
+  margin: 0;
+  overflow: hidden;
+  background: var(--karting-ice);
+  clip-path: polygon(0 0, calc(100% - 25px) 0, 100% 25px, 100% 100%, 0 100%);
+}
+
+.karting-photo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.karting-poster-link {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 44px;
+  padding: 9px 14px;
+  background: var(--karting-night);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.karting-poster-link .brand-arrow,
+.karting-map .brand-arrow {
+  width: 20px!important;
+  height: 16px!important;
+  min-width: 20px;
+}
+.karting-poster-link .brand-arrow { background: #edf7ff; }
+
+.karting-essentials {
+  display: grid;
+  grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr) minmax(0, .82fr);
+  align-items: stretch;
+  margin-top: 18px;
+  gap: 2px;
+}
+
+.karting-date, .karting-place {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  padding: clamp(15px, 2vw, 26px);
+}
+
+.karting-date {
+  background: #dbe8f9;
+  color: var(--karting-night);
+}
+
+.karting-date > time {
+  font-size: clamp(13px, 1.25vw, 17px);
+  font-weight: 750;
+}
+
+.karting-date > strong {
+  font: 700 clamp(28px, 3.5vw, 50px)/1.08 Oswald,sans-serif;
+  letter-spacing: -.035em;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.karting-place {
+  background: #edf7ff;
+  color: var(--karting-night);
+}
+
+.karting-place strong {
+  font-size: clamp(19px, 2.1vw, 30px);
+  line-height: 1.13;
+  font-weight: 850;
+  overflow-wrap: anywhere;
+}
+
+.karting-place > span {
+  font-size: clamp(13px, 1.15vw, 16px);
+  line-height: 1.35;
+}
+
+.karting-map {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 64px;
+  padding: clamp(15px, 2vw, 26px);
+  color: #102a4c;
+  background: var(--karting-yellow);
+  font-size: clamp(16px, 1.6vw, 22px);
+  font-weight: 850;
+  transition: background .2s ease;
+}
+
+.karting-map:hover, .karting-map:focus-visible { background: #ffe166; }
+.karting-poster-link:hover, .karting-poster-link:focus-visible { background: var(--blue); }
+.karting-map:focus-visible, .karting-poster-link:focus-visible { outline: 3px solid #fff; outline-offset: -5px; }
+
+.karting-content { padding-block: clamp(28px, 4vw, 58px); }
+
+.karting-practical {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(24px, 5vw, 82px);
+  align-items: center;
+  padding-bottom: clamp(24px, 3vw, 40px);
+  border-bottom: 1px solid #bccbdb;
+}
+
+.karting-track {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(20px, 3vw, 43px);
+}
+
+.karting-quantity {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  white-space: nowrap;
+  color: var(--blue);
+}
+
+.karting-quantity strong {
+  font: 700 clamp(60px, 7.6vw, 104px)/1 Oswald, sans-serif;
+}
+
+.karting-quantity span {
+  font-size: clamp(17px, 2.1vw, 27px);
+  font-weight: 850;
+}
+
+.karting-track p, .karting-equipment p {
+  margin: 0;
+  font-size: clamp(15px, 1.5vw, 19px);
+  line-height: 1.5;
+}
+
+.karting-equipment h2 {
+  margin: 0 0 8px;
+  font-size: clamp(20px, 2vw, 27px);
+  font-weight: 850;
+  line-height: 1.2;
+}
+
+.karting-equipment .karting-note {
+  margin-top: 12px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.karting-partner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  padding-top: clamp(24px, 3vw, 35px);
+}
+
+.karting-partner p {
+  margin: 0 0 5px;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.karting-partner h2 {
+  margin: 0;
+  font-size: clamp(19px, 2.4vw, 29px);
+  font-weight: 850;
+}
+
+.karting-partner img {
+  display: block;
+  width: min(38%, 220px);
+  height: auto;
+}
+
+.karting-poster-dialog {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  padding: 10px;
+  width: fit-content;
+  max-width: calc(100vw - 20px);
+  max-height: calc(100dvh - 20px);
+  overflow: auto;
+  border: 0;
+  background: var(--karting-night);
+  color: #fff;
+}
+
+.karting-poster-dialog::backdrop { background: #071b39df; }
+.karting-poster-bar { display: flex; justify-content: flex-end; padding-bottom: 8px; }
+.karting-poster-bar button {
+  display: inline-flex;
+  gap: 12px;
+  align-items: center;
+  min-height: 44px;
+  padding: 8px 14px;
+  color: var(--karting-night);
+  background: var(--karting-ice);
+  font: inherit;
+  font-weight: 750;
+  border: 0;
+  cursor: pointer;
+}
+.karting-poster-bar button span { font-size: 23px; line-height: 1; }
+.karting-poster-dialog img {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: calc(100dvh - 94px);
+  object-fit: contain;
+  margin-inline: auto;
+}
+
+@media (min-width: 821px) and (prefers-reduced-motion: no-preference) {
+  .karting-photo {
+    animation: karting-photo-arrive .65s ease-out backwards;
+    transition: transform .35s ease;
+  }
+  .karting-cover:has(.karting-poster-link:hover) .karting-photo { transform: scale(1.025); }
+  @keyframes karting-photo-arrive {
+    from { opacity: .8; transform: scale(1.03); }
+    to { opacity: 1; transform: scale(1); }
+  }
+}
+
+@media (max-width: 820px) {
+  .karting-feature { grid-template-columns: 1fr; }
+  .karting-title-block { padding: 0 0 20px; }
+  .karting-title-block h1 { font-size: clamp(41px, 8.5vw, 75px); line-height: 1.08; }
+  .karting-title-block h1 span { display: inline; }
+  .karting-title-block h1 .karting-accent { display: inline-block; }
+  .karting-queue { margin-top: 12px; max-width: 100%; }
+  .karting-cover { clip-path: polygon(0 0, calc(100% - 15px) 0, 100% 15px, 100% 100%, 0 100%); }
+  .karting-photo { height: auto; }
+  .karting-poster-link { top: 9px; right: 9px; bottom: auto; }
+  .karting-essentials { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 10px; }
+  .karting-map { grid-column: 1 / -1; }
+  .karting-date, .karting-place { padding: 14px 12px; }
+  .karting-date > strong { font-size: clamp(23px, 5.3vw, 40px); }
+  .karting-place strong { font-size: clamp(16px, 4vw, 25px); }
+  .karting-practical { grid-template-columns: 1fr; gap: 20px; }
+  .karting-track { grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); gap: 16px; }
+  .karting-equipment { border-top: 1px solid #bccbdb; padding-top: 18px; }
+}
+
+@media (max-width: 380px) {
+  .karting-title-block h1 { font-size: clamp(33px, 10.1vw, 39px); }
+  .karting-date > strong { font-size: 22px; }
+  .karting-place > span { font-size: 12px; }
+  .karting-poster-link { right: 7px; top: 8px; font-size: 12px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .karting-photo, .karting-map, .karting-poster-link { transition: none; animation: none; }
+}

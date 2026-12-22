@@ -11,7 +11,7 @@
 
   const cleanPath = path => path.replace(/^\/(?:et|en)(?=\/)/, '');
   const knownActivities = {
-    skating: 'skating', music: 'concert', warmth: 'sauna', market: 'market', hockey: 'hockey', football: 'snow_football',
+    skating: 'skating', music: 'concert', warmth: 'sauna', market: 'market', hockey: 'hockey', karting: 'winter_karting', football: 'snow_football',
     'ski-lessons': 'ski_lessons', 'retro-winter': 'retro_winter', 'horse-riding': 'horse_riding', family: 'snow_games',
   };
   function activityFromPath(path) {
@@ -128,7 +128,7 @@
     if (target.origin !== location.origin) return;
     const route = cleanPath(target.pathname);
     if (route === '/programme/' && cleanPath(location.pathname) !== route) sendNavigation(event, anchor, target, 'programme_open');
-    if (route === '/visit/travel/' && cleanPath(location.pathname) !== route) sendNavigation(event, anchor, target, 'directions_click', { button_position: position(anchor) });
+    if ((route === '/visit/travel/' || (route === '/visit/' && target.hash === '#festival-map')) && cleanPath(location.pathname) !== route) sendNavigation(event, anchor, target, 'directions_click', { button_position: position(anchor) });
     const activity = activityFromPath(target.pathname);
     if (activity && activity !== pageActivity) sendNavigation(event, anchor, target, 'select_activity', { activity });
   }, true);
