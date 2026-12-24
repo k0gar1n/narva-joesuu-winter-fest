@@ -19,7 +19,7 @@ COPY = {
         'about': 'Банная деревня', 'about_alt': 'Деревянные полки с подсветкой и печи в мобильной бане',
         'intro': '23 января на берегу моря откроется банная деревня WINTER FEST. В её центре — крупнейшая мобильная баня Эстонии, в которой могут париться до 100 человек одновременно. Сюда можно зайти после зимних активностей или приехать на фестиваль специально ради бани.',
         'amenities': 'Рядом будут тёплые раздевалки и отдельная отапливаемая палатка, где можно отдохнуть между заходами и после бани. Рядом с баней можно будет купить напитки.',
-        'rituals': 'Банные ритуалы от Meresuu SPA', 'ritual_alt': 'Банщик с двумя вениками проводит ритуал',
+        'rituals': 'Банные ритуалы от Meresuu SPA', 'ritual_alt': 'Банный веник в руке мастера',
         'ritual_intro': 'В течение дня специалисты Meresuu SPA проведут для гостей фестиваля специальные банные ритуалы.',
         'ritual_pending': 'Расписание ритуалов опубликуем здесь ближе к фестивалю.',
         'pack': 'Что взять с собой',
@@ -46,7 +46,7 @@ COPY = {
         'about': 'Saunaküla', 'about_alt': 'Valgustatud puidust lava ja kerised mobiilses saunas',
         'intro': '23. jaanuaril avatakse mere ääres WINTER FESTi saunaküla. Selle keskmes on Eesti suurim mobiilne saun, kuhu mahub korraga kuni 100 inimest. Sauna saab tulla pärast talviseid tegevusi või võtta saunaskäigu oma festivalipäeva plaani.',
         'amenities': 'Sauna kõrval on soojad riietusruumid ja eraldi köetav puhketelk, kus saab leilivõtmise vahel ja pärast sauna puhata. Sauna kõrval saab jooke osta.',
-        'rituals': 'Meresuu SPA saunarituaalid', 'ritual_alt': 'Saunameister viib läbi rituaali kahe saunavihaga',
+        'rituals': 'Meresuu SPA saunarituaalid', 'ritual_alt': 'Saunaviht saunameistri käes',
         'ritual_intro': 'Päeva jooksul viivad Meresuu SPA saunameistrid festivalikülastajatele läbi saunarituaale.',
         'ritual_pending': 'Rituaalide ajakava avaldame siin festivalile lähemal.',
         'pack': 'Mida kaasa võtta',
@@ -73,7 +73,7 @@ COPY = {
         'about': 'Sauna Village', 'about_alt': 'Illuminated wooden benches and stoves inside the mobile sauna',
         'intro': 'The WINTER FEST sauna village opens by the sea on 23 January. At its centre is Estonia’s largest mobile sauna, with room for up to 100 people at a time. Stop by after a winter activity or make the sauna the reason for your visit.',
         'amenities': 'There will be warm changing rooms and a separate heated tent where you can rest between sessions and after the sauna. Drinks will be available to buy next to the sauna.',
-        'rituals': 'Sauna rituals by Meresuu SPA', 'ritual_alt': 'A sauna master using two bundles of leafy branches during a ritual',
+        'rituals': 'Sauna rituals by Meresuu SPA', 'ritual_alt': 'A sauna master holding a leafy sauna whisk',
         'ritual_intro': 'Meresuu SPA sauna masters will lead special sauna rituals for festival visitors throughout the day.',
         'ritual_pending': 'We’ll publish the ritual schedule here closer to the festival.',
         'pack': 'What to bring',
@@ -107,7 +107,7 @@ def image(name, alt, cover=False):
         sizes = '(max-width: 820px) calc(100vw - 32px), (max-width: 1320px) 52vw, 650px'
         loading = 'fetchpriority="high"'
     else:
-        small, large, height = 600, 1100, 619 if name == "interior" else 734
+        small, large, height = (600, 1100, 619) if name == "interior" else (600, 768, 512)
         sizes = '(max-width: 820px) calc(100vw - 32px), (max-width: 1320px) 46vw, 590px'
         loading = 'loading="lazy" decoding="async"'
     asset = BASE + ART + name
@@ -155,7 +155,7 @@ def content(lang, c):
   </section>
   <section class="sauna-section sauna-rituals" id="rituals" aria-labelledby="sauna-rituals">
     <div class="sauna-wrap sauna-split">
-      <figure>{image("ritual", c["ritual_alt"])}</figure>
+      <figure>{image("whisk", c["ritual_alt"])}</figure>
       <div class="sauna-copy">
         <h2 class="display" id="sauna-rituals">{escape(c["rituals"])}</h2>
         <p>{escape(c["ritual_intro"])}</p>
