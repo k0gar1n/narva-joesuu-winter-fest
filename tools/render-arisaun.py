@@ -105,7 +105,7 @@ def body(c, prefix):
       <p class="arisaun-slogan">{e(c["slogan"])}</p>
     </div>
     <div class="arisaun-lead">
-      <figure class="arisaun-cover"><img src="{ASSETS}/gathering-1440.webp" srcset="{ASSETS}/gathering-720.webp 720w, {ASSETS}/gathering-1440.webp 1440w" sizes="(max-width: 720px) calc(100vw - 32px), 60vw" width="1440" height="960" alt="{e(c["photo"])}" fetchpriority="high"></figure>
+      <figure class="arisaun-cover"><img src="{ASSETS}/steam-1440.webp" srcset="{ASSETS}/steam-720.webp 720w, {ASSETS}/steam-1440.webp 1440w" sizes="(max-width: 720px) calc(100vw - 32px), 60vw" width="1440" height="811" alt="{e(c["photo"])}" fetchpriority="high"></figure>
       <div class="arisaun-essentials">
         <p class="arisaun-date"><time datetime="2027-01-22">{e(c["date"])}</time><span><time datetime="17:00">17:00</time>–<time datetime="18:00">18:00</time></span></p>
         <p class="arisaun-place"><strong>{e(c["venue"])}</strong><span>{e(c["city"])}</span></p>
