@@ -16,7 +16,7 @@ COPY = {
         'month': 'января',
         'place': 'Нарва-Йыэсуу', 'venue': 'культурный квартал Suur-Lootsi', 'entry': 'Посещение полностью бесплатное',
         'cover_alt': 'Визуализация банной деревни на заснеженном берегу моря',
-        'about': 'Банная деревня', 'about_alt': 'Посетители сидят на деревянных полках в большой бане',
+        'about': 'Банная деревня', 'about_alt': 'Деревянные полки с подсветкой и печи в мобильной бане',
         'intro': '23 января на берегу моря откроется банная деревня WINTER FEST. В её центре — крупнейшая мобильная баня Эстонии, в которой могут париться до 100 человек одновременно. Сюда можно зайти после зимних активностей или приехать на фестиваль специально ради бани.',
         'amenities': 'Рядом будут тёплые раздевалки и отдельная отапливаемая палатка, где можно отдохнуть между заходами и после бани. Рядом с баней можно будет купить напитки.',
         'rituals': 'Банные ритуалы от Meresuu SPA', 'ritual_alt': 'Банщик с двумя вениками проводит ритуал',
@@ -43,7 +43,7 @@ COPY = {
         'month': 'jaanuar',
         'place': 'Narva-Jõesuu', 'venue': 'Suur-Lootsi kultuurikvartal', 'entry': 'Külastus on tasuta',
         'cover_alt': 'Illustratsioon saunakülast lumisel merekaldal',
-        'about': 'Saunaküla', 'about_alt': 'Külastajad istuvad suure sauna puidust laval',
+        'about': 'Saunaküla', 'about_alt': 'Valgustatud puidust lava ja kerised mobiilses saunas',
         'intro': '23. jaanuaril avatakse mere ääres WINTER FESTi saunaküla. Selle keskmes on Eesti suurim mobiilne saun, kuhu mahub korraga kuni 100 inimest. Sauna saab tulla pärast talviseid tegevusi või võtta saunaskäigu oma festivalipäeva plaani.',
         'amenities': 'Sauna kõrval on soojad riietusruumid ja eraldi köetav puhketelk, kus saab leilivõtmise vahel ja pärast sauna puhata. Sauna kõrval saab jooke osta.',
         'rituals': 'Meresuu SPA saunarituaalid', 'ritual_alt': 'Saunameister viib läbi rituaali kahe saunavihaga',
@@ -70,7 +70,7 @@ COPY = {
         'month': 'January',
         'place': 'Narva-Jõesuu', 'venue': 'Suur-Lootsi Cultural Quarter', 'entry': 'Free admission',
         'cover_alt': 'Illustration of the sauna village on a snowy seashore',
-        'about': 'Sauna Village', 'about_alt': 'Visitors sitting on wooden benches inside the large sauna',
+        'about': 'Sauna Village', 'about_alt': 'Illuminated wooden benches and stoves inside the mobile sauna',
         'intro': 'The WINTER FEST sauna village opens by the sea on 23 January. At its centre is Estonia’s largest mobile sauna, with room for up to 100 people at a time. Stop by after a winter activity or make the sauna the reason for your visit.',
         'amenities': 'There will be warm changing rooms and a separate heated tent where you can rest between sessions and after the sauna. Drinks will be available to buy next to the sauna.',
         'rituals': 'Sauna rituals by Meresuu SPA', 'ritual_alt': 'A sauna master using two bundles of leafy branches during a ritual',
@@ -107,7 +107,7 @@ def image(name, alt, cover=False):
         sizes = '(max-width: 820px) calc(100vw - 32px), (max-width: 1320px) 52vw, 650px'
         loading = 'fetchpriority="high"'
     else:
-        small, large, height = 600, 1100, 734
+        small, large, height = 600, 1100, 619 if name == "interior" else 734
         sizes = '(max-width: 820px) calc(100vw - 32px), (max-width: 1320px) 46vw, 590px'
         loading = 'loading="lazy" decoding="async"'
     asset = BASE + ART + name
@@ -146,7 +146,7 @@ def content(lang, c):
     </div>
   </section>
   <section class="sauna-section sauna-wrap sauna-split sauna-about" aria-labelledby="sauna-about">
-    <figure>{image("sauna", c["about_alt"])}</figure>
+    <figure>{image("interior", c["about_alt"])}</figure>
     <div class="sauna-copy">
       <h2 class="display" id="sauna-about">{escape(c["about"])}</h2>
       <p>{escape(c["intro"])}</p>
