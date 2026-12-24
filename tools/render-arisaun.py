@@ -168,7 +168,7 @@ def update_catalogue(lang):
     page = DOCS / prefix.lstrip('/') / 'festival/index.html'
     catalogue = page.read_text()
     card = (f'<article class="experience-tile tile-arisaun" data-category="warmth"><a href="{BASE}{prefix}{ROUTE}">'
-            f'<div class="tile-photo"><img src="{ASSETS}/gathering-720.webp" width="720" height="480" alt="" loading="lazy" decoding="async"></div>'
+            f'<div class="tile-photo"><img src="{ASSETS}/steam-720.webp" width="720" height="405" alt="" loading="lazy" decoding="async"></div>'
             '<div class="tile-caption"><h2>ÄRISAUN · <time datetime="2027-01-22">22.01</time></h2>'
             f'<img class="activity-figure" src="{BASE}/assets/13-sauna.webp" width="100" height="86" alt="" loading="lazy">'
             '<span class="tile-arrow" aria-hidden="true">↗</span></div></a></article>')
@@ -195,8 +195,8 @@ for lang, c in COPY.items():
     template = re.sub(r'<title>.*?</title>', lambda _: f'<title>{e(c["title"])}</title>', template, count=1)
     for attribute, value in {
         'name="description"': c['description'], 'property="og:title"': c['title'],
-        'property="og:description"': c['description'], 'property="og:image"': ORIGIN + '/assets/arisaun/gathering-social.jpg',
-        'property="og:image:alt"': c['photo'], 'property="og:image:height"': '800',
+        'property="og:description"': c['description'], 'property="og:image"': ORIGIN + '/assets/arisaun/steam-social.jpg',
+        'property="og:image:alt"': c['photo'], 'property="og:image:height"': '676',
     }.items():
         template, count = re.subn(r'<meta ' + attribute + r' content="[^"]*">',
                                   lambda _: f'<meta {attribute} content="{e(value)}">', template)
