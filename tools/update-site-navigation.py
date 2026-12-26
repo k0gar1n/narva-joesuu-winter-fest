@@ -14,14 +14,11 @@ ROUTES = [
 ]
 LANGUAGES = ('ru', 'et', 'en')
 PRACTICAL = [
-    ('/visit/', 'practicalAll', ('Вся практическая информация', 'Kogu praktiline info', 'All practical information')),
     ('/visit/travel/', 'practicalTravel', ('Как добраться', 'Kuidas tulla', 'Getting here')),
     ('/visit/stay/', 'practicalStay', ('Где остановиться', 'Kus ööbida', 'Where to stay')),
-    ('/visit/explore/', 'practicalExplore', ('Что посмотреть', 'Avasta linna', 'Explore the town')),
-    ('/info/', 'practicalInfo', ('Полезная информация', 'Kasulik info', 'Useful information')),
+    ('https://visitnarvajoesuu.ee/ponevadpaigad', 'practicalExplore', ('Что посмотреть', 'Mida avastada', 'Explore the town')),
     ('/traders/', 'practicalTraders', ('Для торговцев', 'Kauplejatele', 'For traders')),
     ('/volunteers/', 'practicalVolunteers', ('Для волонтёров', 'Vabatahtlikele', 'For volunteers')),
-    ('/partners/', 'practicalPartners', ('Для партнёров', 'Partneritele', 'For partners')),
     ('/contact/', 'practicalContact', ('Контакты', 'Kontakt', 'Contact')),
 ]
 MAIN_NAV = re.compile(r'(<nav class="desktop-nav"[^>]*>).*?(</nav>)', re.S)
@@ -29,7 +26,7 @@ MOBILE_NAV = re.compile(r'(<dialog[^>]*\bid="(?:site-menu|mobile-menu)"[^>]*>.*?
 
 
 def is_active(route: str, target: str) -> bool:
-    related = ('/info/', '/traders/', '/volunteers/', '/partners/', '/contact/')
+    related = ('/traders/', '/volunteers/', '/contact/')
     return route.startswith(target) or (target == '/visit/' and route.startswith(related))
 
 
@@ -37,12 +34,15 @@ def links(language: str, route: str, mobile: bool) -> str:
     items = []
     for target, key, labels in ROUTES:
         if target == '/visit/':
-            panel = ''.join(
-                f'<a href="{BASE}{"" if language == "ru" else "/" + language}{path}" '
-                f'data-site-route="{path}"><span data-i18n="{item_key}">'
-                f'{item_labels[LANGUAGES.index(language)]}</span></a>'
-                for path, item_key, item_labels in PRACTICAL
-            )
+            panel = []
+            for path, item_key, item_labels in PRACTICAL:
+                href = path
+                route_attr = ''
+                if path.startswith('/'):
+                    href = BASE + ('' if language == 'ru' else '/' + language) + path
+                    route_attr = f' data-site-route="{path}"'
+                panel.append(f'<a href="{href}"{route_attr}><span data-i18n="{item_key}">'
+                             f'{item_labels[LANGUAGES.index(language)]}</span></a>')
             label = labels[LANGUAGES.index(language)]
             css = 'site-menu-details' if mobile else 'site-nav-details'
             if is_active(route, target):
@@ -51,7 +51,7 @@ def links(language: str, route: str, mobile: bool) -> str:
                 f'<details class="practical-nav {css}">'
                 f'<summary><span data-i18n="{key}">{label}</span>'
                 f'<span class="site-menu-chevron" aria-hidden="true"></span></summary>'
-                f'<div class="practical-panel">{panel}</div></details>'
+                f'<div class="practical-panel">{"".join(panel)}</div></details>'
             )
             continue
         href = BASE + ('' if language == 'ru' else '/' + language) + target
@@ -70,7 +70,7 @@ updated = 0
 for file in DOCS.rglob('*.html'):
     source = file.read_text()
     match = re.search(r'<html\s+lang="(ru|et|en)"', source)
-    if not match:
+    if not match or '<meta http-equiv="refresh"' in source:
         continue
     language = match.group(1)
     parts = file.relative_to(DOCS).parts

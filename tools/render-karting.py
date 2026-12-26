@@ -11,7 +11,6 @@ ORIGIN = 'https://www.winterfest.ee'
 ROUTE = '/festival/karting/'
 ASSETS = BASE + '/assets/karting'
 LOGO = BASE + '/assets/partners/time-to-race.svg'
-VENUE_MAP = 'https://www.google.com/maps/search/?api=1&amp;query=Suur-Lootsi+1d%2C+Narva-J%C3%B5esuu%2C+Estonia'
 COPY = {
     'ru': {
         'name': 'Зимний картинг', 'card': 'Бесплатный картинг',
@@ -20,8 +19,7 @@ COPY = {
         'headline': [('Попробуй', False), ('зимний', False), ('картинг', False), ('бесплатно!', True)],
         'date': '23 января 2027', 'city': 'Нарва-Йыэсуу',
         'venue': 'Культурный квартал Suur-Lootsi',
-        'map': 'Карта фестиваля', 'map_button': 'Площадка фестиваля на карте',
-        'track_location': 'Точное расположение картинговой трассы будет указано на схеме фестиваля.',
+        'map': 'Карта фестиваля',
         'photo': 'Карт на шипованных колёсах на снежной трассе',
         'karts': 'картов', 'track': 'Специально оборудованная зимняя трасса.',
         'gear': 'Экипировка', 'gear_text': 'Всё необходимое для катания предоставляется на месте.',
@@ -34,8 +32,7 @@ COPY = {
         'headline': [('Proovi', False), ('tasuta', True), ('talvist', False), ('kardisõitu!', False)],
         'date': '23. jaanuar 2027', 'city': 'Narva-Jõesuu',
         'venue': 'Suur-Lootsi kultuurikvartal',
-        'map': 'Festivali kaart', 'map_button': 'Vaata festivaliala kaardil',
-        'track_location': 'Kardiraja täpne asukoht märgitakse festivali alade kaardile.',
+        'map': 'Festivali kaart',
         'photo': 'Naastrehvidega kart lumisel rajal',
         'karts': 'karti', 'track': 'Spetsiaalselt ettevalmistatud talvine kardirada.',
         'gear': 'Varustus', 'gear_text': 'Kogu sõiduks vajalik varustus on kohapeal olemas.',
@@ -48,8 +45,7 @@ COPY = {
         'headline': [('Try', False), ('winter', False), ('karting', False), ('for free!', True)],
         'date': '23 January 2027', 'city': 'Narva-Jõesuu',
         'venue': 'Suur-Lootsi cultural quarter',
-        'map': 'Festival map', 'map_button': 'View the festival grounds on the map',
-        'track_location': 'The exact kart track location will be marked on the festival site map.',
+        'map': 'Festival map',
         'photo': 'A kart with studded tyres on a snowy track',
         'karts': 'karts', 'track': 'A specially prepared winter karting track.',
         'gear': 'Equipment', 'gear_text': 'All the equipment you need for karting is provided on site.',
@@ -91,7 +87,7 @@ def body(lang, c):
           <strong>{escape(c['city'])}</strong>
           <span>{escape(c['venue'])}</span>
         </div>
-        <a class="karting-map" href="{local(lang, '/visit/#festival-map')}"><span>{escape(c['map'])}</span><span aria-hidden="true">↗</span></a>
+        <a class="karting-map" href="{local(lang, '/visit/travel/#festival-map')}"><span>{escape(c['map'])}</span><span aria-hidden="true">↗</span></a>
       </div>
     </div>
   </section>
@@ -181,18 +177,6 @@ def update_listings(lang, c, folder):
             source, count=1, flags=re.S)
         assert count == 1, home
     home.write_text(source)
-    visit = folder / 'visit/index.html'
-    source = visit.read_text()
-    if 'id="festival-map"' not in source:
-        source = source.replace('<section class="arrival-block page-gutter">', '<section class="arrival-block page-gutter" id="festival-map">', 1)
-        source, count = re.subn(r'<a class="text-link" href="https://www.google.com/maps/search/\?api=1&amp;query=Narva-J%C3%B5esuu"[^>]*><span>.*?</span><span aria-hidden="true">↗</span></a>',
-            lambda _: f'<a class="text-link" href="{VENUE_MAP}" target="_blank" rel="noopener"><span>{escape(c["map_button"])}</span><span aria-hidden="true">↗</span></a>',
-            source, count=1, flags=re.S)
-        assert count == 1, visit
-        source = re.sub(r'(<section class="arrival-block page-gutter" id="festival-map">.*?<p class="small">)(.*?)(</p>)',
-            lambda m: m[1] + m[2] + ' ' + escape(c['track_location']) + m[3], source, count=1, flags=re.S)
-        visit.write_text(source)
-
 
 if __name__ == '__main__':
     for lang, c in COPY.items():

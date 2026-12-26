@@ -90,18 +90,12 @@ const pages={
  'programme/':seoPage(
   ["Программа Estonia Winter Fest — 22–23 января 2027","Estonia Winter Festi programm — 22.–23. jaanuar 2027","Estonia Winter Fest programme — 22–23 January 2027"],
   ["Программа WINTER FEST в Нарва-Йыэсуу на 22–23 января 2027 года. ÄRISAUN 22 января, концерт NOËP, зимний спорт, бани и ярмарка 23 января.","WINTER FESTi programm Narva-Jõesuus 22.–23. jaanuaril 2027. ÄRISAUN 22. jaanuaril, NOËPi kontsert, talisport, saunad ja laat 23. jaanuaril.","The WINTER FEST programme in Narva-Jõesuu on 22–23 January 2027. ÄRISAUN on 22 January, followed by NOËP, winter sports, saunas and the market on 23 January."]),
- 'visit/':seoPage(
-  ['Поездка на Estonia Winter Fest в Нарва-Йыэсуу','Estonia Winter Festi külastus Narva-Jõesuus','Plan your visit to Estonia Winter Fest in Narva-Jõesuu'],
-  ['Как добраться до Нарва-Йыэсуу, где остановиться и что посмотреть рядом с Estonia Winter Fest 22–23 января 2027.','Kuidas tulla Narva-Jõesuusse, kus ööbida ja mida Estonia Winter Festi külastuse ajal vaadata 22.–23. jaanuaril 2027.','How to reach Narva-Jõesuu, where to stay and what to see around Estonia Winter Fest on 22–23 January 2027.'],'coast-1600.webp'),
  'visit/travel/':seoPage(
   ['Как приехать на Winter Fest из Таллина, Нарвы и других городов','Kuidas tulla Winter Festile Tallinnast, Narvast ja mujalt','Getting to Winter Fest from Tallinn, Narva and elsewhere'],
   ['Маршрут из Таллина в Нарва-Йыэсуу на автомобиле, автобусе или поезде через Нарву. Дорога, пересадки и практическая информация для гостей фестиваля.','Juhised Tallinnast Narva-Jõesuusse autoga, bussiga või rongiga Narva kaudu. Teekond, ümberistumised ja praktiline info festivali külastajale.','Travel from Tallinn to Narva-Jõesuu by car, bus or train via Narva. Route, connections and practical information for festival visitors.'],'coast-1600.webp'),
  'visit/stay/':seoPage(
   ['Где остановиться на Winter Fest в Нарва-Йыэсуу','Kus ööbida Winter Festi ajal Narva-Jõesuus','Where to stay for Winter Fest in Narva-Jõesuu'],
   ['Скидки на проживание для гостей WINTER FEST в январе 2027 года. Meresuu, Noorus и Liivarand, промокод, даты и ссылки на бронирование.', 'Majutussoodustused WINTER FESTi külastajatele 2027. aasta jaanuaris. Meresuu, Noorus ja Liivarand, sooduskood, kuupäevad ja broneerimislingid.', 'Accommodation discounts for WINTER FEST guests in January 2027. Find the promo code, dates and booking links for Meresuu, Noorus and Liivarand.'],'stay/meresuu.webp'),
- 'info/':seoPage(
-  ['Полезная информация для гостей Estonia Winter Fest 2027','Kasulik info Estonia Winter Fest 2027 külastajale','Visitor information for Estonia Winter Fest 2027'],
-  ['Вход, цены, одежда, доступность и ответы на частые вопросы о зимнем фестивале 23 января 2027 в Нарва-Йыэсуу.','Sissepääs, hinnad, riietus, ligipääsetavus ja vastused küsimustele Narva-Jõesuu talvefestivali kohta 23. jaanuaril 2027.','Entry, prices, clothing, accessibility and answers to common questions about the winter festival in Narva-Jõesuu on 23 January 2027.']),
  'traders/':seoPage(
   ['Регистрация торговцев на Winter Market 2027 в Нарва-Йыэсуу','Kauplejate registreerimine Winter Market 2027 laadale Narva-Jõesuus','Trader applications for Winter Market 2027 in Narva-Jõesuu'],
   ['Заявка для торговцев, производителей и фудтраков на большую зимнюю ярмарку Estonia Winter Fest 23 января 2027 в Нарва-Йыэсуу.','Kauplejate, tootjate ja toiduautode avaldus Estonia Winter Festi suurele talvelaadale Narva-Jõesuus 23. jaanuaril 2027.','Application for traders, producers and food trucks to join the large Estonia Winter Fest market in Narva-Jõesuu on 23 January 2027.'],'market-1600.webp'),
@@ -114,9 +108,6 @@ const pages={
  'festival/family/':seoPage(
   ['Зимние развлечения для всей семьи в Нарва-Йыэсуу','Talvised tegevused lastega Narva-Jõesuus | WINTER FEST','Winter activities with kids in Narva-Jõesuu | WINTER FEST'],
   ['Что делать с детьми на WINTER FEST 23 января: игры на снегу, каток, пони и хоккей. Семейная программа фестиваля в Нарва-Йыэсуу.','Mida teha lastega talvel? 23. jaanuaril Narva-Jõesuus ootavad lumemängud, liuväli, ponisõit ja jäähoki. Tutvu WINTER FESTi peretegevustega.','What to do with children at WINTER FEST on 23 January: snow games, skating, pony rides and ice hockey. Explore the family programme in Narva-Jõesuu.']),
- 'visit/explore/':seoPage(
-  ['Что посмотреть в Нарва-Йыэсуу зимой | WINTER FEST','Mida teha Narva-Jõesuus talvel? | WINTER FEST','Things to do in Narva-Jõesuu in winter | WINTER FEST'],
-  ['Прогулка по зимнему берегу, кафе и спа Нарва-Йыэсуу. Идеи, как провести день в городе и дополнить поездку на WINTER FEST.','Talvine rannajalutuskäik, kohvikud ja spaad Narva-Jõesuus. Ideed, kuidas sisustada päev linnas enne või pärast WINTER FESTi.','Winter beach walks, cafés and spas in Narva-Jõesuu. Ideas for spending time in town before or after WINTER FEST.'],'coast-1600.webp'),
  'skiing/':seoPage(
   ['WINTER SKI — лыжный заезд в Нарва-Йыэсуу, 23 января 2027','WINTER SKI — suusasõit Narva-Jõesuus 23.01.2027','WINTER SKI — cross-country ski race in Narva-Jõesuu'],
   ['Лыжный заезд у моря 23 января. Дистанции 3 и 5 км, детский заезд 500 м. Расписание, регламент и регистрация WINTER SKI.','Mereäärne murdmaasuusasõit 23. jaanuaril. Distantsid 3 ja 5 km, lastesõit 500 m. WINTER SKI ajakava, juhend ja registreerimine.','A seaside cross-country ski race on 23 January. 3 km and 5 km races and a 500 m children’s race. Schedule, rules and registration.'],'ski-1600.webp','ski'),
@@ -132,9 +123,6 @@ const pages={
  'contact/':seoPage(
   ['Контакты организатора WINTER FEST | MTÜ Noorteaeg','WINTER FESTi kontakt | MTÜ Noorteaeg','WINTER FEST contact | MTÜ Noorteaeg'],
   ['Как связаться с MTÜ Noorteaeg по вопросам посещения, участия и сотрудничества на WINTER FEST в Нарва-Йыэсуу.','Võta ühendust MTÜ Noorteajaga, kui sul on küsimusi WINTER FESTi külastamise, osalemise või koostöö kohta.','Contact MTÜ Noorteaeg for questions about visiting, taking part in or partnering with WINTER FEST.']),
- 'partners/':seoPage(
-  ['Партнёрство с WINTER FEST в Нарва-Йыэсуу','Koostöö WINTER FESTiga Narva-Jõesuus','Partner with WINTER FEST in Narva-Jõesuu'],
-  ['Условия сотрудничества и контакты для партнёров зимнего фестиваля WINTER FEST в Нарва-Йыэсуу.','Koostöövõimalused ja kontakt WINTER FESTi partneritele Narva-Jõesuus.','Partnership opportunities and contacts for WINTER FEST in Narva-Jõesuu.']),
 };
 for (const [route, labels] of Object.entries({
   business: ['компаний', 'ettevõtetele', 'companies'],

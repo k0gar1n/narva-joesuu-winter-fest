@@ -128,7 +128,7 @@
     if (target.origin !== location.origin) return;
     const route = cleanPath(target.pathname);
     if (route === '/programme/' && cleanPath(location.pathname) !== route) sendNavigation(event, anchor, target, 'programme_open');
-    if ((route === '/visit/travel/' || (route === '/visit/' && target.hash === '#festival-map')) && cleanPath(location.pathname) !== route) sendNavigation(event, anchor, target, 'directions_click', { button_position: position(anchor) });
+    if (route === '/visit/travel/' && cleanPath(location.pathname) !== route) sendNavigation(event, anchor, target, 'directions_click', { button_position: position(anchor) });
     const activity = activityFromPath(target.pathname);
     if (activity && activity !== pageActivity) sendNavigation(event, anchor, target, 'select_activity', { activity });
   }, true);

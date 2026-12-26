@@ -205,7 +205,6 @@ html[lang=ru] .hero-calendar>.free-entry{font-family:WF Condensed,Oswald,sans-se
 .practical-nav[open] .site-menu-chevron{transform:rotate(225deg) translateY(-2px)}
 .desktop-nav .practical-panel{position:absolute;top:calc(100% + 6px);right:0;z-index:100;width:290px;padding:10px 14px;background:var(--paper);border:1px solid var(--line);box-shadow:0 16px 35px #102a4c24}
 .desktop-nav .practical-panel a{display:block;padding:10px 8px;font-size:14px;line-height:1.35;white-space:normal}
-.desktop-nav .practical-panel a:first-child{color:var(--blue);font-weight:800;border-bottom:1px solid var(--line);margin-bottom:4px}
 .desktop-nav .practical-panel a:after{display:none}
 .desktop-nav .practical-panel a:hover,.desktop-nav .practical-panel a:focus-visible{background:#173dda0c;color:var(--blue)}
 .mobile-menu[open]{display:flex;flex-direction:column;overflow-y:auto}
@@ -220,10 +219,8 @@ html[lang=ru] .hero-calendar>.free-entry{font-family:WF Condensed,Oswald,sans-se
 .mobile-menu .site-menu-details .site-menu-chevron{margin-right:7px}
 .mobile-menu .practical-panel{display:flex;flex-direction:column;padding:0 0 14px 14px}
 .mobile-menu .practical-panel a{padding:10px 0;border-top:1px solid #ffffff38;font-size:16px;line-height:1.35}
-.mobile-menu .practical-panel a:first-child{font-weight:800}
 .mobile-menu .menu-meta,.mobile-menu .mobile-menu-bottom{margin-top:auto;padding-top:30px;font-size:12px;line-height:1.6}
 .practical-chapter { min-height:110px; }
-.practical-chapter > div { grid-column:2; }
 @media(min-width:981px) and (max-width:1200px) { .desktop-nav { gap:14px; font-size:13px; } }
 @media(max-width:1100px){
   .header .desktop-nav{display:none}
@@ -305,3 +302,4 @@ html[lang=ru] .hero-calendar>.free-entry{font-family:WF Condensed,Oswald,sans-se
   }
 }
 #festival-map { scroll-margin-top: 100px; }
+#festival-map .text-link { margin-top: 18px; }

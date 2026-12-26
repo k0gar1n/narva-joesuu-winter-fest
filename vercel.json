@@ -7,6 +7,66 @@
   "trailingSlash": true,
   "redirects": [
     {
+      "source": "/visit/",
+      "destination": "/visit/travel/",
+      "permanent": true
+    },
+    {
+      "source": "/info/",
+      "destination": "/#info",
+      "permanent": true
+    },
+    {
+      "source": "/partners/",
+      "destination": "/contact/",
+      "permanent": true
+    },
+    {
+      "source": "/visit/explore/",
+      "destination": "https://visitnarvajoesuu.ee/ponevadpaigad",
+      "permanent": true
+    },
+    {
+      "source": "/et/visit/",
+      "destination": "/et/visit/travel/",
+      "permanent": true
+    },
+    {
+      "source": "/et/info/",
+      "destination": "/et/#info",
+      "permanent": true
+    },
+    {
+      "source": "/et/partners/",
+      "destination": "/et/contact/",
+      "permanent": true
+    },
+    {
+      "source": "/et/visit/explore/",
+      "destination": "https://visitnarvajoesuu.ee/ponevadpaigad",
+      "permanent": true
+    },
+    {
+      "source": "/en/visit/",
+      "destination": "/en/visit/travel/",
+      "permanent": true
+    },
+    {
+      "source": "/en/info/",
+      "destination": "/en/#info",
+      "permanent": true
+    },
+    {
+      "source": "/en/partners/",
+      "destination": "/en/contact/",
+      "permanent": true
+    },
+    {
+      "source": "/en/visit/explore/",
+      "destination": "https://visitnarvajoesuu.ee/ponevadpaigad",
+      "permanent": true
+    },
+    {
       "source": "/",
       "has": [
         {
