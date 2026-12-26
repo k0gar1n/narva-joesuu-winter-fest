@@ -441,16 +441,17 @@
 
 .wf-schedule__list-row {
   display: grid;
-  grid-template-columns: minmax(53px, 13%) minmax(0, 1fr);
+  grid-template-columns: minmax(max(53px, 13%), max-content) minmax(0, 1fr);
   gap: 7px;
   padding: 11px 0;
   background: var(--schedule-paper);
 }
 
-.wf-schedule__list-heading {
+.wf-schedule .wf-schedule__list-heading {
   margin: 7px 0 0;
   color: var(--schedule-blue);
-  font: 700 clamp(19px, 3vw, 35px) / 1 Oswald, sans-serif;
+  font: 700 clamp(21px, 3vw, 35px) / 1 Oswald, sans-serif;
+  white-space: nowrap;
 }
 
 .wf-schedule__list-events {
