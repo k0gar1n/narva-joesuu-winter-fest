@@ -1,8 +1,8 @@
 .home-programme {
-  padding-block: clamp(20px, 3vw, 42px) 0;
+  padding-block: clamp(20px, 3vw, 42px);
 }
 
-.home-programme + .festival {
+.map-home + .festival {
   padding-block-start: clamp(20px, 2.4vw, 36px);
 }
 

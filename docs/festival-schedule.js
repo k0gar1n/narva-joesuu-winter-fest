@@ -9,21 +9,21 @@ const copy = {
     directions: 'Направления', time: 'Время',
     day: 'День фестиваля',
     previous: 'Предыдущие направления', next: 'Следующие направления', now: 'Что происходит сейчас?',
-    open: 'Страница активности', close: 'Закрыть', empty: 'На этот день событий нет.',
+    open: 'Страница активности', map: 'На карте фестиваля', close: 'Закрыть', empty: 'На этот день событий нет.',
   },
   et: {
     views: 'Programmi vaade', timeline: 'Ajajoon', list: 'Nimekiri', timelineRegion: 'Festivali ajajoon',
     directions: 'Teemad', time: 'Kell',
     day: 'Festivalipäev',
     previous: 'Eelmised teemad', next: 'Järgmised teemad', now: 'Mis praegu toimub?',
-    open: 'Tegevuse leht', close: 'Sulge', empty: 'Sel päeval tegevusi ei ole.',
+    open: 'Tegevuse leht', map: 'Festivali kaardil', close: 'Sulge', empty: 'Sel päeval tegevusi ei ole.',
   },
   en: {
     views: 'Programme view', timeline: 'Timeline', list: 'List', timelineRegion: 'Festival timeline',
     directions: 'Categories', time: 'Time',
     day: 'Festival day',
     previous: 'Previous categories', next: 'Next categories', now: 'What’s on now?',
-    open: 'Activity page', close: 'Close', empty: 'There are no events on this day.',
+    open: 'Activity page', map: 'On the festival map', close: 'Close', empty: 'There are no events on this day.',
   },
 };
 const labels = copy[lang] ?? copy.en;
@@ -182,6 +182,11 @@ function showEvent(event, trigger) {
   if (route) {
     const link = el('a', 'detail-link', labels.open);
     link.href = route;
+    detailBody.append(link);
+  }
+  if (event.mapZone) {
+    const link = el('a', 'map-link', labels.map);
+    link.href = (window.WF_BASE ?? '') + (lang === 'ru' ? '' : '/' + lang) + '/map/#zone-' + event.mapZone;
     detailBody.append(link);
   }
   focusBeforeDialog = trigger;

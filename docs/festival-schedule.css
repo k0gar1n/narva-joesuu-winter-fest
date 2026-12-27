@@ -598,6 +598,17 @@ button.wf-schedule__event[data-variant="list"]::after {
   font-weight: 850;
 }
 
+.wf-schedule__map-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: 8px;
+  color: var(--schedule-blue);
+  font-weight: 800;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+
 .wf-schedule__empty {
   padding: 20px 0;
 }

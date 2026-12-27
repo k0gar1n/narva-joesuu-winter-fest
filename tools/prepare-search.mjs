@@ -90,6 +90,9 @@ const pages={
  'programme/':seoPage(
   ["Программа Estonia Winter Fest — 22–23 января 2027","Estonia Winter Festi programm — 22.–23. jaanuar 2027","Estonia Winter Fest programme — 22–23 January 2027"],
   ["Программа WINTER FEST в Нарва-Йыэсуу на 22–23 января 2027 года. ÄRISAUN 22 января, концерт NOËP, зимний спорт, бани и ярмарка 23 января.","WINTER FESTi programm Narva-Jõesuus 22.–23. jaanuaril 2027. ÄRISAUN 22. jaanuaril, NOËPi kontsert, talisport, saunad ja laat 23. jaanuaril.","The WINTER FEST programme in Narva-Jõesuu on 22–23 January 2027. ÄRISAUN on 22 January, followed by NOËP, winter sports, saunas and the market on 23 January."]),
+ 'map/':seoPage(
+  ['Карта фестиваля | WINTER FEST 2027', 'Festivali kaart | WINTER FEST 2027', 'Festival map | WINTER FEST 2027'],
+  ['Карта WINTER FEST в Нарва-Йыэсуу на 23 января 2027 года. Найдите сцену, каток, старт забега, картинг, банную деревню и ярмарку.', 'WINTER FESTi kaart Narva-Jõesuus 23. jaanuaril 2027. Vaata, kus asuvad pealava, uisuväljak, jooksu start, kardirada, saunaküla ja laat.', 'WINTER FEST map for 23 January 2027 in Narva-Jõesuu. Find the main stage, ice rink, run start, kart track, sauna village and market.'],'festival-map-et.webp'),
  'visit/travel/':seoPage(
   ['Как приехать на Winter Fest из Таллина, Нарвы и других городов','Kuidas tulla Winter Festile Tallinnast, Narvast ja mujalt','Getting to Winter Fest from Tallinn, Narva and elsewhere'],
   ['Маршрут из Таллина в Нарва-Йыэсуу на автомобиле, автобусе или поезде через Нарву. Дорога, пересадки и практическая информация для гостей фестиваля.','Juhised Tallinnast Narva-Jõesuusse autoga, bussiga või rongiga Narva kaudu. Teekond, ümberistumised ja praktiline info festivali külastajale.','Travel from Tallinn to Narva-Jõesuu by car, bus or train via Narva. Route, connections and practical information for festival visitors.'],'coast-1600.webp'),
@@ -155,7 +158,7 @@ for(const [route,data] of selectedPages)for(const [i,lang] of langs.entries()){
  if(route.startsWith('winter-run/'))html=html.replace(/<script type="application\/ld\+json">.*?<\/script>/s,'');
  if(!winterRunOnly)html=html.replace(/<link\b[^>]*rel="(?:icon|shortcut icon|apple-touch-icon|manifest)"[^>]*>/gi,'');
  html=html.replace(/\s+<\/head>/,'</head>');
- const canonical=url(lang,route),image=origin+'/assets/'+(data.about==='cup'?`cup-poster-${lang}-1920.webp`:data.image);
+ const canonical=url(lang,route),image=origin+'/assets/'+(route==='map/'&&lang==='ru'?'festival-map-ru.webp':data.about==='cup'?`cup-poster-${lang}-1920.webp`:data.image);
  let event=data.about==='cup'?{...events.cup,image:[origin+`/assets/cup-poster-${lang}-1920.webp`]}:events[data.about];
  if(data.about==='noep')event={
   '@type':'MusicEvent','@id':canonical+'#concert',name:['Концерт NOËP','NOËPi kontsert','NOËP concert'][i],description:data.descriptions[i],

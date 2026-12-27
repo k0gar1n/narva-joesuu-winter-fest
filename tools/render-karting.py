@@ -87,7 +87,7 @@ def body(lang, c):
           <strong>{escape(c['city'])}</strong>
           <span>{escape(c['venue'])}</span>
         </div>
-        <a class="karting-map" href="{local(lang, '/visit/travel/#festival-map')}"><span>{escape(c['map'])}</span><span aria-hidden="true">↗</span></a>
+        <a class="karting-map" href="{local(lang, '/map/#zone-karting')}"><span>{escape(c['map'])}</span><span aria-hidden="true">↗</span></a>
       </div>
     </div>
   </section>

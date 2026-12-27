@@ -51,9 +51,9 @@ Object.assign(window.WF_TRANSLATIONS.et,{"marketTitle":"VÕID LIHTSALT<br>SOOJAS
 
 Object.assign(window.WF_TRANSLATIONS.en,{"marketTitle":"JUST RELAX<br>AND ENJOY THE WARMTH","marketFood":"Market, hot drinks and warm-up areas","marketText":"The largest winter market in Ida-Viru County","marketVisit":"Explore the market"});
 
-Object.assign(window.WF_TRANSLATIONS.et, {"navFestival":"Kõik tegevused","navCup":"Võistkondlikud võistlused","navVisit":"Praktiline info","practicalTravel":"Kuidas kohale jõuda","practicalStay":"Kus ööbida","practicalExplore":"Mida avastada","practicalTraders":"Kauplejatele","practicalVolunteers":"Vabatahtlikele","practicalContact":"Kontakt"});
+Object.assign(window.WF_TRANSLATIONS.et, {"navFestival":"Kõik tegevused","navMap":"Festivali kaart","navCup":"Võistkondlikud võistlused","navVisit":"Praktiline info","practicalTravel":"Kuidas kohale jõuda","practicalStay":"Kus ööbida","practicalExplore":"Mida avastada","practicalTraders":"Kauplejatele","practicalVolunteers":"Vabatahtlikele","practicalContact":"Kontakt"});
 
-Object.assign(window.WF_TRANSLATIONS.en, {"navFestival":"All activities","navCup":"Team competitions","navVisit":"Practical information","practicalTravel":"Getting here","practicalStay":"Where to stay","practicalExplore":"Explore the town","practicalTraders":"For traders","practicalVolunteers":"For volunteers","practicalContact":"Contact"});
+Object.assign(window.WF_TRANSLATIONS.en, {"navFestival":"All activities","navMap":"Festival map","navCup":"Team competitions","navVisit":"Practical information","practicalTravel":"Getting here","practicalStay":"Where to stay","practicalExplore":"Explore the town","practicalTraders":"For traders","practicalVolunteers":"For volunteers","practicalContact":"Contact"});
 
 Object.assign(window.WF_TRANSLATIONS.et, {"cupNavBusiness":"Ettevõtetele","cupNavMunicipalities":"Omavalitsustele","cupNavOpen":"Kõigile soovijatele"});
 

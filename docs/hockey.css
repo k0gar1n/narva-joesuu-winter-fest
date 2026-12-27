@@ -124,6 +124,14 @@
   overflow-wrap: anywhere;
 }
 
+.hockey-map-link {
+  color: var(--blue);
+  font-size: 13px;
+  font-weight: 800;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+
 .hockey-admission {
   position: relative;
   overflow: hidden;

@@ -4,6 +4,7 @@ import {fileURLToPath} from 'node:url';
 import {createHash} from 'node:crypto';
 import {prepareSearchIndex} from './site-search.mjs';
 import {renderProgrammeList} from './render-programme-list.mjs';
+import {renderFestivalMap} from './render-festival-map.mjs';
 
 const source=fileURLToPath(new URL('../docs/',import.meta.url));
 const output=fileURLToPath(new URL('../dist/',import.meta.url));
@@ -44,7 +45,7 @@ function addVersionedAsset(file,content){
  const name=`${file.slice(0,-extension.length)}.${version}${extension}`;
  versionedAssets.set('/'+file,{name,content});
 }
-for(const file of ['analytics.js','app.js','translations.js','noep.js','home-programme.css','programme-data.js','programme-timeline.js','festival-schedule.css','winter-run.css','winter-run.js','skiing.js','hockey.css','karting.css','football.css','gymnasium-cup.css']){
+for(const file of ['analytics.js','app.js','translations.js','noep.js','home-programme.css','festival-map.css','festival-map.js','programme-data.js','programme-timeline.js','festival-schedule.css','winter-run.css','winter-run.js','skiing.js','hockey.css','karting.css','football.css','gymnasium-cup.css']){
  addVersionedAsset(file,await readFile(path.join(source,file),'utf8'));
 }
 const scheduleModule='festival-schedule.js';
@@ -69,6 +70,11 @@ async function build(relative=''){
    }
    if(name.endsWith('.html')){
     if(!content.includes('<head>'))throw Error(`Missing <head> in ${name}`);
+    if(content.includes('<!-- festival-map -->')){
+     const lang=name.match(/^(et|en)\//)?.[1]??'ru';
+     const home=!name.endsWith('map/index.html');
+     content=content.replace('<!-- festival-map -->',renderFestivalMap(lang,home).replaceAll(githubBase+'/','/'));
+    }
     content=content.replace(/<img\b[^>]*\bsrc="\/assets\/noorteaeg-transparent\.png"[^>]*>/gi,tag=>{
      const optimized=tag.replace('noorteaeg-transparent.png','noorteaeg-logo-360.webp');
      return /\bloading=/.test(optimized)?optimized:optimized.replace('>',' loading="lazy" decoding="async">');

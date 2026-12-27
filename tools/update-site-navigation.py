@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Keep the four primary navigation links consistent across static pages."""
+"""Keep primary navigation links consistent across static pages."""
 from pathlib import Path
 import re
 
@@ -10,9 +10,16 @@ ROUTES = [
     ('/festival/', 'navFestival', ('Все активности', 'Kõik tegevused', 'All activities')),
     ('/winter-cup/', 'navCup', ('Командные соревнования', 'Võistkondlikud võistlused', 'Team competitions')),
     ('/programme/', 'navProgramme', ('Программа', 'Programm', 'Programme')),
+    ('/map/', 'navMap', ('Карта фестиваля', 'Festivali kaart', 'Festival map')),
     ('/visit/', 'navVisit', ('Практическая информация', 'Praktiline info', 'Practical information')),
 ]
 LANGUAGES = ('ru', 'et', 'en')
+MAP_ZONES = {
+    '/festival/music/': 'stage', '/festival/skating/': 'rink', '/festival/hockey/': 'rink',
+    '/festival/sauna/': 'sauna', '/festival/karting/': 'karting', '/festival/market/': 'market',
+    '/festival/retro-winter/': 'retro', '/festival/family/': 'kids', '/festival/ski-lessons/': 'ski',
+    '/winter-run/': 'run', '/skiing/': 'ski', '/visit/travel/': 'entrance',
+}
 PRACTICAL = [
     ('/visit/travel/', 'practicalTravel', ('Как добраться', 'Kuidas tulla', 'Getting here')),
     ('/visit/stay/', 'practicalStay', ('Где остановиться', 'Kus ööbida', 'Where to stay')),
@@ -54,14 +61,17 @@ def links(language: str, route: str, mobile: bool) -> str:
                 f'<div class="practical-panel">{"".join(panel)}</div></details>'
             )
             continue
-        href = BASE + ('' if language == 'ru' else '/' + language) + target
+        path = target
+        if target == '/map/' and route in MAP_ZONES:
+            path += '#zone-' + MAP_ZONES[route]
+        href = BASE + ('' if language == 'ru' else '/' + language) + path
         label = labels[LANGUAGES.index(language)]
         css = 'site-menu-link' if mobile else 'site-nav-link'
         if is_active(route, target):
             css += ' is-active'
         current = ' aria-current="page"' if route == target else ''
         arrow = '<span class="site-menu-arrow" aria-hidden="true">↗</span>' if mobile else ''
-        items.append(f'<a class="{css}" href="{href}" data-site-route="{target}"{current}>'
+        items.append(f'<a class="{css}" href="{href}" data-site-route="{path}"{current}>'
                      f'<span data-i18n="{key}">{label}</span>{arrow}</a>')
     return ''.join(items)
 

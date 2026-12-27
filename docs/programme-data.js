@@ -6,6 +6,7 @@ const days = [
     events: [
       {
         id: 'bonfire-lighting',
+        mapZone: 'bonfire',
         category: 'stage',
         type: 'start',
         start: '14:00',
@@ -23,6 +24,7 @@ const days = [
       },
       {
         id: 'noep-live',
+        mapZone: 'stage',
         category: 'stage',
         type: 'interval',
         start: '16:00',
@@ -42,6 +44,7 @@ const days = [
       },
       {
         id: 'fire-show-and-dj',
+        mapZone: 'stage',
         category: 'stage',
         type: 'interval',
         start: '17:00',
@@ -59,6 +62,7 @@ const days = [
       },
       {
         id: 'public-skating-morning',
+        mapZone: 'rink',
         category: 'ice',
         type: 'ongoing',
         start: '11:00',
@@ -73,6 +77,7 @@ const days = [
       },
       {
         id: 'figure-skating',
+        mapZone: 'rink',
         category: 'ice',
         type: 'interval',
         start: '13:45',
@@ -90,6 +95,7 @@ const days = [
       },
       {
         id: 'u8-hockey',
+        mapZone: 'rink',
         category: 'ice',
         type: 'interval',
         start: '14:00',
@@ -110,6 +116,7 @@ const days = [
       },
       {
         id: 'public-skating-afternoon',
+        mapZone: 'rink',
         category: 'ice',
         type: 'ongoing',
         start: '14:30',
@@ -124,6 +131,7 @@ const days = [
       },
       {
         id: 'winter-run-kids',
+        mapZone: 'run',
         category: 'run',
         type: 'start',
         start: '12:00',
@@ -141,6 +149,7 @@ const days = [
       },
       {
         id: 'winter-run-main',
+        mapZone: 'run',
         category: 'run',
         type: 'start',
         start: '12:30',
@@ -175,6 +184,7 @@ const days = [
       },
       {
         id: 'winter-ski-kids',
+        mapZone: 'ski',
         category: 'ski',
         type: 'start',
         start: '13:30',
@@ -192,6 +202,7 @@ const days = [
       },
       {
         id: 'winter-ski-main',
+        mapZone: 'ski',
         category: 'ski',
         type: 'start',
         start: '14:00',
@@ -209,6 +220,7 @@ const days = [
       },
       {
         id: 'try-biathlon',
+        mapZone: 'biathlon',
         category: 'sport',
         type: 'ongoing',
         start: '11:00',
@@ -226,6 +238,7 @@ const days = [
       },
       {
         id: 'winter-karting',
+        mapZone: 'karting',
         category: 'sport',
         type: 'ongoing',
         start: '11:00',
@@ -245,6 +258,7 @@ const days = [
       },
       {
         id: 'ski-lesson-kids',
+        mapZone: 'ski',
         category: 'sport',
         type: 'interval',
         start: '11:30',
@@ -263,6 +277,7 @@ const days = [
       },
       {
         id: 'ski-lesson-adults',
+        mapZone: 'ski',
         category: 'sport',
         type: 'interval',
         start: '12:15',
@@ -281,6 +296,7 @@ const days = [
       },
       {
         id: 'retro-winter',
+        mapZone: 'retro',
         category: 'family',
         type: 'ongoing',
         start: '11:00',
@@ -317,6 +333,7 @@ const days = [
       },
       {
         id: 'kids-entertainment',
+        mapZone: 'kids',
         category: 'family',
         type: 'ongoing',
         start: '11:00',
@@ -334,6 +351,7 @@ const days = [
       },
       {
         id: 'sauna-village',
+        mapZone: 'sauna',
         category: 'sauna',
         type: 'ongoing',
         start: '11:00',
@@ -352,6 +370,7 @@ const days = [
       },
       {
         id: 'winter-market',
+        mapZone: 'market',
         category: 'market',
         type: 'ongoing',
         start: '11:00',
