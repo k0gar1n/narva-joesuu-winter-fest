@@ -1,48 +1,54 @@
 import { programme, programmeEventPath } from '../docs/programme-data.js';
 
-// Both posters use the same 1080 × 1350 artwork. Each zone has a hit area
-// and a separate outline around its caption, in original image coordinates.
+// Both posters use the same 1080 × 1350 artwork. Each zone uses its artwork bounds in original image coordinates.
 const places = [
-  ['stage', [449, 235, 285, 248], [530, 436, 108, 38], ['Главная сцена', 'Pealava', 'Main stage']],
-  ['rink', [105, 520, 300, 182], [205, 658, 145, 36], ['Каток', 'Uisuväljak', 'Ice rink']],
-  ['run', [56, 292, 186, 226], [70, 480, 167, 36], ['Старт забега', 'Jooksu start', 'Run start']],
-  ['ski', [207, 63, 238, 148], [212, 171, 164, 38], ['Лыжи', 'Suusatamine', 'Skiing']],
-  ['biathlon', [445, 83, 200, 125], [446, 165, 190, 38], ['Биатлон', 'Laskesuusatamine', 'Biathlon']],
-  ['karting', [646, 1158, 369, 182], [762, 1258, 133, 40], ['Картинг', 'Karting', 'Karting']],
-  ['sauna', [755, 395, 225, 168], [806, 522, 109, 39], ['Банная деревня', 'Saunaküla', 'Sauna village']],
-  ['market', [643, 800, 316, 237], [723, 874, 138, 39], ['Ярмарка', 'Laat', 'Market']],
-  ['retro', [62, 719, 253, 326], [90, 1004, 223, 39], ['Ретромотоциклы', 'Retromootorrattad', 'Retro motorcycles']],
-  ['kids', [339, 905, 248, 168], [378, 1031, 188, 39], ['Детская зона', 'Lasteala', 'Kids’ area'], '/festival/family/'],
-  ['bonfire', [405, 612, 136, 151], [405, 723, 112, 38], ['Костёр', 'Lõke', 'Bonfire']],
-  ['carousel', [317, 764, 289, 141], [457, 865, 148, 39], ['Карусель', 'Karussell', 'Carousel']],
-  ['football', [738, 215, 247, 155], [800, 325, 133, 40], ['Футбол', 'Jalgpall', 'Football']],
-  ['red-bull', [686, 563, 119, 57], [691, 586, 102, 32], ['Red Bull', 'Red Bull', 'Red Bull']],
-  ['tent', [606, 620, 365, 179], [680, 760, 213, 39], ['Тёплый шатёр', 'Soojendustelk', 'Heated tent']],
-  ['changing', [308, 338, 141, 117], [309, 416, 140, 37], ['Раздевалки', 'Riietusruumid', 'Changing rooms']],
-  ['info', [587, 1037, 159, 121], [587, 1118, 159, 39], ['Инфопункт', 'Infopunkt', 'Information point']],
-  ['entrance', [457, 1199, 185, 143], [469, 1282, 148, 53], ['Вход', 'Sissepääs', 'Entrance']],
-  ['wc', [321, 1223, 135, 111], [354, 1284, 81, 44], ['Туалеты', 'WC', 'Toilets']],
-  ['lighthouse', [242, 211, 66, 288], [236, 460, 92, 38], ['Маяк', 'Tuletorn', 'Lighthouse']],
-  ['pier', [652, 14, 326, 184], [695, 53, 100, 42], ['Мол', 'Muul', 'Pier']],
+  ['stage', [449, 235, 285, 248], ['Главная сцена', 'Pealava', 'Main stage']],
+  ['rink', [105, 520, 300, 182], ['Каток', 'Uisuväljak', 'Ice rink']],
+  ['run', [56, 292, 186, 226], ['Старт забега', 'Jooksu start', 'Run start']],
+  ['ski', [207, 63, 238, 148], ['Лыжи', 'Suusatamine', 'Skiing']],
+  ['biathlon', [445, 83, 200, 125], ['Биатлон', 'Laskesuusatamine', 'Biathlon']],
+  ['karting', [646, 1158, 369, 182], ['Картинг', 'Karting', 'Karting']],
+  ['sauna', [755, 395, 225, 168], ['Банная деревня', 'Saunaküla', 'Sauna village']],
+  ['market', [643, 800, 316, 237], ['Ярмарка', 'Laat', 'Market']],
+  ['retro', [62, 719, 253, 326], ['Ретромотоциклы', 'Retromootorrattad', 'Retro motorcycles']],
+  ['kids', [339, 905, 248, 168], ['Детская зона', 'Lasteala', 'Kids’ area'], '/festival/family/'],
+  ['bonfire', [405, 612, 136, 151], ['Костёр', 'Lõke', 'Bonfire']],
+  ['carousel', [317, 764, 289, 141], ['Карусель', 'Karussell', 'Carousel']],
+  ['football', [738, 215, 247, 155], ['Футбол', 'Jalgpall', 'Football']],
+  ['red-bull', [686, 563, 119, 57], ['Red Bull', 'Red Bull', 'Red Bull']],
+  ['tent', [606, 620, 365, 179], ['Тёплый шатёр', 'Soojendustelk', 'Heated tent']],
+  ['changing', [308, 338, 141, 117], ['Раздевалки', 'Riietusruumid', 'Changing rooms']],
+  ['info', [587, 1037, 159, 121], ['Инфопункт', 'Infopunkt', 'Information point']],
+  ['lighthouse', [242, 211, 66, 288], ['Маяк', 'Tuletorn', 'Lighthouse']],
+  ['pier', [652, 14, 326, 184], ['Мол', 'Muul', 'Pier']],
 ];
 
 const notes = {
-  carousel: ['Рядом с детской зоной.', 'Lasteala kõrval.', 'Next to the kids’ area.'],
-  tent: ['Здесь можно погреться рядом с ярмаркой.', 'Laada kõrval saab soojas puhata.', 'Warm up next to the market.'],
-  changing: ['Между маяком и сценой.', 'Tuletorni ja lava vahel.', 'Between the lighthouse and the stage.'],
-  info: ['Справа от входа, рядом с картингом.', 'Sissepääsust paremal, kardiraja kõrval.', 'Right of the entrance, next to the kart track.'],
-  entrance: ['Культурный квартал Suur-Lootsi, Нарва-Йыэсуу.', 'Suur-Lootsi kultuurikvartal, Narva-Jõesuu.', 'Suur-Lootsi cultural quarter, Narva-Jõesuu.'],
-  wc: ['Слева от входа.', 'Sissepääsust vasakul.', 'Left of the entrance.'],
-  pier: ['За площадкой для биатлона.', 'Laskesuusatamise ala taga.', 'Beyond the biathlon area.'],
-  lighthouse: ['Рядом со стартом забега.', 'Jooksu stardi kõrval.', 'Next to the run start.'],
-  football: ['Площадка у мола.', 'Väljak muuli juures.', 'Pitch by the pier.'],
-  'red-bull': ['Между баней и тёплым шатром.', 'Sauna ja soojendustelgi vahel.', 'Between the sauna and the heated tent.'],
+  stage: ['Концерт NOËP, огненное шоу Old City Lights и сет DJ bassofsky.', 'NOËPi kontsert, Old City Lightsi tuleetendus ja DJ bassofsky muusika.', 'NOËP live, a fire show by Old City Lights and a set by DJ bassofsky.'],
+  rink: ['Катание и прокат коньков бесплатны. На льду выступят фигуристы и сыграют юные хоккеисты.', 'Uisutamine ja uisulaenutus on tasuta. Jääl esinevad iluuisutajad ja mängivad noored hokimängijad.', 'Skating and skate hire are free. Watch figure skaters and a youth hockey match.'],
+  run: ['Дети бегут 300 м. На общем старте можно выбрать дистанцию 3,5 или 7 км.', 'Lapsed jooksevad 300 m. Ühisstardis saab valida 3,5 või 7 km distantsi.', 'The children’s run is 300 m. Choose 3.5 or 7 km for the mass start.'],
+  ski: ['Уроки для начинающих и лыжные заезды на 500 м, 3 и 5 км.', 'Suusatunnid algajatele ning 500 m, 3 km ja 5 km suusasõidud.', 'Beginner lessons and ski races over 500 m, 3 km and 5 km.'],
+  biathlon: ['Попробуйте стрельбу по мишеням и познакомьтесь с биатлоном.', 'Proovi märki lasta ja tutvu laskesuusatamisega.', 'Try shooting at targets and learn about biathlon.'],
+  karting: ['Бесплатные заезды на зимней трассе. Экипировку выдадут на месте.', 'Tasuta sõidud talvisel kardirajal. Varustuse saab kohapealt.', 'Ride the winter track for free. Equipment is provided.'],
+  sauna: ['Бесплатный вход в банную деревню. Специалисты Meresuu SPA проведут банные ритуалы.', 'Saunaküla külastus on tasuta. Meresuu SPA spetsialistid viivad läbi saunarituaale.', 'Free admission to the sauna village, with sauna rituals led by Meresuu SPA.'],
+  market: ['Горячие напитки, уличная еда, местные продукты и подарки ручной работы.', 'Kuumad joogid, tänavatoit, kohalikud toidukaubad ja käsitöökingitused.', 'Hot drinks, street food, local produce and handmade gifts.'],
+  retro: ['Можно бесплатно прокатиться в коляске ретромотоцикла с участником Classic Riders.', 'Classic Ridersi liikmega saab tasuta sõita retrotsikli külgkorvis.', 'Take a free sidecar ride with a Classic Riders motorcyclist.'],
+  kids: ['Игры на снегу и зимние развлечения для детей и родителей.', 'Lumemängud ja talvised tegevused lastele ning vanematele.', 'Snow games and winter activities for children and parents.'],
+  bonfire: ['В 14:00 зажжём большой костёр у моря.', 'Kell 14.00 süütame mere ääres suure lõkke.', 'The big bonfire by the sea will be lit at 14:00.'],
+  carousel: ['Дети смогут прокатиться на карусели с лошадками.', 'Lapsed saavad sõita hobustega karussellil.', 'Children can ride the carousel horses.'],
+  football: ['На снегу сыграют детские команды, а после турнира пройдёт матч звёзд.', 'Lumel mängivad laste võistkonnad. Pärast turniiri toimub tähtede mäng.', 'Children’s teams play on snow, followed by an all-star match.'],
+  'red-bull': ['Получите бесплатный напиток и сфотографируйтесь с машиной Red Bull.', 'Võta tasuta jook ja tee Red Bulli autoga pilti.', 'Pick up a free drink and take a photo with the Red Bull car.'],
+  tent: ['Здесь можно согреться и отдохнуть между мероприятиями.', 'Siin saab ürituste vahel sooja ja puhata.', 'Warm up and take a break between events.'],
+  changing: ['Можно бесплатно переодеться и оставить вещи в камере хранения.', 'Siin saab tasuta riideid vahetada ja asjad hoiule jätta.', 'Change for free and leave your belongings in storage.'],
+  info: ['Узнайте расписание, спросите о мероприятиях и найдите нужную площадку.', 'Küsi programmi ja tegevuste kohta ning leia õige koht.', 'Ask about the programme, activities and where to find them.'],
+  pier: ['Прогуляйтесь по молу и сделайте фотографии у моря.', 'Jaluta muulil ja tee mere ääres pilte.', 'Walk along the pier and take photos by the sea.'],
+  lighthouse: ['Подняться на маяк можно за 5 €.', 'Tuletorni saab üles minna 5 € eest.', 'Climb the lighthouse for €5.'],
 };
 
 const labels = {
-  ru: ['Карта фестиваля', '23 января 2027', 'Открыть карту', 'Скачать карту', 'Увеличить', 'Уменьшить', 'Показать всю карту', 'Закрыть', 'Площадки', 'Ориентиры и удобства', 'Как добраться', 'Выберите площадку на карте или в списке.'],
-  et: ['Festivali kaart', '23. jaanuar 2027', 'Ava kaart', 'Laadi kaart alla', 'Suurenda', 'Vähenda', 'Näita kogu kaarti', 'Sulge', 'Tegevusalad', 'Orientiirid ja teenused', 'Kuidas kohale jõuda', 'Vali koht kaardil või nimekirjast.'],
-  en: ['Festival map', '23 January 2027', 'Open map', 'Download map', 'Zoom in', 'Zoom out', 'Show full map', 'Close', 'Activities', 'Landmarks and facilities', 'Getting here', 'Choose a location on the map or in the list.'],
+  ru: ['Карта фестиваля', 'Скачать карту', 'Закрыть', 'Площадки', 'Ориентиры и удобства', 'Подробнее'],
+  et: ['Festivali kaart', 'Laadi kaart alla', 'Sulge', 'Tegevusalad', 'Orientiirid ja teenused', 'Loe lähemalt'],
+  en: ['Festival map', 'Download map', 'Close', 'Activities', 'Landmarks and facilities', 'Learn more'],
 };
 
 const events = programme.days.find(day => day.date === '2027-01-23').events;
@@ -69,22 +75,21 @@ export function renderFestivalMap(lang, home) {
   const prefix = '/narva-joesuu-winter-fest';
   const base = prefix + (lang === 'ru' ? '' : '/' + lang);
   const image = `${prefix}/assets/festival-map-${lang === 'ru' ? 'ru' : 'et'}.webp`;
-  const [title, date, open, download, plus, minus, reset, close, activities, landmarks, travel, hint] = labels[lang];
+  const [title, download, close, activities, landmarks, more] = labels[lang];
   const heading = home ? 'h2' : 'h1';
   const points = [], directory = [], services = [], cards = [];
-  for (const [id, area, caption, names, page] of places) {
+  for (const [id, area, names, page] of places) {
     const name = esc(names[index]);
-    const schedule = events.filter(event => event.mapZone === id);
+    const schedule = events.filter(event => event.mapZone === id).sort((a, b) => a.start.localeCompare(b.start));
     const attrs = `data-zone="${id}" aria-controls="map-card-${id}" aria-expanded="false"`;
     points.push(`<button class="map-point" type="button" ${attrs} aria-label="${name}" style="${position(area)}"></button>`);
-    const list = schedule.length || id === 'carousel' || id === 'football' ? directory : services;
+    const list = schedule.length || id === 'carousel' || id === 'red-bull' ? directory : services;
     list.push(`<button type="button" ${attrs}>${name}</button>`);
-    const rows = schedule.length ? schedule.map(event => programmeRow(event, lang, prefix, index)).join('') :
-      `<p>${esc(notes[id][index])}</p>`;
-    const action = id === 'entrance' ? `<a href="${base}/visit/travel/">${travel}<span aria-hidden="true">↗</span></a>` :
-      page ? `<a href="${base + page}">${name}<span aria-hidden="true">↗</span></a>` : '';
-    cards.push(`<article id="map-card-${id}" class="map-card" data-caption="${caption.join(',')}" hidden>
+    const rows = id === 'bonfire' ? '' : schedule.map(event => programmeRow(event, lang, prefix, index)).join('');
+    const action = page ? `<a href="${base + page}">${more}<span aria-hidden="true">↗</span></a>` : '';
+    cards.push(`<article id="map-card-${id}" class="map-card" hidden>
       <h3>${name}</h3><button class="map-close" type="button" aria-label="${close}">×</button>
+      <p class="map-note">${esc(notes[id][index])}</p>
       ${rows}${action}
     </article>`);
   }
@@ -92,25 +97,15 @@ export function renderFestivalMap(lang, home) {
   <div class="map-layout">
     <div class="map-heading">
       <${heading} id="map-title" class="display">${title}</${heading}>
-      <time datetime="2027-01-23">${date} · Narva-Jõesuu</time>
-      <div class="map-tools">
-        <a class="map-open" href="${home ? base + '/map/' : image}" ${home ? '' : 'download'}>${home ? open : download} <span aria-hidden="true">${home ? '↗' : '↓'}</span></a>
-        <div class="map-zoom" hidden>
-          <button type="button" data-zoom="out" aria-label="${minus}" disabled>−</button>
-          <button type="button" data-zoom="reset" aria-label="${reset}">1×</button>
-          <button type="button" data-zoom="in" aria-label="${plus}">+</button>
-        </div>
-      </div>
+      ${home ? '' : `<a class="map-open" href="${image}" download>${download} <span aria-hidden="true">↓</span></a>`}
     </div>
     <div class="map-viewport">
       <div class="map-art">
         <img src="${image}" alt="${title} · WINTER FEST" width="1080" height="1350" draggable="false" ${home ? 'loading="lazy"' : 'fetchpriority="high"'}>
         <div class="map-points" hidden>${points.join('')}</div>
-        <span class="map-outline" hidden></span>
       </div>
     </div>
     <div class="map-index" hidden>
-      <p>${hint}</p>
       <div class="map-list" role="group" aria-label="${activities}">${directory.join('')}</div>
       <details><summary>${landmarks}</summary><div class="map-list">${services.join('')}</div></details>
     </div>

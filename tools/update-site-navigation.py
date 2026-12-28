@@ -18,7 +18,7 @@ MAP_ZONES = {
     '/festival/music/': 'stage', '/festival/skating/': 'rink', '/festival/hockey/': 'rink',
     '/festival/sauna/': 'sauna', '/festival/karting/': 'karting', '/festival/market/': 'market',
     '/festival/retro-winter/': 'retro', '/festival/family/': 'kids', '/festival/ski-lessons/': 'ski',
-    '/winter-run/': 'run', '/skiing/': 'ski', '/visit/travel/': 'entrance',
+    '/winter-run/': 'run', '/skiing/': 'ski', '/festival/football/': 'football',
 }
 PRACTICAL = [
     ('/visit/travel/', 'practicalTravel', ('Как добраться', 'Kuidas tulla', 'Getting here')),
